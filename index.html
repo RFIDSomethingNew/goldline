@@ -182,6 +182,10 @@ h2{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:
 .chip.add{padding:3px 12px;border:1px dashed var(--line);background:none;cursor:pointer}
 .msg{font-size:13px;min-height:1.3em;margin:10px 0 0}
 .msg.bad{color:var(--down)}.msg.ok{color:var(--up)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sh h2{margin:0}.sh .sub{margin:4px 0 0}
+.dt.sl td{width:auto;text-align:left;color:var(--ink);font-weight:500}.dt.sl td.p{font-weight:700;text-align:right}.dt.sl tr.hd td{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding-block:8px}
+.repl{all:unset;cursor:pointer;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+select.tx{appearance:auto}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--mut);margin-top:40px}
 .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fl a{color:var(--ink);text-decoration:none;font-weight:600}.fl a:hover{text-decoration:underline}
 .adslot{display:none}.adslot.on{display:block;margin:36px 0 8px;min-height:120px}.adslot.on::before{content:"Advertisement";display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
@@ -380,13 +384,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 <h1>Trading</h1>
 <p class="lead">Live trade listings from players. Each verdict is from your side, if you took the deal.</p>
 <div class="tf"><input type="search" id="adq" placeholder="Search a car or player" aria-label="Search listings"><div class="seg" id="adSeg"><button type="button" data-m="all" aria-pressed="true">All</button><button type="button" data-m="has">Has</button><button type="button" data-m="wants">Wants</button></div><span class="live" id="live">Loading…</span></div>
-<p class="how">The Trading Hub sells for Gold only. To swap, each player lists their car and the other buys it, or one side pays the difference in Gold.</p>
+<p class="how"><button class="repl" type="button" data-rep="" style="float:right;margin-left:12px">Report a sale</button>The Trading Hub sells for Gold only. To swap, each player lists their car and the other buys it, or one side pays the difference in Gold.</p>
 <div id="adList" style="margin-top:14px"></div>
 <div class="adslot" data-ad="trading"></div>
 </section>
 </main>
 <footer><div class="wrap">
-<nav class="fl" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+<nav class="fl" aria-label="Site"><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
 <div>© 2026 GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values, charts and weekly changes are GoldLine estimates. <a href="about.html" style="color:inherit">How values work</a>.</div>
 </div></footer>
 
@@ -403,6 +407,19 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 <button class="btn dk" id="postBtn" type="submit" style="width:100%;height:46px;margin-top:18px">Post listing</button>
 <p class="msg" id="adMsg" aria-live="polite"></p>
 <p class="note">One listing per player. Posting again replaces yours.</p>
+</form></div></div>
+<div class="ov" id="sale" role="dialog" aria-modal="true" aria-labelledby="saleT"><div class="mo" style="width:min(520px,100%)"><div class="mh"><h2 id="saleT">Report a sale</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+<form id="saleForm" novalidate>
+<p class="note" style="margin:0">Saw a car sell at the Trading Hub? Report it so GoldLine values follow real sales. Reports are checked before they show.</p>
+<label class="fl" for="sCar">Car</label><select class="tx" id="sCar"></select>
+<label class="fl" for="sPrice">Sold for (Gold)</label><input class="tx" id="sPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 360">
+<div id="sSerW"><label class="fl" for="sSer">Serial number</label><input class="tx" id="sSer" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 42"></div>
+<label class="fl" for="sUp">Upgrades on the car</label><select class="tx" id="sUp"><option value="0">None / not sure</option><option value="250000">About $250k</option><option value="1000000">About $1M</option><option value="2500000">About $2.5M</option><option value="5000000">About $5M</option><option value="10000000">$10M (maxed)</option></select>
+<label class="fl" for="sDate">Date sold</label><input class="tx" id="sDate" type="date">
+<label class="fl" for="sProof">Screenshot link <span style="font-weight:500;color:var(--mut)">(optional, approved faster)</span></label><input class="tx" id="sProof" type="url" maxlength="300" placeholder="Discord, Imgur or Gyazo link" autocomplete="off">
+<label class="fl" for="sRbx">Your Roblox username <span style="font-weight:500;color:var(--mut)">(optional, never shown)</span></label><input class="tx" id="sRbx" maxlength="20" autocomplete="off">
+<button class="btn dk" id="saleBtn" type="submit" style="width:100%;height:46px;margin-top:18px">Send report</button>
+<p class="msg" id="saleMsg" aria-live="polite"></p>
 </form></div></div>
 
 <script src="config.js"></script>
@@ -565,7 +582,8 @@ function renderCar(x){
  <div class="mini"><div><span>30-day high</span><b>${g(hi)}</b></div><div><span>30-day low</span><b>${g(lo)}</b></div><div><span>In Trading Hub</span><b>${x.L} listed</b></div></div>
  <div class="serbox">${x.c==='Limited'?`<label for="csn">Serial number</label><div class="serrow"><span class="hash">#</span><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></div><div class="serchips">${[1,3,5,10,25,50,100].map(n=>`<button type="button" data-sn="${n}">#${n} <b>${g(sv(x.n,n))}</b></button>`).join('')}</div>`:''}<label for="cup" style="display:block;margin-top:10px">Upgrade value</label><div class="serrow"><span class="hash">$</span><input id="cup" inputmode="numeric" placeholder="Cash spent on upgrades" style="width:190px"><span class="serval">Value <b class="val" id="csv">${g(x.v)}</b></span></div><div class="serchips">${[250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-cu="${v}">+${fm(v)} <b>${g(sv(x.n,null,v))}</b></button>`).join('')}</div><p class="sernote">${x.c==='Limited'?'Lower serial, higher value. ':''}Customization adds up to +35% at $10M of upgrades.</p></div>
  <div class="ba"><button class="btn dk" type="button" data-to="you">Add to your offer</button><button class="btn" type="button" data-to="them">Add to their offer</button></div>
- <p class="adsn">${inAds?`<a href="#trading" data-q="${esc(x.n)}">${inAds} trade listing${inAds>1?'s':''}</a> include this car`:'No trade listings include this car yet'}</p></div></div></div>
+ <p class="adsn">${inAds?`<a href="#trading" data-q="${esc(x.n)}">${inAds} trade listing${inAds>1?'s':''}</a> include this car`:'No trade listings include this car yet'} · <button class="repl" type="button" data-rep="${esc(x.n)}">Report a sale</button></p></div></div></div>
+ <div class="sec" id="csales"></div>
  <div class="two sec"><div><h2>Value history</h2><div class="fig" id="chart"><svg></svg></div></div>
  <div><h2>Details</h2><table class="dt"><tr><td>Class</td><td>${CL[x.c]}</td></tr><tr><td>Body</td><td>${BODY[x.b]}</td></tr><tr><td>Shop price</td><td>${esc(x.p)}</td></tr><tr><td>Top speed</td><td>${x.s?x.s+' mph':'–'}</td></tr><tr><td>0–60 mph</td><td>${x.z}</td></tr><tr><td>Trading Hub listings</td><td>${x.L} (Dec 1)</td></tr><tr><td>Rarity tier</td><td>${TIERS[x.ti][0]}</td></tr><tr><td>Value source</td><td>${x.gv?'In-game value':x.fv==='formula'?`${esc(x.p)} at ${g(rateAt(x.cp))} Cash per Gold, × demand × supply`:'Estimate until shop price is added'}</td></tr>${x.cp?`<tr><td>Quick-sale value</td><td>≈ ${g(Math.max(1,Math.round(x.cp/(rateAt(x.cp)*ECON.FAST))))} Gold</td></tr>`:''}<tr><td>Value updated</td><td>Dec 1, 2026</td></tr></table></div></div>
  <div class="sec"><h2>Related vehicles</h2><div class="row6">${rel.map(y=>card(y)).join('')}</div></div>`;
@@ -576,6 +594,7 @@ function renderCar(x){
   const days=W<520?[0,29]:[0,7,14,22,29];
   svg.innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${col}" stop-opacity=".22"/><stop offset="1" style="stop-color:${col}" stop-opacity="0"/></linearGradient></defs>${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${g(t)}</text>`).join('')}<path d="M${pts.join(' L')} L${X(29)},${H-B} L${X(0)},${H-B} Z" fill="url(#ar)"/><polyline points="${pts.join(' ')}" fill="none" style="stroke:${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(29)}" cy="${Y(x.v)}" r="4" style="fill:${col}"/>${days.map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="${d===0?'start':d===29?'end':'middle'}">${d===29?'Today':(29-d)+'d ago'}</text>`).join('')}`;};
  if(window._ro)window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(box);draw();
+ renderSales(x);
 }
 const carVal=()=>{const x=BYID[VIEW.slice(4)];if(!x||!$('#csv'))return;$('#csv').textContent=g(sv(x.n,$('#csn')?snOk($('#csn').value):null,upOk($('#cup').value)));};
 $('#v-car').addEventListener('input',e=>{if(e.target.id==='csn'||e.target.id==='cup')carVal();});
@@ -633,6 +652,33 @@ function setLive(){LIVEN=ADS.length;renderStats();$('#live').innerHTML=`<b>●</
 function offline(){ADS=SAMPLE;setLive();renderAds();}
 async function loadAds(){try{const rows=await sbFetch('/rest/v1/ads?select=id,rbx,have,hs,hu,want,ws,wu,gold,note,created,sample&order=created.desc&limit=60');ADS=rows.map(r=>clean({...r,id:r.id,created:Date.parse(r.created)})).filter(Boolean);live=true;setLive();renderAds();if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderCar(BYID[VIEW.slice(4)]);}catch(e){if(!live)$('#live').textContent='Listings couldn’t load right now.';}}
 if(SB){loadAds();setInterval(()=>{if(!document.hidden)loadAds();},30000);}else offline();
+/* sale reports: players report Trading Hub sales; only admin-approved ones are public */
+let SALES={},SALES_OFF=false;
+const isoDay=d=>new Date(d).toISOString().slice(0,10);
+const fmDay=s=>{const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:Math.round((b[m-1]+b[m])/2);};
+async function loadSales(){if(!SB)return;try{const rows=await sbFetch(`/rest/v1/sales?select=car,price,serial,upgrades,sold_at&sold_at=gte.${isoDay(Date.now()-90*864e5)}&order=sold_at.desc&limit=1000`);const m={};for(const r of rows)(m[r.car]=m[r.car]||[]).push(r);SALES=m;SALES_OFF=false;if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderSales(BYID[VIEW.slice(4)]);}catch(e){if(/PGRST205|42P01|does not exist|Could not find the table/.test(e.message))SALES_OFF=true;}}
+function renderSales(x){const el=$('#csales');if(!el)return;const all=SALES[x.n]||[];const cut=isoDay(Date.now()-30*864e5);const med=median(all.filter(r=>r.sold_at>=cut).map(r=>r.price));const n30=all.filter(r=>r.sold_at>=cut).length;
+ el.innerHTML=`<div class="sh"><div><h2>Recent sales</h2><p class="sub">${med!=null?`Median of ${n30} reported sale${n30>1?'s':''} in the last 30 days: <b class="val">${g(med)}</b>`:'No reported sales yet. Seen this car sell at the Trading Hub?'}</p></div><button class="btn" type="button" data-rep="${esc(x.n)}">Report a sale</button></div>${all.length?`<table class="dt sl"><tr class="hd"><td>Date</td>${isLim(x.n)?'<td>Serial</td>':''}<td>Upgrades</td><td class="p">Sold for</td></tr>${all.slice(0,12).map(r=>`<tr><td>${fmDay(r.sold_at)}</td>${isLim(x.n)?`<td>${r.serial?'#'+r.serial:'–'}</td>`:''}<td>${r.upgrades?fm(r.upgrades):'–'}</td><td class="p"><span class="val">${g(r.price)}</span></td></tr>`).join('')}</table>`:''}`;}
+if(SB){loadSales();setInterval(()=>{if(!document.hidden)loadSales();},300000);}
+{const sel=$('#sCar');sel.innerHTML=[...V].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<option value="${esc(x.n)}">${esc(x.n)}</option>`).join('');
+ const serT=()=>{$('#sSerW').hidden=!isLim(sel.value);};sel.addEventListener('change',serT);
+ const sMsg=(t,k)=>{const m=$('#saleMsg');m.textContent=t;m.className='msg '+(k||'');};
+ window.openSale=n=>{if(n&&BY[n])sel.value=n;serT();if(!$('#sDate').value)$('#sDate').value=isoDay(Date.now()-new Date().getTimezoneOffset()*6e4);$('#sDate').max=isoDay(Date.now()+864e5);sMsg('');$('#saleBtn').disabled=false;openOv('#sale');setTimeout(()=>$('#sPrice').focus(),30);};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(!b)return;e.preventDefault();openSale(b.dataset.rep||(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)]?BYID[VIEW.slice(4)].n:''));});
+ $('#saleForm').addEventListener('submit',async e=>{e.preventDefault();
+  const car=sel.value,price=Math.round(+$('#sPrice').value),ser=$('#sSer').value.trim(),proof=$('#sProof').value.trim(),rbx=$('#sRbx').value.trim(),day=$('#sDate').value;
+  if(!BY[car])return sMsg('Pick the car that sold.','bad');
+  if(!(price>=1&&price<=10000000))return sMsg('Enter the price in Gold (a whole number).','bad');
+  if(isLim(car)&&ser&&!(+ser>=1&&+ser<=100000&&Number.isInteger(+ser)))return sMsg('Serial should be a whole number like 42.','bad');
+  if(proof&&!/^https:\/\/\S{4,}$/.test(proof))return sMsg('Screenshot link should start with https://','bad');
+  if(rbx&&!/^[A-Za-z0-9_]{3,20}$/.test(rbx))return sMsg('Roblox username: 3–20 letters, numbers or _.','bad');
+  if(!db||SALES_OFF)return sMsg('Sale reports open very soon. Try again in a little while!','bad');
+  const btn=$('#saleBtn');btn.disabled=true;sMsg('Sending…');
+  try{await sbFetch('/rest/v1/rpc/report_sale',{method:'POST',body:JSON.stringify({token:TOKEN,p:{car,price,serial:isLim(car)&&ser?+ser:null,upgrades:+$('#sUp').value||0,sold_at:day||null,proof,rbx,note:''}})});
+   sMsg('Thanks! It’ll show on the car page once it’s checked.','ok');$('#sPrice').value='';$('#sSer').value='';$('#sProof').value='';setTimeout(()=>{btn.disabled=false;},3000);}
+  catch(err){btn.disabled=false;sMsg(/rate limited/.test(err.message)?'You’ve sent a lot of reports. Try again in an hour.':/queue full/.test(err.message)?'Lots of reports waiting right now. Try again later.':'Couldn’t send that. Check the details and try again.','bad');}});
+}
 
 /* routing */
 let VIEW='market';

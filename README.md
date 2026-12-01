@@ -37,3 +37,8 @@ Car data is the `RAW` list near the top of the script in `index.html`:
 4. In AdSense → Privacy & messaging, turn on the Google consent message (EEA/UK/Swiss visitors).
 5. Optional: create display ad units and paste their IDs into `adSlots`.
 Pages for review: about.html, privacy.html, terms.html, contact.html. Ads are non-personalized.
+
+## Sale reports
+- Run `sales.sql` in Supabase (SQL Editor) once, then add an admin key hash (see the bottom of the file).
+- Players use "Report a sale" (car pages, Listings, footer). Reports stay private until approved.
+- Review at `/admin.html` with the admin key. Approved sales show on the car page with a 30-day median.
