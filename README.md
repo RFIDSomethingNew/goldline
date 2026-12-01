@@ -28,3 +28,12 @@ Car data is the `RAW` list near the top of the script in `index.html`:
 - Limited, Legend and Xmas cars: `value` is the in-game Gold value, marked `"game"`.
 - Cash cars: value comes from the shop price via the formula (`ECON` settings: 4,000 Cash/Gold rising to 9,375 for expensive cars).
 - Serial pricing: `SER` settings. Customization: `ECO` settings (up to +35% at $10M).
+
+## AdSense
+1. Buy the domain (goldlinesdrp.in) and connect it in repo Settings → Pages → Custom domain.
+2. Set `contactEmail` in `config.js` to a real inbox.
+3. Sign up at adsense.google.com with the domain, then put your publisher ID in `config.js` (`adsenseClient`)
+   and create `ads.txt` with: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+4. In AdSense → Privacy & messaging, turn on the Google consent message (EEA/UK/Swiss visitors).
+5. Optional: create display ad units and paste their IDs into `adSlots`.
+Pages for review: about.html, privacy.html, terms.html, contact.html. Ads are non-personalized.
