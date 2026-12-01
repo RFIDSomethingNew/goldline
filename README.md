@@ -30,7 +30,7 @@ Car data is the `RAW` list near the top of the script in `index.html`:
 - Serial pricing: `SER` settings. Customization: `ECO` settings (up to +35% at $10M).
 
 ## AdSense
-1. Buy the domain (goldlinesdrp.in) and connect it in repo Settings → Pages → Custom domain.
+1. Buy the domain (goldline.space) and connect it in repo Settings → Pages → Custom domain.
 2. Set `contactEmail` in `config.js` to a real inbox.
 3. Sign up at adsense.google.com with the domain, then put your publisher ID in `config.js` (`adsenseClient`)
    and create `ads.txt` with: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
