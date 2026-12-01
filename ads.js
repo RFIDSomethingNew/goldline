@@ -9,19 +9,23 @@
   var client = (C.adsenseClient || '').trim();
   if (!/^ca-pub-\d{10,20}$/.test(client)) return;
 
-  var m = document.createElement('meta');
-  m.name = 'google-adsense-account';
-  m.content = client;
-  document.head.appendChild(m);
+  if (!document.querySelector('meta[name="google-adsense-account"]')) {
+    var m = document.createElement('meta');
+    m.name = 'google-adsense-account';
+    m.content = client;
+    document.head.appendChild(m);
+  }
 
   window.adsbygoogle = window.adsbygoogle || [];
   window.adsbygoogle.requestNonPersonalizedAds = 1;
 
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) { /* already in the page head */ } else {
   var s = document.createElement('script');
   s.async = true;
   s.crossOrigin = 'anonymous';
   s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
   document.head.appendChild(s);
+  }
 
   var slots = C.adSlots || {};
   function fill() {

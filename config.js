@@ -8,7 +8,7 @@ window.GOLDLINE_CONFIG = {
 
   // Google AdSense. Paste your publisher ID (looks like "ca-pub-1234567890123456").
   // Ads stay off while this is empty. Also put the same ID in ads.txt.
-  adsenseClient: "",
+  adsenseClient: "ca-pub-3101573744812871",
 
   // Optional: ad unit IDs for the fixed ad boxes (AdSense > Ads > By ad unit > Display ads).
   // Leave empty to rely on Auto ads only.
