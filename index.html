@@ -520,8 +520,9 @@ $('#clr').addEventListener('click',()=>{S.you=[];S.them=[];S.ys=[];S.ts=[];S.yu=
 /* picker modal */
 let PT=null,lastFocus=null;
 const AD={have:[],want:[],hs:[],ws:[],hu:[],wu:[]};const ADK={have:'hs',want:'ws'},ADU={have:'hu',want:'wu'};
-function openOv(id){lastFocus=document.activeElement;$(id).classList.add('on');}
-function closeOv(el){el.classList.remove('on');if(lastFocus)lastFocus.focus();}
+const OVS=[];
+function openOv(id){const el=$(id);const i=OVS.findIndex(o=>o.el===el);if(i>=0)OVS.splice(i,1);OVS.push({el,f:document.activeElement});el.style.zIndex=60+OVS.length;el.classList.add('on');}
+function closeOv(el){el.classList.remove('on');el.style.zIndex='';const i=OVS.findIndex(o=>o.el===el);const f=i>=0?OVS.splice(i,1)[0].f:null;if(f&&f.focus)f.focus();}
 function openPick(to){PT=to;$('#pickT').textContent=to==='you'?'Add to your offer':to==='them'?'Add to their offer':to==='have'?'Add to offering':'Add to wants';$('#pq').value='';renderPG();openOv('#pick');setTimeout(()=>$('#pq').focus(),30);}
 function renderPG(){const q=$('#pq').value.trim().toLowerCase();$('#pgrid').innerHTML=V.filter(x=>x.n.toLowerCase().includes(q)).sort((a,b)=>b.v-a.v).map(x=>card(x,'b')).join('')||'<p class="state">No vehicle found</p>';}
 $('#pq').addEventListener('input',renderPG);
@@ -539,7 +540,7 @@ function openCust(k,i){CE={k,i};const A=ARR(k),n=A.n[i],x=BY[n];
 $('#cust').addEventListener('input',()=>{if(CE)custVal();});
 $('#cust').addEventListener('click',e=>{const u=e.target.closest('[data-uv]');if(u){$('#cuU').value=+u.dataset.uv?(+u.dataset.uv).toLocaleString('en-US'):'';custVal();return}if(e.target.id==='cuSave'){const A=ARR(CE.k);if($('#cuS'))A.s[CE.i]=snOk($('#cuS').value);A.u[CE.i]=upOk($('#cuU').value);closeOv($('#cust'));CE.k==='you'||CE.k==='them'?renderCalc():renderChips();}});
 for(const ov of document.querySelectorAll('.ov'))ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))closeOv(ov);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.ov.on:last-of-type')||document.querySelector('.ov.on');if(o)closeOv(o);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=OVS.length?OVS[OVS.length-1].el:document.querySelector('.ov.on');if(o)closeOv(o);}});
 
 /* car page */
 let ADS=[];
