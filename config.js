@@ -1,6 +1,6 @@
-// GoldLine settings. Paste your Supabase project URL and anon (public) key here.
-// Supabase dashboard > Project Settings > API. The anon key is safe to publish.
+// GoldLine settings: Supabase project URL and publishable (public) key.
+// The publishable key is safe to publish; listings are protected by the database rules in supabase.sql.
 window.GOLDLINE_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://kqdxixddmefiqggjlwsc.supabase.co",
+  supabaseAnonKey: "sb_publishable_Rhae7ChkBXNPrp9NGJfTFA_ZdsKAZYt"
 };

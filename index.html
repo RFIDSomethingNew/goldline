@@ -564,7 +564,7 @@ $('#v-car').addEventListener('click',e=>{const c=e.target.closest('[data-sn]');i
 /* trading */
 /* listings backend: Supabase (free). Fill in config.js; without it the site shows example listings. */
 const CFG=window.GOLDLINE_CONFIG||{};const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey?{u:CFG.supabaseUrl.replace(/\/$/,''),k:CFG.supabaseAnonKey}:null;
-const sbFetch=(path,opt={})=>fetch(SB.u+path,{...opt,headers:{apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json',...(opt.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
+const sbFetch=(path,opt={})=>fetch(SB.u+path,{...opt,headers:{apikey:SB.k,...(SB.k.startsWith('eyJ')?{Authorization:'Bearer '+SB.k}:{}),'Content-Type':'application/json',...(opt.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let TOKEN=lsGet('gl-token');if(!TOKEN){TOKEN=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');lsSet('gl-token',TOKEN);}
 let MYAD=lsGet('gl-myad'),db=!!SB,live=false,MODE='all';
@@ -611,7 +611,7 @@ $('#adForm').addEventListener('submit',async e=>{
 });
 function setLive(){LIVEN=ADS.length;renderStats();$('#live').innerHTML=`<b>●</b> ${ADS.length} listing${ADS.length===1?'':'s'}${db?'':' (examples)'}`;}
 function offline(){ADS=SAMPLE;setLive();renderAds();}
-async function loadAds(){try{const rows=await sbFetch('/rest/v1/ads?select=*&order=created.desc&limit=60');ADS=rows.map(r=>clean({...r,id:r.id,created:Date.parse(r.created)})).filter(Boolean);live=true;setLive();renderAds();if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderCar(BYID[VIEW.slice(4)]);}catch(e){if(!live)$('#live').textContent='Listings couldn’t load right now.';}}
+async function loadAds(){try{const rows=await sbFetch('/rest/v1/ads?select=id,rbx,have,hs,hu,want,ws,wu,gold,note,created,sample&order=created.desc&limit=60');ADS=rows.map(r=>clean({...r,id:r.id,created:Date.parse(r.created)})).filter(Boolean);live=true;setLive();renderAds();if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderCar(BYID[VIEW.slice(4)]);}catch(e){if(!live)$('#live').textContent='Listings couldn’t load right now.';}}
 if(SB){loadAds();setInterval(()=>{if(!document.hidden)loadAds();},30000);}else offline();
 
 /* routing */

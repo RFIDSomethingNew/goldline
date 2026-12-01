@@ -1,6 +1,6 @@
 -- GoldLine listings database. Paste this whole file into Supabase > SQL Editor > New query > Run.
 
-create extension if not exists pgcrypto;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.ads (
   id          uuid primary key default gen_random_uuid(),
@@ -30,7 +30,7 @@ grant select (id, rbx, have, hs, hu, want, ws, wu, gold, note, created, sample) 
 -- Max 1 new listing per browser every 2 minutes, and listings older than 14 days are cleaned up.
 create or replace function public.post_ad(p jsonb, token text)
 returns uuid language plpgsql security definer set search_path = public as $$
-declare h text := encode(digest(token, 'sha256'), 'hex'); new_id uuid;
+declare h text := encode(extensions.digest(token, 'sha256'), 'hex'); new_id uuid;
 begin
   if token is null or length(token) < 32 then raise exception 'bad token'; end if;
   if exists (select 1 from ads where token_hash = h and created > now() - interval '2 minutes') then
@@ -57,7 +57,7 @@ end $$;
 -- Delete your own listing (needs the same browser token).
 create or replace function public.delete_ad(ad_id uuid, token text)
 returns void language sql security definer set search_path = public as $$
-  delete from ads where id = ad_id and token_hash = encode(digest(token, 'sha256'), 'hex');
+  delete from ads where id = ad_id and token_hash = encode(extensions.digest(token, 'sha256'), 'hex');
 $$;
 
 revoke all on function public.post_ad(jsonb, text) from public;
