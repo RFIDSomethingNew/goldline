@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldLine · San Diego Roleplay Trading Values</title>
+<meta name="description" content="Gold values, trade calculator and trade listings for every car in the Roblox game San Diego Roleplay. Unofficial fan site.">
+<meta property="og:title" content="GoldLine · San Diego Roleplay Trading Values">
+<meta property="og:description" content="Check what every SDRP car is worth in Gold before you trade.">
+<meta property="og:image" content="img/mercel-aether-concept.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect x=%221%22 y=%2216%22 width=%227%22 height=%2213%22 fill=%22%23d9a628%22/%3E%3Crect x=%2211%22 y=%228%22 width=%227%22 height=%2221%22 fill=%22%23d9a628%22/%3E%3Crect x=%2221%22 y=%221%22 width=%227%22 height=%2228%22 fill=%22%23d9a628%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a real vehicle exchange for a Roblox game economy; ChatGPT homepage look (photo hero, stat strip, badge cards) on the StockX + Game.Guide engine
+   IDEA a sneaker-style exchange where each car is a product with a value, history and listings
+   PICTURE rarity-tinted vehicle tiles in a grid, a StockX product page per car with a value chart, Game.Guide trade rows
+   COLOUR white, soft grey, near-black ink and buttons, gold accent for the currency, tier tints, market green/red
+   TYPE Inter throughout, tabular figures
+   LAYOUT sticky header; market = photo-style hero, stat strip, radar + exchange grid with movers sidebar; car page, calculator, trading by hash */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--soft:light-dark(#f5f5f4,#17181b);--card:light-dark(#ffffff,#141518);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#6e6e6e,#9c9ca3);--line:light-dark(#e7e7e5,#26272c);--car:light-dark(rgba(20,20,20,.28),rgba(255,255,255,.34));--wheel:light-dark(rgba(20,20,20,.55),rgba(255,255,255,.55));--gold:#d9a628;--photo:light-dark(#f3f4f2,#1c1d20);--goldink:light-dark(#8a6410,#ecc05a);--up:light-dark(#0f7b45,#3ccf7b);--down:light-dark(#c4362c,#f2665b);--c0:#8d8d8d;--c1:#2f7bf5;--c2:#8b54e8;--c3:#e09b14;--c4:#e2444f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;flex:none}
+.srch{flex:1;max-width:560px;position:relative}
+.srch input{width:100%;height:42px;border:1px solid var(--line);border-radius:999px;background:var(--soft);padding:0 16px 0 40px;font-size:16px}
+.srch>svg{position:absolute;left:14px;top:13px;color:var(--mut)}
+.sres{position:absolute;left:0;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px rgba(0,0,0,.3);padding:6px;list-style:none;margin:0;max-height:380px;overflow:auto}
+.sres li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+.sres li:hover,.sres li.on{background:var(--soft)}
+.hl{display:flex;gap:6px;margin-left:auto;align-items:center}
+.hl a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.hl a.cur{background:#f1d487;color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:46px;align-items:center}
+.cats::-webkit-scrollbar{display:none}
+.cats button{border:0;background:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap;color:var(--mut)}
+.cats button:hover{color:var(--ink)}
+.cats button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+.view{display:none;padding-block:24px 56px}
+.view.on{display:block}
+h1{font-family:Manrope,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0}
+h2{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.03em;margin:0}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:10px}
+.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.lead{color:var(--mut);margin:6px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.tools select{height:38px;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--card);font-size:14px;font-weight:600}
+.count{font-size:14px;color:var(--mut)}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.tile{position:relative;border-radius:12px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:var(--photo);isolation:isolate}
+.tile.none::after{content:"";position:absolute;left:13%;right:13%;bottom:17.5%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.2),transparent);z-index:-1}
+.tile svg{width:82%;height:auto}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1.5%;box-sizing:border-box}
+.tile.has svg{display:none}
+.tile.sm{aspect-ratio:16/10;border-radius:6px;width:100%}
+.val{font-weight:800;white-space:nowrap}
+.val::before{content:"";display:inline-block;width:15px;height:10px;margin-right:6px;vertical-align:1px;background:linear-gradient(180deg,#fbe7a6 0%,#e9bd47 45%,#b8850f 100%);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+.tier{font-size:12px;font-weight:700;color:var(--tc)}
+.chg{font-size:12px;font-weight:700;white-space:nowrap}
+.chg.u{color:var(--up)}.chg.d{color:var(--down)}.chg.f{color:var(--mut)}
+.feed{border:1px solid var(--line);border-radius:14px;background:var(--card);position:sticky;top:126px}
+.feed h2{font-size:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.feed ul{list-style:none;margin:0;padding:6px}
+.feed li a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none}
+.feed li a:hover{background:var(--soft)}
+.feed .t{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .s{font-size:12px;color:var(--mut)}
+.feed .tile{border-radius:6px}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.pd .pic{border-radius:16px;aspect-ratio:16/10}
+.pd .pic svg{width:78%}
+.pd .tier{font-size:13px}
+.sub{color:var(--mut);margin:4px 0 16px;font-size:15px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.box .big{font-size:34px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:baseline;gap:10px}
+.box .big .chg{font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.mini div+div{border-left:1px solid var(--line);padding-left:12px}
+.mini span{display:block;font-size:12px;color:var(--mut)}
+.mini b{font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ba .btn{height:46px}
+.adsn{margin-top:14px;font-size:14px;text-align:center}
+.adsn a{font-weight:700;color:var(--up)}
+.sec{margin-top:40px}
+.sec h2{margin-bottom:14px}
+.fig{position:relative;height:260px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:12px;fill:var(--mut)}
+.dt{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dt td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.dt tr:last-child td{border-bottom:0}
+.dt td:first-child{color:var(--mut);width:40%}
+.dt td:last-child{font-weight:700;text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);gap:16px;align-items:start;margin-top:20px}
+.side{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.side .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.side .hd h2{font-size:16px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{position:relative;border-radius:10px;aspect-ratio:1;border:1px dashed var(--line);background:var(--soft);display:grid;place-items:center;color:var(--mut);font-size:24px;padding:0}
+.slot:hover{border-color:var(--ink);color:var(--ink)}
+.slot.f{position:relative;border-style:solid;border-color:transparent;padding:6px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;cursor:default;background:var(--photo)}
+.slot.f .tile{margin-top:6px;background:none}.slot.f .tile::after{display:none}
+.slot .sn{font-size:11px;font-weight:700;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .sv{font-size:11px;font-weight:800;color:var(--ink)}
+.slot .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:6px;border:0;background:var(--card);color:var(--mut);font-size:14px;line-height:1}
+.gl{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mut)}
+.gl input{width:110px;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);font-size:16px}
+.res{text-align:center;padding:18px 12px;border-radius:14px;background:var(--soft);position:sticky;top:130px}
+.badge{display:inline-block;font-weight:800;font-size:15px;padding:6px 14px;border-radius:8px;color:#fff;background:var(--mut);letter-spacing:.01em}
+.badge.win{background:var(--up)}.badge.loss{background:var(--down)}.badge.fair{background:var(--c3)}
+.vs{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;margin:16px 0 8px;gap:6px}
+.vs span:nth-child(2){color:var(--mut);font-weight:500}
+.bar{display:flex;height:8px;border-radius:9px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%;transition:width .3s}
+.bar i:first-child{background:var(--up)}.bar i:last-child{background:var(--down)}
+.rnote{font-size:13px;color:var(--mut);margin:12px 0 0}
+.res .acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.res .btn{height:34px;padding:0 12px;font-size:13px}
+.tf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.tf input{height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--soft);font-size:16px;flex:1 1 220px;max-width:360px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft)}
+.seg button{border:0;background:none;border-radius:999px;height:32px;padding:0 12px;font-size:13px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.live{font-size:13px;color:var(--mut);margin-left:auto}
+.live b{color:var(--up)}
+.ad{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:12px}
+.ad .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+.ad .who{font-weight:800}
+.ad .when{font-size:12px;color:var(--mut)}
+.ex{font-size:11px;font-weight:700;color:var(--goldink);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px}
+.ad .tb{margin-left:auto;display:flex;gap:8px}
+.ad .tb .btn{height:34px;font-size:13px}
+.adb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}
+.adb .lab{font-size:11px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.adb .lab.w{text-align:right}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ms.r{direction:rtl}
+.ms .slot{cursor:default;font-size:0}
+.ms .slot.f{direction:ltr}
+.ms .slot.g{background:linear-gradient(160deg,#f6e3a8,#d9a628);border:0;font-size:12px;font-weight:800;color:#3a2a00;padding:4px;text-align:center}
+.mid{text-align:center}
+.mid .vs{font-size:15px;margin:0 0 6px}
+.mid .badge{font-size:12px;padding:3px 9px;margin-top:8px}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0;overflow-wrap:anywhere}
+.how{font-size:13px;color:var(--mut);background:var(--soft);border-radius:10px;padding:10px 14px}
+.state{color:var(--mut);font-size:14px}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+.ov.on{display:flex}
+.mo{background:var(--bg);border-radius:16px;width:min(760px,100%);padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.mo .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mo .close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.mo input.q{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--soft);font-size:16px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px;max-height:55vh;overflow:auto;padding:2px}
+.pg .card{cursor:pointer}
+.fl{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.tx{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;background:var(--soft);border-radius:999px;padding:3px 3px 3px 10px}
+.chip button{border:0;background:none;width:24px;height:24px;color:var(--mut)}
+.chip.add{padding:3px 12px;border:1px dashed var(--line);background:none;cursor:pointer}
+.msg{font-size:13px;min-height:1.3em;margin:10px 0 0}
+.msg.bad{color:var(--down)}.msg.ok{color:var(--up)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:13px;color:var(--mut)}
+.val,.box .big,.vs,.res .vs{font-family:Manrope,sans-serif}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.bm{height:30px;width:30px;display:flex;align-items:flex-end;gap:4px}
+.bm i{display:block;background:var(--gold);width:7px;border-radius:2px 2px 0 0}.bm i:nth-child(1){height:13px}.bm i:nth-child(2){height:21px}.bm i:nth-child(3){height:30px}
+.brand b{font:800 22px/1 Manrope,sans-serif;letter-spacing:-.04em;display:block}
+.brand small{font-size:11px;font-weight:600;color:var(--mut);display:block;margin-top:3px}
+.hl em{font-style:normal;font-size:11px;background:var(--gold);color:#111;border-radius:999px;padding:1px 6px;margin-left:4px}
+.hl em:empty{display:none}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.hi{display:flex;gap:8px;align-items:center}
+.hero{position:relative;z-index:6;color:#fff;background:#151b22;isolation:isolate}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero.photo .hcar{visibility:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(28% 40% at 78% 70%,rgba(217,166,40,.35),transparent 70%),radial-gradient(22% 30% at 62% 30%,rgba(70,120,190,.35),transparent 70%),radial-gradient(30% 45% at 92% 20%,rgba(226,68,79,.22),transparent 70%),linear-gradient(120deg,#10151b 0%,#1b2430 55%,#232b36 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,21,27,.92) 0%,rgba(16,21,27,.65) 45%,rgba(16,21,27,.1) 80%)}
+.hin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;min-height:360px;padding-block:44px}
+.eyb{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:#e9d39a}
+.eyb span{height:2px;width:36px;background:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(38px,4.6vw,60px);letter-spacing:-.045em;margin:12px 0 8px;line-height:1.03}
+.hero p{font-size:18px;color:#d8dce1;margin:0 0 22px}
+.sbar{position:relative;background:#fff;color:#141414;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:12px;max-width:640px;height:58px}
+.sbar input{border:0;outline:0;flex:1;font-size:16px;background:none;color:#141414;height:100%}
+.sbar>button{border:0;border-radius:9px;background:var(--gold);color:#111;font-weight:800;padding:0 22px;height:46px}
+.sbar .sres{top:64px;color:var(--ink);z-index:30;max-height:min(420px,60vh)}
+.hcar{overflow:hidden}
+.qf{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.qf button{background:rgba(22,29,37,.7);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px}
+.qf button:hover,.qf button[aria-pressed=true]{background:#fff;color:#141414}
+.hcar{position:relative;align-self:end;text-align:right}
+.hcar svg,.hcar img{width:100%;max-width:560px;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}
+.hcar img{display:block;margin-left:auto;aspect-ratio:16/10;object-fit:contain;margin-block:-10px -20px}
+.hcar a{display:block}
+.hcar svg{--car:#c9ced6;--wheel:#2a2f36}
+.hcap{font-size:13px;color:#aeb5be;margin-top:6px}
+.hcap b{color:#fff}
+.stats{border-bottom:1px solid var(--line)}
+.st{display:flex;align-items:stretch;padding-block:20px}
+.stat{flex:1;display:flex;align-items:center;gap:14px;padding:6px 18px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.sic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--goldink);flex:none}
+.stat span.l{display:block;font-size:12px;color:var(--mut)}
+.stat strong{display:block;font:800 21px/1.2 Manrope,sans-serif;letter-spacing:-.02em;margin:2px 0}
+.pill2{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:3px 7px;background:color-mix(in srgb,var(--up) 13%,transparent);color:var(--up)}
+.pill2.d{background:color-mix(in srgb,var(--down) 13%,transparent);color:var(--down)}
+.pill2.n{background:var(--soft);color:var(--mut)}
+.spark{width:170px;padding-left:18px;align-self:center}
+.spark svg{width:100%;height:64px;display:block}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
+.shd{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.shd p{color:var(--mut);margin:4px 0 0;font-size:14px}
+.shd>a{color:var(--goldink);text-decoration:none;font-weight:700;font-size:14px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl select{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--card);font-size:14px;font-weight:600}
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;text-align:left;padding:0;text-decoration:none;transition:transform .18s,box-shadow .18s;box-shadow:0 3px 12px rgba(0,0,0,.03)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.card .tile{border-radius:0;aspect-ratio:16/10}
+.cover{position:absolute;inset:0;z-index:1}
+.tg.xm{background:linear-gradient(135deg,#c8102e,#0f7b45);color:#fff}
+.tg.lg{background:linear-gradient(135deg,#f3d27a,#c58f12);color:#2a1a00}
+.tg{position:absolute;left:10px;top:10px;z-index:2;background:#17191c;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;padding:5px 8px;border-radius:6px}
+.star{position:absolute;right:9px;top:9px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#252525;font-size:17px;line-height:1}
+.star.on{color:#b58b29}
+.info{display:grid;padding:12px 14px 14px}
+.info .nm{font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .lb{font-size:11px;color:var(--mut);margin-top:10px}
+.pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-top:2px}
+.pr>*{flex:none;white-space:nowrap}
+.pr .val{font-size:16px}
+.pr small{font-size:10px;font-weight:500;color:var(--mut)}
+.mv{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.mvt{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.mvt button{flex:1;border:1px solid transparent;background:none;border-radius:9px;height:38px;font-size:13px;font-weight:700;color:var(--mut)}
+.mvt button[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
+.mvr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600}
+.mvr:last-child{border-bottom:0}
+.mvr:hover{background:var(--soft)}
+.mvr .tile{border-radius:6px}
+.mvr span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc2{border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;background:var(--card)}
+.sc2.deal{background:light-dark(#fbfaf5,#17160f)}
+.sc2 h3{font:800 19px Manrope,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.sc2 p{color:var(--mut);font-size:14px;margin:0 0 14px}
+.sc2 a{color:var(--goldink);font-weight:700;font-size:14px;text-decoration:none}
+@media(max-width:1200px){.vg{grid-template-columns:repeat(3,minmax(0,1fr))}.cg{grid-template-columns:minmax(0,1fr) 300px}.spark{display:none}}
+@media(max-width:980px){.cg{grid-template-columns:minmax(0,1fr)}.vg{grid-template-columns:repeat(2,minmax(0,1fr))}.hin{grid-template-columns:minmax(0,1fr)}.hcar{display:none}.st{flex-wrap:wrap}.stat{flex:1 1 45%;border-right:0;padding:10px 0}}
+@media(max-width:600px){.brand small{display:none}.hero p{font-size:16px}.sbar{height:52px}.sbar>button{padding:0 14px;height:40px}.vg{gap:10px}.info{padding:10px}.pr{flex-direction:column;align-items:flex-start}.hl a:not([data-v]){display:none}}
+.sni{position:absolute;left:4px;top:4px;z-index:2;display:flex;align-items:center;background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:0 4px;height:24px}
+.sni span{font-size:11px;font-weight:800;color:var(--goldink)}
+.sni input{width:52px;border:0;background:none;font-size:13px;font-weight:700;padding:0 2px;height:22px}
+.slot.lim .x{z-index:3}
+.snb{position:absolute;left:4px;top:4px;z-index:2;font-size:10px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 5px}
+.serbox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.serbox label{font-size:13px;font-weight:700}
+.serrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.serrow .hash{font-weight:800;color:var(--goldink);font-size:18px}
+.serrow input{width:110px;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--soft);font-size:16px;font-weight:700}
+.serval{margin-left:auto;font-size:13px;color:var(--mut)}
+.serval b{font-size:20px;color:var(--ink);margin-left:6px}
+.serchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.serchips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--mut)}
+.serchips button b{color:var(--ink)}
+.serchips button:hover{border-color:var(--gold)}
+.sernote{font-size:12px;color:var(--mut);margin:8px 0 0}
+.chsn{width:78px;height:26px;border:1px solid var(--gold);border-radius:999px;background:var(--card);font-size:12px;font-weight:700;padding:0 8px;margin-left:6px}
+.cz{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;cursor:pointer}
+.cz:focus-visible{outline:2px solid var(--ink)}
+.ctags{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ctags .snb{position:static}
+.upb{font-size:10px;font-weight:800;background:var(--gold);color:#2a1a00;border-radius:4px;padding:1px 5px}
+.cz .tile{flex:1 1 auto;min-height:0;aspect-ratio:auto;width:100%}
+.ctags.r{left:auto;right:26px}
+.cub{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.cub div{display:flex;justify-content:space-between;font-size:14px}
+.cub span{color:var(--mut)}
+.cub .tot{border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.cub .tot span{color:var(--ink);font-weight:700}
+#custBody .tile{margin-bottom:6px}
+.chip .chn{all:unset;cursor:pointer;font-size:13px;font-weight:700}
+.chip .chn:hover{text-decoration:underline}
+@media(max-width:1080px){.mk{grid-template-columns:minmax(0,1fr)}.feed{position:static}.row6{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.res{grid-column:1/-1;grid-row:1;position:static}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr);gap:20px}.hl a:not(.btn){display:none}.adb{grid-template-columns:minmax(0,1fr)}.adb .lab.w{text-align:left}.ms.r{direction:ltr}}
+@media(max-width:600px){.hb{gap:10px}.logo span{display:none}.hl .btn{padding:0 12px}.calc{grid-template-columns:minmax(0,1fr)}.res{position:sticky;top:auto;bottom:0;z-index:10;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);grid-row:auto;order:3;padding:12px}.res .rnote,.res .acts{display:none}.res .vs{margin:8px 0 6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row6{grid-template-columns:repeat(2,minmax(0,1fr))}.ad .tb{margin-left:0;width:100%}.ad .top{flex-wrap:wrap}.mini{grid-template-columns:minmax(0,1fr)}.mini div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="whl"><circle r="7.5" style="fill:var(--wheel)"/><circle r="3.2" fill="#fff" opacity=".55"/></g>
+<symbol id="b-sedan" viewBox="0 0 120 48"><path d="M7 35 L9 27 Q11 24 18 23 L34 21 L45 13 Q48 11 53 11 L76 11 Q81 11 85 15 L93 22 L108 24 Q113 25 113 30 L113 35 Z" style="fill:var(--car)"/><path d="M47 15 Q49 13.5 53 13.5 L64 13.5 L64 21 L38 21.5 Z M67 13.5 L76 13.5 Q80 13.5 83 16 L88 21 L67 21 Z" fill="#fff" opacity=".45"/><use href="#whl" x="30" y="36"/><use href="#whl" x="92" y="36"/></symbol>
+<symbol id="b-coupe" viewBox="0 0 120 48"><path d="M5 35 L7 29 Q9 26 20 25 L42 23 L56 15 Q60 13 66 13 L76 13.5 Q83 14.5 89 19.5 L97 25 L110 27 Q115 28 115 32 L115 35 Z" style="fill:var(--car)"/><path d="M58 17 Q61 15.5 66 15.5 L72 15.5 L72 23 L48 23.5 Z M75 15.5 Q82 16 87 21 L89 23 L75 23 Z" fill="#fff" opacity=".45"/><use href="#whl" x="27" y="36"/><use href="#whl" x="95" y="36"/></symbol>
+<symbol id="b-suv" viewBox="0 0 120 48"><path d="M8 36 L8 25 Q8 21 12 20.5 L29 19 L38 9 Q40 7 45 7 L92 7 Q96 7 98 10 L104 19 L110 21 Q113 22 113 26 L113 36 Z" style="fill:var(--car)"/><path d="M41 10.5 Q42.5 9.5 46 9.5 L66 9.5 L66 19 L33 19.5 Z M69 9.5 L91 9.5 Q94 9.5 95.5 12 L100 19 L69 19 Z" fill="#fff" opacity=".45"/><use href="#whl" x="30" y="37"/><use href="#whl" x="92" y="37"/></symbol>
+<symbol id="b-pickup" viewBox="0 0 120 48"><path d="M6 36 L6 26 Q6 22 10 21.5 L30 20.5 L40 9 Q42 8 46 8 L67 8 Q70 8 71 11 L71 21 L112 21 Q114 21 114 24 L114 36 Z" style="fill:var(--car)"/><path d="M43 11 Q44 10.3 47 10.3 L67.5 10.3 L67.5 20.5 L34 20.8 Z" fill="#fff" opacity=".45"/><use href="#whl" x="28" y="37"/><use href="#whl" x="94" y="37"/></symbol>
+<symbol id="b-bike" viewBox="0 0 120 48"><circle cx="30" cy="34" r="10" fill="none" style="stroke:var(--wheel)" stroke-width="4"/><circle cx="90" cy="34" r="10" fill="none" style="stroke:var(--wheel)" stroke-width="4"/><path d="M30 34 L50 22 L76 21 L90 34 M50 22 L58 34 M72 21 L80 12 L88 12" fill="none" style="stroke:var(--car)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 22 Q56 13 74 15 L84 18 L72 25 L50 27 Z" style="fill:var(--car)"/></symbol>
+<symbol id="b-bus" viewBox="0 0 120 48"><path d="M6 36 L6 12 Q6 7 11 7 L110 7 Q114 7 114 12 L114 36 Z" style="fill:var(--car)"/><g fill="#fff" opacity=".45"><rect x="12" y="11" width="14" height="10" rx="1.5"/><rect x="30" y="11" width="14" height="10" rx="1.5"/><rect x="48" y="11" width="14" height="10" rx="1.5"/><rect x="66" y="11" width="14" height="10" rx="1.5"/><rect x="84" y="11" width="14" height="10" rx="1.5"/><rect x="102" y="11" width="8" height="18" rx="1.5"/></g><use href="#whl" x="26" y="37"/><use href="#whl" x="94" y="37"/></symbol>
+</defs></svg>
+
+<header>
+<div class="wrap hb">
+<a class="brand" href="#market"><span class="bm" aria-hidden="true"><i></i><i></i><i></i></span><span><b>GoldLine</b><small>San Diego RP vehicle exchange</small></span></a>
+<nav class="hl" aria-label="Main"><a href="#market" data-v="market">Exchange</a><a href="#calculator" data-v="calculator">Trade Lab</a><a href="#trading" data-v="trading">Listings</a><a href="#market" id="wlnav">Watchlist<em id="wlc"></em></a></nav>
+<div class="hi"><button class="ib" type="button" id="hs" aria-label="Search vehicles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="btn dk" type="button" id="newAd">Create listing</button></div>
+</div>
+</header>
+
+<div id="mtop">
+<section class="hero" id="hero"><img class="heroimg" id="heroimg" src="img/hero.webp" alt=""><div class="wrap hin">
+<div><div class="eyb"><span></span>San Diego Roleplay</div><h1>Every car has a market.</h1><p>Know what it's worth in Gold before you make your move.</p>
+<div class="sbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e6e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search vehicles, e.g. Apex GT, G63, Roadster" autocomplete="off" aria-label="Search vehicles"><button type="button" id="gqb">Search</button><ul class="sres" id="sres" hidden></ul></div>
+<div class="qf" id="qf"><button type="button" data-k="all">All vehicles</button><button type="button" data-k="rise">↗ Rising</button><button type="button" data-k="fall">↘ Falling</button><button type="button" data-k="limited">Legendary &amp; Mythic</button><button type="button" data-k="watch">★ Watchlist</button></div></div>
+<div class="hcar"><a id="herolink" href="#market" aria-label="Most valuable car"><img id="heroCar" alt="" hidden><svg id="heroSil" viewBox="0 0 120 48" aria-hidden="true"><use href="#b-coupe"/></svg></a><div class="hcap">Most valuable: <b id="topcar"></b></div></div>
+</div></section>
+<section class="stats"><div class="wrap st" id="stats"></div></section>
+</div>
+
+<main class="wrap">
+<section class="view" id="v-market">
+<div class="cg"><div>
+<div class="shd"><div><h2>On the radar</h2><p>Rising cars with strong demand.</p></div><a href="#market" id="viewall">View all vehicles →</a></div>
+<div class="vg" id="radar"></div>
+<div class="shd" style="margin-top:40px" id="exch"><div><h2>Vehicle exchange</h2><p id="count"></p></div><div class="ctl"><select id="cat" aria-label="Category"></select><select id="sort" aria-label="Sort"><option value="v">Value: high to low</option><option value="vl">Value: low to high</option><option value="c">Biggest gainers</option><option value="d">Demand</option><option value="s">Top speed</option><option value="L">Most listed in Hub</option><option value="n">Name</option></select></div></div>
+<div class="vg" id="grid"></div>
+</div>
+<aside>
+<div class="shd"><div><h2>Market movers</h2><p>Biggest value changes this week.</p></div></div>
+<div class="mv"><div class="mvt" id="mvt"><button type="button" data-d="up" aria-pressed="true">↗ Risers</button><button type="button" data-d="down" aria-pressed="false">↘ Decliners</button></div><div id="mvl"></div></div>
+<div class="sc2 deal"><h3>Trade Lab</h3><p>Fill both offers and see if a trade is a win before you accept it.</p><a href="#calculator">Compare a trade →</a></div>
+<div class="sc2"><h3>Selling a car?</h3><p>Post what you have and what you want. Players browse listings live.</p><a href="#trading">Browse listings →</a></div>
+</aside></div>
+</section>
+
+<section class="view" id="v-car"></section>
+
+<section class="view" id="v-calculator">
+<div class="crumb">San Diego Roleplay</div>
+<h1>Trade calculator</h1>
+<p class="lead">Fill both offers to see if a trade is a win, fair or a loss before you accept it. Tap a car to add its serial number (Limiteds) and its upgrade value: customization adds up to +35% at $10M of upgrades.</p>
+<div class="calc">
+<div class="side"><div class="hd"><h2>Your offer</h2><span class="val" id="tY">0</span></div><div class="slots" id="sY"></div><label class="gl">Plus Gold<input type="number" id="gY" min="0" step="1" inputmode="numeric" placeholder="0"></label></div>
+<div class="res" id="res" aria-live="polite"><span class="badge" id="rb">Add vehicles</span><div class="vs"><span id="rY">0</span><span>vs</span><span id="rT">0</span></div><div class="bar" aria-hidden="true"><i id="bY"></i><i id="bT"></i></div><p class="rnote" id="rn"></p><div class="acts"><button class="btn" type="button" id="swap">Swap</button><button class="btn" type="button" id="clr">Clear</button></div></div>
+<div class="side"><div class="hd"><h2>Their offer</h2><span class="val" id="tT">0</span></div><div class="slots" id="sT"></div><label class="gl">Plus Gold<input type="number" id="gT" min="0" step="1" inputmode="numeric" placeholder="0"></label></div>
+</div>
+</section>
+
+<section class="view" id="v-trading">
+<div class="crumb">San Diego Roleplay</div>
+<h1>Trading</h1>
+<p class="lead">Live trade listings from players. Each verdict is from your side, if you took the deal.</p>
+<div class="tf"><input type="search" id="adq" placeholder="Search a car or player" aria-label="Search listings"><div class="seg" id="adSeg"><button type="button" data-m="all" aria-pressed="true">All</button><button type="button" data-m="has">Has</button><button type="button" data-m="wants">Wants</button></div><span class="live" id="live">Loading…</span></div>
+<p class="how">The Trading Hub sells for Gold only. To swap, each player lists their car and the other buys it, or one side pays the difference in Gold.</p>
+<div id="adList" style="margin-top:14px"></div>
+</section>
+</main>
+<footer><div class="wrap">GoldLine is an unofficial fan project, not affiliated with San Diego Roleplay, San Diego Border Community or Roblox. Car prices and stats from community guides. Gold values, value history and changes are sample data for this prototype.</div></footer>
+
+<div class="ov" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickT"><div class="mo"><div class="mh"><h2 id="pickT">Add a vehicle</h2><button class="close" type="button" data-close aria-label="Close">×</button></div><input class="q" id="pq" type="search" placeholder="Search vehicles" autocomplete="off" aria-label="Search vehicles"><div class="pg" id="pgrid"></div></div></div>
+
+<div class="ov" id="cust" role="dialog" aria-modal="true" aria-labelledby="custT"><div class="mo" style="width:min(460px,100%)"><div class="mh"><h2 id="custT">Customize</h2><button class="close" type="button" data-close aria-label="Close">×</button></div><div id="custBody"></div></div></div>
+<div class="ov" id="post" role="dialog" aria-modal="true" aria-labelledby="postT"><div class="mo" style="width:min(520px,100%)"><div class="mh"><h2 id="postT">Create listing</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+<form id="adForm" novalidate>
+<label class="fl" for="rbx">Roblox username</label><input class="tx" id="rbx" maxlength="20" autocomplete="off" placeholder="palmtree_drifter">
+<span class="fl">Offering (up to 4)</span><div class="chips" id="cHave"></div>
+<span class="fl">Wants (up to 4)</span><div class="chips" id="cWant"></div>
+<label class="fl" for="adG">Gold you add</label><input class="tx" id="adG" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+<label class="fl" for="adN">Note</label><input class="tx" id="adN" maxlength="140" placeholder="Server, time, anything else">
+<button class="btn dk" id="postBtn" type="submit" style="width:100%;height:46px;margin-top:18px">Post listing</button>
+<p class="msg" id="adMsg" aria-live="polite"></p>
+<p class="note">One listing per player. Posting again replaces yours.</p>
+</form></div></div>
+
+<script src="config.js"></script>
+<script>
+{
+const RAW=[["Astor DX12", "Limited", "Limited", 0, "–", 850, 5, 1, "coupe", 4, "game"], ["Astor DX5", "Limited", "Limited", 0, "–", 70, 4, 1, "coupe", 9, "game"], ["Astor Valkyra", "Limited", "Limited", 0, "–", 23700, 5, 1, "coupe", 7, "game"], ["Auvio Q5S", "Civilian", "$140,000", 0, "–", 60, 3, 0, "suv", 3], ["Auvio R10", "Civilian", "$250,000", 0, "–", 160, 4, 1, "coupe", 2], ["Auvio R3S", "Civilian", "$35,000", 155, "3.9s", 28, 3, 0, "sedan", 0], ["Beamer E30R", "Civilian", "$30,000", 146, "6.6s", 34, 4, 1, "sedan", 1], ["Beamer G16R", "Civilian", "$175,000", 186, "4.1s", 124, 4, 0, "sedan", 1], ["Beamer G82R", "Civilian", "$90,000", 180, "4.1s", 64, 4, 1, "sedan", 3], ["Beamer M135X", "Civilian", "$20,000", 155, "4.7s", 18, 3, 1, "sedan", 5], ["Bexley Wingspur", "Limited", "Limited", 0, "–", 999, 4, 0, "sedan", 7, "game"], ["Biscione Tazzio", "Limited", "Limited", 0, "–", 7700, 5, 1, "coupe", 8, "game"], ["Bracken Trailmaster 150", "Civilian", "$12,500", 112, "6.9s", 10, 2, 0, "pickup", 1], ["Buxton Grandmaster 57", "Civilian", "$100,000", 115, "10.5s", 72, 3, 1, "sedan", 1], ["Caddex Escalo", "Civilian", "$120,000", 165, "5.2s", 82, 3, 0, "suv", 2], ["Chevran Comrade", "Civilian", "$1,000,000", 0, "–", 40, 3, 0, "coupe", 2], ["Chevran Courier", "Civilian", "$12,500", 129, "6.6s", 10, 2, 0, "suv", 0], ["Chevran Impera 64", "Limited", "Limited", 0, "–", 150, 3, 0, "sedan", 0, "game"], ["Chevran Silverline", "Civilian", "$10,500", 132, "6.8s", 9, 2, -1, "pickup", 1], ["Chevran Silverline HD", "Civilian", "$16,000", 120, "9.0s", 12, 2, 0, "pickup", 0], ["Chevran Vetta C8", "Civilian", "$250,000", 0, "–", 150, 3, 0, "coupe", 4], ["Citrion Buddy", "Civilian", "$1,000", 38, "–", 4, 2, 1, "sedan", 5], ["Dager Defiant", "Civilian", "$70,000", 170, "5.0s", 48, 3, 0, "coupe", 1], ["Dager Defiant Classic", "Limited", "Limited", 0, "–", 37000, 3, 0, "coupe", 5, "game"], ["Ducetti Streetfighter V4", "Civilian", "$320,000", 186, "2.6s", 186, 3, -1, "bike", 5], ["Dunestar Liberty XR", "Limited", "Limited", 0, "–", 800, 3, 0, "suv", 0, "game"], ["Fjord Stallion", "Civilian", "$150,000", 0, "–", 70, 3, 0, "coupe", 0], ["Fjord Townline Stretch", "Civilian", "$130,000", 120, "6.1s", 70, 2, -1, "sedan", 1], ["Fugatti Divino", "Civilian", "$5,000,000", 236, "2.4s", 1450, 5, 1, "coupe", 7], ["Gravebound", "Limited", "Limited", 0, "–", 70, 3, 0, "bike", 14, "game"], ["Hakura Vector R", "Limited", "Limited", 167, "5.0s", 16, 4, 1, "sedan", 4, "game"], ["Hondo CR250X", "Civilian", "$15,000", 80, "3.2s", 13, 3, 0, "bike", 4], ["Jagmore E-Tyne 61", "Limited", "Limited", 0, "–", 829, 3, 0, "coupe", 1, "game"], ["Kawasako Shinobi H2", "Limited", "Limited", 0, "–", 1200, 3, 0, "bike", 4, "game"], ["Koenix Gemina", "Civilian", "$3,000,000", 225, "2.6s", 920, 4, 0, "coupe", 7], ["Koenix Jeska", "Limited", "Limited", 0, "–", 4600, 3, 0, "coupe", 3, "game"], ["Ladov Klassik", "Limited", "Limited", 0, "–", 570, 3, 0, "sedan", 1, "game"], ["Last Rites", "Limited", "Limited", 0, "–", 75, 3, 0, "sedan", 2, "game"], ["Mammoth Gladius", "Civilian", "$150,000", 0, "–", 60, 3, 0, "suv", 0], ["Mammoth Patriot", "Civilian", "$10,000", 115, "6.7s", 8, 2, 0, "suv", 3], ["Mammoth Trailrunner", "Civilian", "$27,500", 129, "7.1s", 20, 2, 0, "suv", 1], ["Mercel Aether Concept", "Civilian", "$25,000,000", 242, "2.3s", 4200, 5, 1, "coupe", 7], ["Mercel C63 AMX DTM", "Limited", "Limited", 0, "–", 2021, 3, 0, "sedan", 6, "game"], ["Mercel G63 AMX", "Civilian", "$100,000", 149, "4.3s", 78, 4, 0, "suv", 0], ["Mercel GLS 600", "Civilian", "$300,000", 0, "–", 110, 3, 0, "suv", 1], ["Mercel GT AMX", "Civilian", "$300,000", 208, "3.5s", 198, 4, 0, "coupe", 1], ["Nightwarden", "Limited", "Limited", 0, "–", 405, 3, 0, "coupe", 5, "game"], ["Nissari Apex GT", "Civilian", "$300,000", 196, "2.8s", 212, 5, 1, "coupe", 5], ["Nissari Versia", "Civilian", "$2,000", 108, "10.2s", 3, 1, 0, "sedan", 0], ["Plymont Barracuta 71", "Limited", "Limited", 0, "–", 229, 3, 0, "coupe", 6, "game"], ["Pulse X1", "Limited", "Limited", 0, "–", 2550, 3, 0, "bike", 4, "game"], ["Rennex Crestline", "Civilian", "$160,000", 158, "5.4s", 100, 3, -1, "suv", 0], ["Rennex T9", "Civilian", "$150,000", 200, "3.5s", 118, 4, 1, "coupe", 6], ["Rennex T9 RS 73", "Limited", "Limited", 0, "–", 140, 3, 0, "coupe", 3, "game"], ["Rennex T9 Turbo S", "Civilian", "$550,000", 0, "–", 260, 3, 0, "coupe", 6], ["Savanti Tempesta", "Limited", "Limited", 0, "–", 6450, 3, 0, "coupe", 4, "game"], ["Taurino Galante", "Civilian", "$180,000", 202, "3.3s", 140, 4, 1, "coupe", 9], ["Taurino Sterrano", "Limited", "Limited", 0, "–", 4980, 3, 0, "coupe", 4, "game"], ["Tayora Hylux Arctic", "Xmas", "Xmas", 0, "–", 1050, 3, 0, "pickup", 1, "game"], ["Tayora Royal Touring", "Civilian", "$7,500", 140, "7.5s", 7, 2, 0, "sedan", 3], ["Tayora Supernova", "Limited", "Limited", 0, "–", 708, 3, 0, "coupe", 0, "game"], ["Transline Metro 40", "Robux", "R$499", 63, "4.1s", 950, 2, 0, "bus", 2, "game"], ["Valenza Strada 70", "Robux", "R$699", 205, "2.8s", 250, 4, 0, "coupe", 2, "game"], ["Velarri GP-01", "Legend", "Legend", 0, "–", 10500, 3, 0, "coupe", 9, "game"], ["Veylan Apex", "Robux", "R$599", 212, "2.3s", 1115, 5, 1, "coupe", 2, "game"], ["Veylan MP12", "Limited", "Limited", 0, "–", 430, 3, 0, "coupe", 8, "game"], ["Veylan V1", "Limited", "Limited", 0, "–", 3550, 3, 0, "coupe", 4, "game"], ["Zavetti Chetta", "Limited", "Limited", 0, "–", 6800, 3, 0, "coupe", 8, "game"]];
+const TIERS=[['Common',0],['Rare',40],['Epic',150],['Legendary',500],['Mythic',1500]];
+const BODY={sedan:'Sedan',coupe:'Sports',suv:'SUV',pickup:'Truck',bike:'Bike',bus:'Bus'};
+const CL={Civilian:'Civilian',Rewards:'Daily rewards',Robux:'Robux',Limited:'Limited',Legend:'Legend',Xmas:'Christmas'};
+const DEM=['','Low','Okay','Good','High','Very high'];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const V=RAW.map(([n,c,p,s,z,v,d,t,b,L,src])=>{const h=(n.length*13+v)%17;const ch=t>0?1.5+h*0.6:t<0?-(1+h*0.4):((h%5)-2)*0.2;let ti=0;TIERS.forEach(([,m],i)=>{if(v>=m)ti=i});return{n,c,p,s,z,v,d,t,b,L,gv:src==='game',ch:Math.round(ch*10)/10,ti,id:slug(n),h}});
+/* cash-car formula. Sliding rate: big cash amounts convert at a worse rate (Gold is scarce).
+   Fitted to community data: ~4,000 Cash/Gold at 110k, ~8,333 at 3M (Koenix Gemina ~360 Gold), levels off at 9,375 (Mercel Aether Concept ~3,000 Gold). Gold = price / rate(price) x demand x Hub supply */
+const ECON={R:4000,REF:110000,K:0.222,CAP:9375,FAST:1.6,DEM:[0,0.85,0.92,1,1.12,1.25]};
+const rateAt=c=>c<=ECON.REF?ECON.R:Math.min(ECON.CAP,ECON.R*Math.pow(c/ECON.REF,ECON.K));
+const supM=L=>L<=1?1.10:L<=5?1:0.90;
+const cashP=p=>{const m=String(p).match(/^\$([\d,]+)/);return m?+m[1].replace(/,/g,''):0};
+for(const x of V){if(x.gv)continue;x.cp=cashP(x.p);if(x.cp){x.v=Math.max(1,Math.round(x.cp/rateAt(x.cp)*ECON.DEM[x.d]*supM(x.L)));x.fv='formula';}else x.fv='pending';let ti=0;TIERS.forEach(([,m],i)=>{if(x.v>=m)ti=i});x.ti=ti;}
+const BY=Object.fromEntries(V.map(x=>[x.n,x]));const BYID=Object.fromEntries(V.map(x=>[x.id,x]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g=n=>Math.round(n).toLocaleString('en-US');
+const sum=a=>a.reduce((s,n)=>s+(BY[n]?.v||0),0);
+/* serial effect: limited cars only. Lower serial = higher value. Multiplier = 1 + K / serial^P (tune here). */
+const SER={K:2,P:0.6};
+const isLim=n=>BY[n]?.c==='Limited';
+const smul=sn=>sn>=1?1+SER.K/Math.pow(sn,SER.P):1;
+/* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
+   MAXP = bonus at $10M (0.35 = +35%), STEP = spend scale for the curve. Tune here. */
+const ECO={MAXP:0.35,STEP:250000,UPMAX:10000000};
+const upOk=v=>{const x=Math.round(Number(String(v??'').replace(/[^0-9.]/g,'')));return x>0?Math.min(x,ECO.UPMAX):0};
+const umul=up=>up>0?1+ECO.MAXP*Math.log(1+Math.min(up,ECO.UPMAX)/ECO.STEP)/Math.log(1+ECO.UPMAX/ECO.STEP):1;
+const fm=c=>c>=1e6?'$'+(c/1e6).toFixed(c%1e6?1:0)+'M':c>=1e3?'$'+Math.round(c/1e3)+'k':'$'+c;
+const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smul(sn):1)*umul(up));
+const sumS=(names,sns,ups)=>names.reduce((t,n,i)=>t+sv(n,sns&&sns[i],ups&&ups[i]),0);
+const snOk=v=>{const x=Math.floor(Number(v));return x>=1&&x<=100000?x:null};
+const tc=x=>`--tc:var(--c${x.ti})`;
+const MISS=new Set(),GOT=new Set();
+const tile=(x,cls='')=>`<span class="tile ${cls} ${GOT.has(x.id)?'has':''}" style="${tc(x)}">${MISS.has(x.id)?'':`<img data-car="${x.id}" src="img/${x.id}.webp?v=5" alt="" loading="lazy" decoding="async">`}<svg viewBox="0 0 120 48" aria-hidden="true"><use href="#b-${x.b}"/></svg></span>`;
+const okImg=t=>{if(t.dataset.car){GOT.add(t.dataset.car);t.parentElement&&t.parentElement.classList.add('has');}};
+const badImg=t=>{if(t.dataset.car){MISS.add(t.dataset.car);t.remove();}};
+function hook(){for(const t of document.querySelectorAll('img[data-car]:not([data-h])')){t.dataset.h=1;if(t.complete){t.naturalWidth?okImg(t):badImg(t);}else{t.onload=()=>okImg(t);t.onerror=()=>badImg(t);}}}
+const imgObs=new MutationObserver(hook);imgObs.observe(document.body,{childList:true,subtree:true});
+{const h=document.getElementById('heroimg');const hOk=()=>document.getElementById('hero').classList.add('photo');if(h){if(h.complete&&h.naturalWidth)hOk();else if(h.complete)h.remove();else{h.onload=hOk;h.onerror=()=>h.remove();}}}
+const chg=x=>`<span class="chg ${x.ch>0.05?'u':x.ch<-0.05?'d':'f'}">${x.ch>0.05?'▲ ':x.ch<-0.05?'▼ ':''}${Math.abs(x.ch).toFixed(1)}%</span>`;
+const old=x=>Math.max(1,Math.round(x.v/(1+x.ch/100)));
+let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem('gl-watch')||'[]'))}catch(e){}
+const saveWL=()=>{try{localStorage.setItem('gl-watch',JSON.stringify([...WL]))}catch(e){}};
+const tagOf=x=>x.c==='Legend'?'LEGEND':x.c==='Xmas'?'XMAS':x.c==='Limited'?'LIMITED':x.ti>=3?TIERS[x.ti][0].toUpperCase():x.ch>=6?'RISING':x.d>=5?'HIGH DEMAND':x.ch<=-3?'FALLING':'';
+const card=(x,mode='a')=>{const t=tagOf(x);const inner=`${tile(x)}${t?`<span class="tg${t==='LEGEND'?' lg':t==='XMAS'?' xm':''}">${t}</span>`:''}<span class="info"><span class="nm">${esc(x.n)}</span><span class="lb">${x.c==='Limited'?'Base value':'Estimated value'} · ${x.L} in Hub</span><span class="pr"><span class="val">${g(x.v)} Gold</span><span>${chg(x)} <small>(7D)</small></span></span></span>`;
+ return mode==='a'?`<article class="card"><a class="cover" href="#car-${x.id}" aria-label="${esc(x.n)}"></a>${inner}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}">${WL.has(x.id)?'★':'☆'}</button></article>`:`<button class="card" type="button" data-n="${esc(x.n)}">${inner}</button>`};
+function hist(x){let s=x.h*7919+x.v*31+1;const r=()=>(s=s*16807%2147483647)/2147483647;const n=30,end7=old(x),start=Math.round(end7*(1+(x.t?-x.t*0.06:0.02)*(0.6+r())));const out=[];for(let i=0;i<n;i++){const base=i<=22?start+(end7-start)*i/22:end7+(x.v-end7)*(i-22)/7;out.push(i===n-1?x.v:Math.max(1,base*(1+(r()-.5)*0.022)))}return out}
+
+/* market */
+const CATS=[['all','All vehicles',()=>true],['rise','Rising',x=>x.ch>0.05],['fall','Falling',x=>x.ch<-0.05],['limited','Legendary & Mythic',x=>x.ti>=3],['watch','Watchlist',x=>WL.has(x.id)],['coupe','Sports cars',x=>x.b==='coupe'],['suv','SUVs',x=>x.b==='suv'],['pickup','Trucks',x=>x.b==='pickup'],['sedan','Sedans',x=>x.b==='sedan'],['bike','Bikes',x=>x.b==='bike'],['Legend','Legend cars',x=>x.c==='Legend'],['Xmas','Christmas cars',x=>x.c==='Xmas'],['Limited','Limited cars',x=>x.c==='Limited'],['Robux','Robux cars',x=>x.c==='Robux'],['Rewards','Daily rewards',x=>x.c==='Rewards']];
+let CAT='all',SORT='v',FQ='';
+$('#cat').innerHTML=CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+function setCat(k,scroll){CAT=k;$('#cat').value=k;for(const b of $('#qf').children)b.setAttribute('aria-pressed',b.dataset.k===k);renderGrid();if(scroll){if(location.hash!=='#market'&&location.hash!==''){location.hash='market';setTimeout(()=>$('#exch').scrollIntoView(),30)}else $('#exch').scrollIntoView();}}
+function renderGrid(){
+ const f=CATS.find(c=>c[0]===CAT)[2];const a=V.filter(x=>f(x)&&(!FQ||x.n.toLowerCase().includes(FQ)));
+ a.sort({v:(a,b)=>b.v-a.v,vl:(a,b)=>a.v-b.v,c:(a,b)=>b.ch-a.ch,d:(a,b)=>b.d-a.d||b.v-a.v,s:(a,b)=>b.s-a.s,L:(a,b)=>b.L-a.L,n:(a,b)=>a.n.localeCompare(b.n)}[SORT]);
+ $('#grid').innerHTML=a.map(x=>card(x)).join('')||`<p class="state">${CAT==='watch'?'Your watchlist is empty. Tap ☆ on any car to follow it.':'No vehicles match.'}</p>`;
+ $('#count').textContent=`${a.length} of ${V.length} Trading Hub vehicles${FQ?` matching “${FQ}”`:''}`;
+ $('#radar').innerHTML=V.filter(x=>x.ch>0.05&&x.d>=4).sort((a,b)=>b.ch-a.ch).slice(0,4).map(x=>card(x)).join('');
+ $('#wlc').textContent=WL.size||'';
+}
+$('#cat').addEventListener('change',e=>setCat(e.target.value,false));
+$('#sort').addEventListener('change',e=>{SORT=e.target.value;renderGrid();});
+$('#qf').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){FQ='';setCat(b.dataset.k,true);}});
+$('#viewall').addEventListener('click',e=>{e.preventDefault();FQ='';$('#gq').value='';setCat('all',true);});
+$('#wlnav').addEventListener('click',e=>{e.preventDefault();setCat('watch',true);});
+document.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;e.preventDefault();const id=b.dataset.w;WL.has(id)?WL.delete(id):WL.add(id);saveWL();renderGrid();if(VIEW.startsWith('car-'))renderCar(BYID[VIEW.slice(4)]);});
+let MVD='up';
+function renderMovers(){const a=[...V].filter(x=>MVD==='up'?x.ch>0.05:x.ch<-0.05).sort((a,b)=>MVD==='up'?b.ch-a.ch:a.ch-b.ch).slice(0,6);$('#mvl').innerHTML=a.map(x=>`<a class="mvr" href="#car-${x.id}">${tile(x)}<span class="n">${esc(x.n)}<span class="s" style="display:block;font-size:12px;color:var(--mut);font-weight:500">${g(old(x))} → ${g(x.v)} Gold</span></span>${chg(x)}</a>`).join('');}
+$('#mvt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MVD=b.dataset.d;for(const c of $('#mvt').children)c.setAttribute('aria-pressed',c===b);renderMovers();});
+const top1=[...V].sort((a,b)=>b.v-a.v)[0];$('#topcar').textContent=`${top1.n} · ${g(top1.v)} Gold`;
+{const hc=$('#heroCar');$('#herolink').href='#car-'+top1.id;hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();hc.src=`img/${top1.id}.webp?v=5`;}
+const HS=V.map(hist);const IDX=HS[0].map((_,i)=>HS.reduce((s,h)=>s+h[i],0));const idx=i=>1000*IDX[i]/IDX[0];
+const avgV=V.reduce((s,x)=>s+x.v,0)/V.length,avgCh=V.reduce((s,x)=>s+x.ch,0)/V.length;
+const IC={chart:'M3 3v18h18M7 14l4-4 3 3 6-7',car:'M3 13l2-5h14l2 5M5 13h14v5H5zM7 18v2m10-2v2',arrows:'M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3',tag:'M20 12l-8 8-9-9V3h8l9 9zM7 7h.01'};
+function renderStats(){
+ const i7=(idx(29)/idx(22)-1)*100;const pill=(v,t)=>`<span class="pill2 ${v>0?'':v<0?'d':'n'}">${t}</span>`;
+ const items=[['chart','Market index',idx(29).toFixed(2),pill(i7,`${i7>=0?'▲':'▼'} ${Math.abs(i7).toFixed(2)}% 7D`)],['car','Vehicles tracked',V.length,pill(0,'Updated Dec 1')],['arrows','Live listings',LIVEN==null?'–':LIVEN,pill(0,'Player trade listings')],['tag','Listed in Trading Hub',g(V.reduce((t,x)=>t+x.L,0)),pill(0,'In-game, Dec 1')]];
+ const W=220,H=64,mn=Math.min(...IDX),mx=Math.max(...IDX);const pts=IDX.map((v,i)=>`${(W*i/29).toFixed(1)},${(H-4-(H-10)*(v-mn)/(mx-mn||1)).toFixed(1)}`).join(' L');
+ $('#stats').innerHTML=items.map(([ic,l,v,p])=>`<div class="stat"><span class="sic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[ic]}"/></svg></span><div><span class="l">${l}</span><strong>${v}</strong>${p}</div></div>`).join('')+`<div class="spark" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="M${pts} L${W},${H} L0,${H}Z" fill="rgba(217,166,40,.16)"/><path d="M${pts}" fill="none" stroke="#c39424" stroke-width="2.5"/></svg></div>`;
+}
+let LIVEN=null;
+/* search */
+const gq=$('#gq'),sres=$('#sres');let sh=[],so=0;
+function showS(){const q=gq.value.trim().toLowerCase();if(!q){sres.hidden=true;return}sh=V.filter(x=>x.n.toLowerCase().includes(q)).slice(0,7);so=0;sres.innerHTML=sh.map((x,i)=>`<li data-id="${x.id}" class="${i?'':'on'}">${tile(x)}<span>${esc(x.n)}</span><span class="val">${g(x.v)}</span></li>`).join('')||'<li style="display:block;color:var(--mut);cursor:default">No vehicle found</li>';sres.hidden=false;}
+gq.addEventListener('input',showS);gq.addEventListener('focus',showS);
+gq.addEventListener('blur',()=>setTimeout(()=>{sres.hidden=true},150));
+gq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!gq.value.trim()){FQ='';setCat('all',true);}else if(e.key==='Enter'&&sh[so]){location.hash='car-'+sh[so].id;gq.value='';sres.hidden=true;gq.blur();}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();so=Math.max(0,Math.min(sh.length-1,so+(e.key==='ArrowDown'?1:-1)));[...sres.children].forEach((c,i)=>c.classList.toggle('on',i===so));}else if(e.key==='Escape'){sres.hidden=true}});
+$('#gqb').addEventListener('click',()=>{FQ=gq.value.trim().toLowerCase();sres.hidden=true;setCat('all',true);});
+gq.addEventListener('search',()=>{if(!gq.value){FQ='';renderGrid();}});
+$('#hs').addEventListener('click',()=>{if(VIEW!=='market')location.hash='market';setTimeout(()=>{window.scrollTo(0,0);gq.focus();},40);});
+sres.addEventListener('mousedown',e=>{const li=e.target.closest('[data-id]');if(!li)return;e.preventDefault();location.hash='car-'+li.dataset.id;gq.value='';sres.hidden=true;gq.blur();});
+
+/* calculator */
+const S={you:['Taurino Galante','Beamer E30R'],them:['Nissari Apex GT'],ys:[null,null],ts:[null],yu:[0,0],tu:[0],yg:0,tg:0};
+const SK={you:'ys',them:'ts'},UK={you:'yu',them:'tu'};
+function verdict(Y,T){if(!Y&&!T)return{k:'',w:'Add vehicles'};const d=(T-Y)/Math.max(Y,1);const p=Math.round(Math.abs(d)*1000)/10;return d>0.08?{k:'win',w:`WIN +${p}%`}:d<-0.08?{k:'loss',w:`LOSS −${p}%`}:{k:'fair',w:'FAIR'};}
+const tagsHTML=(sn,up)=>(sn||up)?`<span class="ctags">${sn?`<span class="snb">#${sn}</span>`:''}${up?`<span class="upb">+${fm(up)}</span>`:''}</span>`:'';
+const slotHTML=k=>{const a=S[k],ss=S[SK[k]],us=S[UK[k]];let h='';for(let i=0;i<8;i++){const n=a[i];h+=n?`<div class="slot f" style="${tc(BY[n])}"><button class="x" type="button" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button><button class="cz" type="button" data-ek="${k}" data-ei="${i}" title="Customize: serial and upgrades" aria-label="Customize ${esc(n)}">${tagsHTML(ss[i],us[i])}${isLim(n)&&!ss[i]?'<span class="ctags r"><span class="upb">+ Serial</span></span>':''}${tile(BY[n],'sm')}<span><span class="sn" style="display:block">${esc(n)}</span><span class="sv val">${g(sv(n,ss[i],us[i]))}</span></span></button></div>`:`<button class="slot" type="button" data-add="${k}" aria-label="Add a vehicle to ${k==='you'?'your':'their'} offer">+</button>`}return h};
+function renderCalc(){
+ $('#sY').innerHTML=slotHTML('you');$('#sT').innerHTML=slotHTML('them');renderTot();}
+function renderTot(){
+ const Y=sumS(S.you,S.ys,S.yu)+S.yg,T=sumS(S.them,S.ts,S.tu)+S.tg,r=verdict(Y,T);
+ $('#tY').textContent=g(Y);$('#tT').textContent=g(T);$('#rY').textContent=g(Y);$('#rT').textContent=g(T);
+ const b=$('#rb');b.className='badge '+r.k;b.textContent=r.w;
+ const p=Y+T?Y/(Y+T)*100:50;$('#bY').style.width=p+'%';$('#bT').style.width=(100-p)+'%';
+ const dA=a=>a.length?a.reduce((s,n)=>s+BY[n].d,0)/a.length:0;const dd=dA(S.them)-dA(S.you);
+ $('#rn').textContent=S.you.length&&S.them.length?(dd<=-0.75?'What you get is lower demand and may be slower to trade on.':dd>=0.75?'What you get is higher demand and should trade on easily.':'Both sides have similar demand.'):'';
+ $('#gY').value=S.yg||'';$('#gT').value=S.tg||'';
+}
+for(const [id,k] of [['#gY','yg'],['#gT','tg']])$(id).addEventListener('input',e=>{S[k]=Math.max(0,Math.round(+e.target.value||0));const v=e.target.value;renderCalc();e.target.value=v;});
+$('#v-calculator').addEventListener('click',e=>{const x=e.target.closest('.x');if(x){const k=x.dataset.k,i=+x.dataset.i;S[k].splice(i,1);S[SK[k]].splice(i,1);S[UK[k]].splice(i,1);renderCalc();return}const ez=e.target.closest('[data-ek]');if(ez){openCust(ez.dataset.ek,+ez.dataset.ei);return}const a=e.target.closest('[data-add]');if(a)openPick(a.dataset.add);});
+$('#swap').addEventListener('click',()=>{[S.you,S.them]=[S.them,S.you];[S.ys,S.ts]=[S.ts,S.ys];[S.yu,S.tu]=[S.tu,S.yu];[S.yg,S.tg]=[S.tg,S.yg];renderCalc();});
+$('#clr').addEventListener('click',()=>{S.you=[];S.them=[];S.ys=[];S.ts=[];S.yu=[];S.tu=[];S.yg=0;S.tg=0;renderCalc();});
+
+/* picker modal */
+let PT=null,lastFocus=null;
+const AD={have:[],want:[],hs:[],ws:[],hu:[],wu:[]};const ADK={have:'hs',want:'ws'},ADU={have:'hu',want:'wu'};
+function openOv(id){lastFocus=document.activeElement;$(id).classList.add('on');}
+function closeOv(el){el.classList.remove('on');if(lastFocus)lastFocus.focus();}
+function openPick(to){PT=to;$('#pickT').textContent=to==='you'?'Add to your offer':to==='them'?'Add to their offer':to==='have'?'Add to offering':'Add to wants';$('#pq').value='';renderPG();openOv('#pick');setTimeout(()=>$('#pq').focus(),30);}
+function renderPG(){const q=$('#pq').value.trim().toLowerCase();$('#pgrid').innerHTML=V.filter(x=>x.n.toLowerCase().includes(q)).sort((a,b)=>b.v-a.v).map(x=>card(x,'b')).join('')||'<p class="state">No vehicle found</p>';}
+$('#pq').addEventListener('input',renderPG);
+$('#pgrid').addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(!c)return;add(PT,c.dataset.n);closeOv($('#pick'));});
+function add(to,n,sn=null,up=0){if(!BY[n])return false;if(to==='you'||to==='them'){if(S[to].length>=8)return false;S[to].push(n);S[SK[to]].push(sn);S[UK[to]].push(up);renderCalc();}else{if(AD[to].length>=4)return false;AD[to].push(n);AD[ADK[to]].push(sn);AD[ADU[to]].push(up);renderChips();}return true;}
+/* customize modal */
+let CE=null;
+const ARR=k=>k==='you'||k==='them'?{n:S[k],s:S[SK[k]],u:S[UK[k]]}:{n:AD[k],s:AD[ADK[k]],u:AD[ADU[k]]};
+function custVal(){const A=ARR(CE.k),n=A.n[CE.i];const sn=$('#cuS')?snOk($('#cuS').value):null,up=upOk($('#cuU').value);const base=BY[n].v,ser=isLim(n)?smul(sn):1;
+ $('#cuB').innerHTML=`<div><span>Base value</span><b class="val">${g(base)}</b></div>${isLim(n)?`<div><span>Serial ${sn?'#'+sn:'(none)'}</span><b>× ${ser.toFixed(2)}</b></div>`:''}<div><span>Upgrades ${up?fm(up):'(none)'}</span><b>× ${umul(up).toFixed(2)} (+${Math.round((umul(up)-1)*100)}%)</b></div><div class="tot"><span>Total</span><b class="val">${g(sv(n,sn,up))}</b></div>`;}
+function openCust(k,i){CE={k,i};const A=ARR(k),n=A.n[i],x=BY[n];
+ $('#custT').textContent=x.n;
+ $('#custBody').innerHTML=`${tile(x,'')}${isLim(n)?`<label class="fl" for="cuS">Serial number</label><input class="tx" id="cuS" type="number" min="1" inputmode="numeric" placeholder="e.g. 7" value="${A.s[i]||''}">`:''}<label class="fl" for="cuU">Upgrade value (Cash spent on customization, up to $10M)</label><input class="tx" id="cuU" inputmode="numeric" placeholder="e.g. 2,500,000" value="${A.u[i]||''}"><div class="serchips">${[0,250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-uv="${v}">${v?fm(v):'None'}</button>`).join('')}</div><div class="cub" id="cuB"></div><button class="btn dk" type="button" id="cuSave" style="width:100%;height:46px;margin-top:14px">Save</button>`;
+ custVal();openOv('#cust');}
+$('#cust').addEventListener('input',()=>{if(CE)custVal();});
+$('#cust').addEventListener('click',e=>{const u=e.target.closest('[data-uv]');if(u){$('#cuU').value=+u.dataset.uv?(+u.dataset.uv).toLocaleString('en-US'):'';custVal();return}if(e.target.id==='cuSave'){const A=ARR(CE.k);if($('#cuS'))A.s[CE.i]=snOk($('#cuS').value);A.u[CE.i]=upOk($('#cuU').value);closeOv($('#cust'));CE.k==='you'||CE.k==='them'?renderCalc():renderChips();}});
+for(const ov of document.querySelectorAll('.ov'))ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))closeOv(ov);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.ov.on:last-of-type')||document.querySelector('.ov.on');if(o)closeOv(o);}});
+
+/* car page */
+let ADS=[];
+function renderCar(x){
+ const hs=hist(x),hi=Math.max(...hs),lo=Math.min(...hs);
+ const inAds=ADS.filter(a=>a.have.includes(x.n)||a.want.includes(x.n)).length;
+ const rel=V.filter(y=>y!==x&&(y.ti===x.ti||y.b===x.b)).sort((a,b)=>Math.abs(a.v-x.v)-Math.abs(b.v-x.v)).slice(0,6);
+ $('#v-car').innerHTML=`<div class="crumb"><a href="#market">Market</a> / ${CL[x.c]} / ${esc(x.n)}</div>
+ <div class="pd"><div>${tile(x,'pic')}</div>
+ <div><span class="tier" style="${tc(x)}">${TIERS[x.ti][0]} · ${BODY[x.b]}</span><h1 style="margin-top:6px;display:flex;gap:12px;align-items:center">${esc(x.n)}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}" style="position:static;border:1px solid var(--line)">${WL.has(x.id)?'★':'☆'}</button></h1><p class="sub">${x.c==='Xmas'?'Christmas vehicle · event exclusive':x.c==='Legend'?'Legend vehicle · special rarity':x.c==='Limited'?'Limited vehicle · no longer sold in the shop':`${CL[x.c]} vehicle · ${esc(x.p)} in the shop`}</p>
+ <div class="box"><span class="lb" style="font-size:13px;color:var(--mut)">${x.c==='Limited'?'Base value (high serial)':'Current value'}${x.gv?' · set by the game':x.fv==='formula'?' · from shop price':' · estimate, shop price needed'}</span><div class="big"><span class="val">${g(x.v)}</span>${chg(x)}<span style="font-size:13px;color:var(--mut);font-weight:500">7 days</span></div>
+ <div class="mini"><div><span>30-day high</span><b>${g(hi)}</b></div><div><span>30-day low</span><b>${g(lo)}</b></div><div><span>In Trading Hub</span><b>${x.L} listed</b></div></div>
+ <div class="serbox">${x.c==='Limited'?`<label for="csn">Serial number</label><div class="serrow"><span class="hash">#</span><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></div><div class="serchips">${[1,3,5,10,25,50,100].map(n=>`<button type="button" data-sn="${n}">#${n} <b>${g(sv(x.n,n))}</b></button>`).join('')}</div>`:''}<label for="cup" style="display:block;margin-top:10px">Upgrade value</label><div class="serrow"><span class="hash">$</span><input id="cup" inputmode="numeric" placeholder="Cash spent on upgrades" style="width:190px"><span class="serval">Value <b class="val" id="csv">${g(x.v)}</b></span></div><div class="serchips">${[250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-cu="${v}">+${fm(v)} <b>${g(sv(x.n,null,v))}</b></button>`).join('')}</div><p class="sernote">${x.c==='Limited'?'Lower serial, higher value. ':''}Customization adds up to +35% at $10M of upgrades.</p></div>
+ <div class="ba"><button class="btn dk" type="button" data-to="you">Add to your offer</button><button class="btn" type="button" data-to="them">Add to their offer</button></div>
+ <p class="adsn">${inAds?`<a href="#trading" data-q="${esc(x.n)}">${inAds} trade listing${inAds>1?'s':''}</a> include this car`:'No trade listings include this car yet'}</p></div></div></div>
+ <div class="two sec"><div><h2>Value history</h2><div class="fig" id="chart"><svg></svg></div></div>
+ <div><h2>Details</h2><table class="dt"><tr><td>Class</td><td>${CL[x.c]}</td></tr><tr><td>Body</td><td>${BODY[x.b]}</td></tr><tr><td>Shop price</td><td>${esc(x.p)}</td></tr><tr><td>Top speed</td><td>${x.s?x.s+' mph':'–'}</td></tr><tr><td>0–60 mph</td><td>${x.z}</td></tr><tr><td>Trading Hub listings</td><td>${x.L} (Dec 1)</td></tr><tr><td>Rarity tier</td><td>${TIERS[x.ti][0]}</td></tr><tr><td>Value source</td><td>${x.gv?'In-game value':x.fv==='formula'?`${esc(x.p)} at ${g(rateAt(x.cp))} Cash per Gold, × demand × supply`:'Estimate until shop price is added'}</td></tr>${x.cp?`<tr><td>Quick-sale value</td><td>≈ ${g(Math.max(1,Math.round(x.cp/(rateAt(x.cp)*ECON.FAST))))} Gold</td></tr>`:''}<tr><td>Value updated</td><td>Dec 1, 2026</td></tr></table></div></div>
+ <div class="sec"><h2>Related vehicles</h2><div class="row6">${rel.map(y=>card(y)).join('')}</div></div>`;
+ const box=$('#chart'),svg=box.querySelector('svg');
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight,L=48,R=16,T=18,B=30;if(!W)return;const mn=lo*0.97,mx=hi*1.03;const X=i=>L+(W-L-R)*i/(hs.length-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  const pts=hs.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);const col=x.ch>=0?'var(--up)':'var(--down)';
+  const ticks=[mn+(mx-mn)*0.1,(mn+mx)/2,mx-(mx-mn)*0.1];
+  const days=W<520?[0,29]:[0,7,14,22,29];
+  svg.innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${col}" stop-opacity=".22"/><stop offset="1" style="stop-color:${col}" stop-opacity="0"/></linearGradient></defs>${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${g(t)}</text>`).join('')}<path d="M${pts.join(' L')} L${X(29)},${H-B} L${X(0)},${H-B} Z" fill="url(#ar)"/><polyline points="${pts.join(' ')}" fill="none" style="stroke:${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(29)}" cy="${Y(x.v)}" r="4" style="fill:${col}"/>${days.map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="${d===0?'start':d===29?'end':'middle'}">${d===29?'Today':(29-d)+'d ago'}</text>`).join('')}`;};
+ if(window._ro)window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(box);draw();
+}
+const carVal=()=>{const x=BYID[VIEW.slice(4)];if(!x||!$('#csv'))return;$('#csv').textContent=g(sv(x.n,$('#csn')?snOk($('#csn').value):null,upOk($('#cup').value)));};
+$('#v-car').addEventListener('input',e=>{if(e.target.id==='csn'||e.target.id==='cup')carVal();});
+$('#v-car').addEventListener('click',e=>{const c=e.target.closest('[data-sn]');if(c){$('#csn').value=c.dataset.sn;carVal();return}const cu=e.target.closest('[data-cu]');if(cu){$('#cup').value=(+cu.dataset.cu).toLocaleString('en-US');carVal();return}const b=e.target.closest('[data-to]');if(b){const x=BYID[VIEW.slice(4)];const sn=$('#csn')?snOk($('#csn').value):null,up=$('#cup')?upOk($('#cup').value):0;if(x&&add(b.dataset.to,x.n,sn,up)){location.hash='calculator';}return}const q=e.target.closest('[data-q]');if(q){$('#adq').value=q.dataset.q;}});
+
+/* trading */
+/* listings backend: Supabase (free). Fill in config.js; without it the site shows example listings. */
+const CFG=window.GOLDLINE_CONFIG||{};const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey?{u:CFG.supabaseUrl.replace(/\/$/,''),k:CFG.supabaseAnonKey}:null;
+const sbFetch=(path,opt={})=>fetch(SB.u+path,{...opt,headers:{apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json',...(opt.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json()});
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let TOKEN=lsGet('gl-token');if(!TOKEN){TOKEN=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');lsSet('gl-token',TOKEN);}
+let MYAD=lsGet('gl-myad'),db=!!SB,live=false,MODE='all';
+const SAMPLE=[{id:'s1',rbx:'palmtree_drifter',have:['Rennex T9','Beamer E30R'],want:['Nissari Apex GT'],gold:40,note:'Clean T9, can meet at the Hub tonight.',created:Date.now()-72e5,sample:true},{id:'s2',rbx:'BorderRunner_77',have:['Velarri GP-01'],want:['Koenix Gemina'],gold:200,note:'',created:Date.now()-18e6,sample:true},{id:'s3',rbx:'chulavista_kid',have:['Hakura Vector R','Citrion Buddy'],want:['Taurino Galante'],gold:0,note:'Buddy is a joke add, still counts.',created:Date.now()-72e6,sample:true}];
+const pairs=(ns,ss,us)=>(Array.isArray(ns)?ns:[]).map((n,i)=>[n,snOk(Array.isArray(ss)?ss[i]:null),upOk(Array.isArray(us)?us[i]:0)]).filter(([n])=>BY[n]).slice(0,4);
+const clean=a=>{if(!a||typeof a.rbx!=='string')return null;const H=pairs(a.have,a.hs,a.hu),Wp=pairs(a.want,a.ws,a.wu);if(!H.length||!Wp.length)return null;return{id:String(a.id),rbx:a.rbx.slice(0,20),have:H.map(p=>p[0]),hs:H.map(p=>isLim(p[0])?p[1]:null),want:Wp.map(p=>p[0]),ws:Wp.map(p=>isLim(p[0])?p[1]:null),hu:H.map(p=>p[2]),wu:Wp.map(p=>p[2]),gold:Math.max(0,Math.round(Number(a.gold)||0)),note:typeof a.note==='string'?a.note.slice(0,140):'',created:Number(a.created)||0,sample:!!a.sample}};
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const AVC=['#2f7bf5','#8b54e8','#e09b14','#0f7b45','#e2444f','#0a8f9e'];
+const mslots=(a,gold,ss,us)=>{let h=a.map((n,i)=>`<div class="slot f" style="${tc(BY[n])}" title="${esc(n)}${ss&&ss[i]?' #'+ss[i]:''}${us&&us[i]?' +'+fm(us[i])+' upgrades':''}">${tagsHTML(ss&&ss[i],us&&us[i])}${tile(BY[n],'sm')}<span class="sn">${esc(n)}</span></div>`).join('');if(gold)h+=`<div class="slot g">+${g(gold)}<br>Gold</div>`;const c=a.length+(gold?1:0);for(let i=c;i<4;i++)h+='<div class="slot" aria-hidden="true"></div>';return h};
+function renderAds(){
+ const q=$('#adq').value.trim().toLowerCase();
+ const list=ADS.filter(a=>{if(!q)return true;const inH=a.have.some(n=>n.toLowerCase().includes(q)),inW=a.want.some(n=>n.toLowerCase().includes(q));return MODE==='has'?inH:MODE==='wants'?inW:(inH||inW||a.rbx.toLowerCase().includes(q));});
+ $('#adList').innerHTML=list.map(a=>{const H=sumS(a.have,a.hs,a.hu)+a.gold,W=sumS(a.want,a.ws,a.wu),r=verdict(W,H);const p=H+W?H/(H+W)*100:50;
+  return `<article class="ad"><div class="top"><span class="av" style="background:${AVC[a.rbx.length%AVC.length]}">${esc(a.rbx[0].toUpperCase())}</span><span><span class="who">${esc(a.rbx)}</span>${a.sample?'<span class="ex">Example</span>':''}<span class="when" style="display:block">${ago(a.created)}</span></span><span class="tb"><button class="btn" type="button" data-open="${esc(a.id)}">Open in calculator</button>${db&&a.id===MYAD?`<button class="btn" type="button" data-del="${esc(a.id)}">Delete</button>`:''}</span></div>
+  <div class="adb"><div><div class="lab">OFFERING</div><div class="ms">${mslots(a.have,a.gold,a.hs,a.hu)}</div></div>
+  <div class="mid"><div class="vs"><span class="val">${g(H)}</span><span>→</span><span class="val">${g(W)}</span></div><div class="bar"><i style="width:${p}%"></i><i style="width:${100-p}%"></i></div>${r.k?`<span class="badge ${r.k}">${r.w} for you</span>`:''}</div>
+  <div><div class="lab w">WANTS</div><div class="ms r">${mslots(a.want,0,a.ws,a.wu)}</div></div></div>
+  ${a.note?`<p class="note">${esc(a.note)}</p>`:''}</article>`}).join('')||`<p class="state">${ADS.length?'No listings match that search.':'No listings yet. Create the first one.'}</p>`;
+}
+$('#adq').addEventListener('input',renderAds);
+$('#adSeg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m;for(const c of $('#adSeg').children)c.setAttribute('aria-pressed',c===b);renderAds();});
+$('#adList').addEventListener('click',async e=>{
+ const o=e.target.closest('[data-open]');if(o){const a=ADS.find(x=>x.id===o.dataset.open);if(!a)return;S.you=[...a.want];S.ys=[...a.ws];S.yu=[...a.wu];S.them=[...a.have];S.ts=[...a.hs];S.tu=[...a.hu];S.yg=0;S.tg=a.gold;renderCalc();location.hash='calculator';return}
+ const d=e.target.closest('[data-del]');if(d&&db){d.disabled=true;try{await sbFetch('/rest/v1/rpc/delete_ad',{method:'POST',body:JSON.stringify({ad_id:d.dataset.del,token:TOKEN})});MYAD=null;lsSet('gl-myad','');loadAds();}catch(err){d.disabled=false;d.textContent='Retry'}}
+});
+
+/* create listing */
+const chipHTML=k=>AD[k].map((n,i)=>`<span class="chip"><button type="button" class="chn" data-ek="${k}" data-ei="${i}" title="Customize">${esc(n)}${AD[ADK[k]][i]?` #${AD[ADK[k]][i]}`:''}${AD[ADU[k]][i]?` · +${fm(AD[ADU[k]][i])}`:''}${isLim(n)&&!AD[ADK[k]][i]?' · add serial':''}</button><button type="button" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button></span>`).join('')+(AD[k].length<4?`<button type="button" class="chip add" data-pick="${k}">+ Add car</button>`:'');
+function renderChips(){$('#cHave').innerHTML=chipHTML('have');$('#cWant').innerHTML=chipHTML('want');}
+$('#adForm').addEventListener('click',e=>{const c=e.target.closest('.chn');if(c)openCust(c.dataset.ek,+c.dataset.ei);});
+$('#adForm').addEventListener('click',e=>{const b=e.target.closest('.chip button[data-k]');if(b){const k=b.dataset.k,i=+b.dataset.i;AD[k].splice(i,1);AD[ADK[k]].splice(i,1);AD[ADU[k]].splice(i,1);renderChips();return}const p=e.target.closest('[data-pick]');if(p)openPick(p.dataset.pick);});
+$('#newAd').addEventListener('click',()=>{renderChips();openOv('#post');setTimeout(()=>$('#rbx').focus(),30);});
+const msg=(t,k)=>{const m=$('#adMsg');m.textContent=t;m.className='msg '+(k||'');};
+const lock=t=>{$('#postBtn').disabled=true;msg(t);};
+$('#adForm').addEventListener('submit',async e=>{
+ e.preventDefault();const rbx=$('#rbx').value.trim();
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(rbx))return msg('Enter your Roblox username (3–20 letters, numbers or _).','bad');
+ if(!AD.have.length||!AD.want.length)return msg('Add at least one car to Offering and one to Wants.','bad');
+ if(!db)return msg('Listings aren’t connected yet. Try again soon.','bad');
+ const btn=$('#postBtn');btn.disabled=true;msg('Posting…');
+ try{const id=await sbFetch('/rest/v1/rpc/post_ad',{method:'POST',body:JSON.stringify({token:TOKEN,p:{rbx,have:[...AD.have],hs:AD.hs.map(v=>v??null),want:[...AD.want],ws:AD.ws.map(v=>v??null),hu:AD.hu.map(v=>v||0),wu:AD.wu.map(v=>v||0),gold:Math.max(0,Math.round(+$('#adG').value||0)),note:$('#adN').value.trim().slice(0,140)}})});MYAD=String(id);lsSet('gl-myad',MYAD);loadAds();
+  AD.have=[];AD.want=[];AD.hs=[];AD.ws=[];AD.hu=[];AD.wu=[];renderChips();$('#adG').value='';$('#adN').value='';msg('Your listing is live.','ok');btn.disabled=false;setTimeout(()=>{closeOv($('#post'));msg('');location.hash='trading';},700);}
+ catch(err){msg(/rate|too many/i.test(String(err))?'Slow down: one listing every few minutes.':'Couldn’t post right now. Check your cars and try again.','bad');btn.disabled=false;}
+});
+function setLive(){LIVEN=ADS.length;renderStats();$('#live').innerHTML=`<b>●</b> ${ADS.length} listing${ADS.length===1?'':'s'}${db?'':' (examples)'}`;}
+function offline(){ADS=SAMPLE;setLive();renderAds();}
+async function loadAds(){try{const rows=await sbFetch('/rest/v1/ads?select=*&order=created.desc&limit=60');ADS=rows.map(r=>clean({...r,id:r.id,created:Date.parse(r.created)})).filter(Boolean);live=true;setLive();renderAds();if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderCar(BYID[VIEW.slice(4)]);}catch(e){if(!live)$('#live').textContent='Listings couldn’t load right now.';}}
+if(SB){loadAds();setInterval(()=>{if(!document.hidden)loadAds();},30000);}else offline();
+
+/* routing */
+let VIEW='market';
+function route(){
+ const h=location.hash.slice(1)||'market';
+ let v=h;if(h.startsWith('car-')&&BYID[h.slice(4)]){v='car';renderCar(BYID[h.slice(4)]);}else if(!['market','calculator','trading'].includes(h)){v='market';}
+ VIEW=v==='car'?h:v;
+ for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='v-'+v);$('#mtop').hidden=v!=='market';
+ for(const a of document.querySelectorAll('.hl a[data-v]'))a.classList.toggle('cur',a.dataset.v===v);
+ if(v==='trading')renderAds();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
+}
+</script>
+</body>
+</html>
