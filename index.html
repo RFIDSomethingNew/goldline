@@ -305,8 +305,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 .chip .chn{all:unset;cursor:pointer;font-size:13px;font-weight:700}
 .chip .chn:hover{text-decoration:underline}
 @media(max-width:1080px){.mk{grid-template-columns:minmax(0,1fr)}.feed{position:static}.row6{grid-template-columns:repeat(3,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.res{grid-column:1/-1;grid-row:1;position:static}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr);gap:20px}.hl a:not(.btn){display:none}.adb{grid-template-columns:minmax(0,1fr)}.adb .lab.w{text-align:left}.ms.r{direction:ltr}}
+@media(max-width:820px){.pd{grid-template-columns:minmax(0,1fr);gap:20px}.hb{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:4px}.hi{margin-left:auto}.hl{order:3;width:100%;margin:0 -12px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none;gap:2px}.hl::-webkit-scrollbar{display:none}.hl a{flex:none;padding:7px 12px;font-size:14px}.adb{grid-template-columns:minmax(0,1fr)}.adb .lab.w{text-align:left}.ms.r{direction:ltr}}
 @media(max-width:600px){.hb{gap:10px}.logo span{display:none}.hl .btn{padding:0 12px}.calc{grid-template-columns:minmax(0,1fr)}.res{position:sticky;top:auto;bottom:0;z-index:10;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);grid-row:auto;order:3;padding:12px}.res .rnote,.res .acts{display:none}.res .vs{margin:8px 0 6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row6{grid-template-columns:repeat(2,minmax(0,1fr))}.ad .tb{margin-left:0;width:100%}.ad .top{flex-wrap:wrap}.mini{grid-template-columns:minmax(0,1fr)}.mini div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}}
+@media(max-width:600px){.slot .x{width:24px;height:24px;top:3px;right:3px;font-size:15px}.slot .x::before{inset:-6px}}
 @media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -330,7 +331,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 </header>
 
 <div id="mtop">
-<section class="hero" id="hero"><img class="heroimg" id="heroimg" src="img/hero.webp" alt=""><div class="wrap hin">
+<section class="hero" id="hero"><img class="heroimg" id="heroimg" alt=""><div class="wrap hin">
 <div><div class="eyb"><span></span>San Diego Roleplay</div><h1>Every car has a market.</h1><p>Know what it's worth in Gold before you make your move.</p>
 <div class="sbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e6e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search vehicles, e.g. Apex GT, G63, Roadster" autocomplete="off" aria-label="Search vehicles"><button type="button" id="gqb">Search</button><ul class="sres" id="sres" hidden></ul></div>
 <div class="qf" id="qf"><button type="button" data-k="all">All vehicles</button><button type="button" data-k="rise">↗ Rising</button><button type="button" data-k="fall">↘ Falling</button><button type="button" data-k="limited">Legendary &amp; Mythic</button><button type="button" data-k="watch">★ Watchlist</button></div></div>
@@ -437,7 +438,8 @@ const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smul(sn):1)*umul(up));
 const sumS=(names,sns,ups)=>names.reduce((t,n,i)=>t+sv(n,sns&&sns[i],ups&&ups[i]),0);
 const snOk=v=>{const x=Math.floor(Number(v));return x>=1&&x<=100000?x:null};
 const tc=x=>`--tc:var(--c${x.ti})`;
-const MISS=new Set(),GOT=new Set();
+/* cars with no photo yet: skip the request, show the silhouette. Remove an id when its image is added. */
+const MISS=new Set(["beamer-g16r", "buxton-grandmaster-57", "chevran-impera-64", "dunestar-liberty-xr", "hondo-cr250x", "last-rites", "mammoth-gladius", "mammoth-patriot", "mercel-g63-amx", "rennex-crestline"]),GOT=new Set();
 const tile=(x,cls='')=>`<span class="tile ${cls} ${GOT.has(x.id)?'has':''}" style="${tc(x)}">${MISS.has(x.id)?'':`<img data-car="${x.id}" src="img/${x.id}.webp?v=5" alt="" loading="lazy" decoding="async">`}<svg viewBox="0 0 120 48" aria-hidden="true"><use href="#b-${x.b}"/></svg></span>`;
 const okImg=t=>{if(t.dataset.car){GOT.add(t.dataset.car);t.parentElement&&t.parentElement.classList.add('has');}};
 const badImg=t=>{if(t.dataset.car){MISS.add(t.dataset.car);t.remove();}};
@@ -476,7 +478,7 @@ let MVD='up';
 function renderMovers(){const a=[...V].filter(x=>MVD==='up'?x.ch>0.05:x.ch<-0.05).sort((a,b)=>MVD==='up'?b.ch-a.ch:a.ch-b.ch).slice(0,6);$('#mvl').innerHTML=a.map(x=>`<a class="mvr" href="#car-${x.id}">${tile(x)}<span class="n">${esc(x.n)}<span class="s" style="display:block;font-size:12px;color:var(--mut);font-weight:500">${g(old(x))} → ${g(x.v)} Gold</span></span>${chg(x)}</a>`).join('');}
 $('#mvt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MVD=b.dataset.d;for(const c of $('#mvt').children)c.setAttribute('aria-pressed',c===b);renderMovers();});
 const top1=[...V].sort((a,b)=>b.v-a.v)[0];$('#topcar').textContent=`${top1.n} · ${g(top1.v)} Gold`;
-{const hc=$('#heroCar');$('#herolink').href='#car-'+top1.id;hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();hc.src=`img/${top1.id}.webp?v=5`;}
+{const hc=$('#heroCar');$('#herolink').href='#car-'+top1.id;hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();if(!MISS.has(top1.id))hc.src=`img/${top1.id}.webp?v=5`;else hc.remove();}
 const HS=V.map(hist);const IDX=HS[0].map((_,i)=>HS.reduce((s,h)=>s+h[i],0));const idx=i=>1000*IDX[i]/IDX[0];
 const avgV=V.reduce((s,x)=>s+x.v,0)/V.length,avgCh=V.reduce((s,x)=>s+x.ch,0)/V.length;
 const IC={chart:'M3 3v18h18M7 14l4-4 3 3 6-7',car:'M3 13l2-5h14l2 5M5 13h14v5H5zM7 18v2m10-2v2',arrows:'M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3',tag:'M20 12l-8 8-9-9V3h8l9 9zM7 7h.01'};
