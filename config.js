@@ -4,7 +4,7 @@ window.GOLDLINE_CONFIG = {
   supabaseAnonKey: "sb_publishable_Rhae7ChkBXNPrp9NGJfTFA_ZdsKAZYt",
 
   // Shown on the Contact, Privacy and Terms pages. Leave "" until the inbox exists.
-  contactEmail: "",
+  contactEmail: "goldlineroblox@gmail.com",
 
   // Google AdSense. Paste your publisher ID (looks like "ca-pub-1234567890123456").
   // Ads stay off while this is empty. Also put the same ID in ads.txt.
