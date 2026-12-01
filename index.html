@@ -182,6 +182,7 @@ h2{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:
 .chip.add{padding:3px 12px;border:1px dashed var(--line);background:none;cursor:pointer}
 .msg{font-size:13px;min-height:1.3em;margin:10px 0 0}
 .msg.bad{color:var(--down)}.msg.ok{color:var(--up)}
+.seo p{max-width:780px;color:var(--mut);font-size:15px;line-height:1.65}.seo a{font-weight:700}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.sh h2{margin:0}.sh .sub{margin:4px 0 0}
 .dt.sl td{width:auto;text-align:left;color:var(--ink);font-weight:500}.dt.sl td.p{font-weight:700;text-align:right}.dt.sl tr.hd td{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding-block:8px}
 .repl{all:unset;cursor:pointer;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
@@ -363,6 +364,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 <div class="sc2 deal"><h3>Trade Lab</h3><p>Fill both offers and see if a trade is a win before you accept it.</p><a href="#calculator">Compare a trade →</a></div>
 <div class="sc2"><h3>Selling a car?</h3><p>Post what you have and what you want. Players browse listings live.</p><a href="#trading">Browse listings →</a></div>
 </aside></div>
+<div class="sec seo"><h2>SDRP values, explained</h2>
+<p>GoldLine lists the trading value of every car in San Diego Roleplay (SDRP) in Gold, the currency used at the Trading Hub. Limited cars use their in-game values, while cars bought with cash are estimated from their shop price, how much players want them and how many are listed. Serial numbers and upgrades change what a car is worth, and the Trade Lab works that out for you before you accept a trade.</p>
+<p><a href="/values/">See the full SDRP values list →</a></p></div>
 </section>
 
 <section class="view" id="v-car"></section>
@@ -390,7 +394,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 </section>
 </main>
 <footer><div class="wrap">
-<nav class="fl" aria-label="Site"><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+<nav class="fl" aria-label="Site"><a href="/values/">All SDRP values</a><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
 <div>© 2026 GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values, charts and weekly changes are GoldLine estimates. <a href="about.html" style="color:inherit">How values work</a>.</div>
 </div></footer>
 
@@ -474,7 +478,7 @@ let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem('gl-watch')||'[]
 const saveWL=()=>{try{localStorage.setItem('gl-watch',JSON.stringify([...WL]))}catch(e){}};
 const tagOf=x=>x.c==='Legend'?'LEGEND':x.c==='Xmas'?'XMAS':x.c==='Limited'?'LIMITED':x.ti>=3?TIERS[x.ti][0].toUpperCase():x.ch>=6?'RISING':x.d>=5?'HIGH DEMAND':x.ch<=-3?'FALLING':'';
 const card=(x,mode='a')=>{const t=tagOf(x);const inner=`${tile(x)}${t?`<span class="tg${t==='LEGEND'?' lg':t==='XMAS'?' xm':''}">${t}</span>`:''}<span class="info"><span class="nm">${esc(x.n)}</span><span class="lb">${x.c==='Limited'?'Base value':'Estimated value'} · ${x.L} in Hub</span><span class="pr"><span class="val">${g(x.v)} Gold</span><span>${chg(x)} <small>(7D)</small></span></span></span>`;
- return mode==='a'?`<article class="card"><a class="cover" href="#car-${x.id}" aria-label="${esc(x.n)}"></a>${inner}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}">${WL.has(x.id)?'★':'☆'}</button></article>`:`<button class="card" type="button" data-n="${esc(x.n)}">${inner}</button>`};
+ return mode==='a'?`<article class="card"><a class="cover" href="/cars/${x.id}/" aria-label="${esc(x.n)}"></a>${inner}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}">${WL.has(x.id)?'★':'☆'}</button></article>`:`<button class="card" type="button" data-n="${esc(x.n)}">${inner}</button>`};
 function hist(x){let s=x.h*7919+x.v*31+1;const r=()=>(s=s*16807%2147483647)/2147483647;const n=30,end7=old(x),start=Math.round(end7*(1+(x.t?-x.t*0.06:0.02)*(0.6+r())));const out=[];for(let i=0;i<n;i++){const base=i<=22?start+(end7-start)*i/22:end7+(x.v-end7)*(i-22)/7;out.push(i===n-1?x.v:Math.max(1,base*(1+(r()-.5)*0.022)))}return out}
 
 /* market */
@@ -497,10 +501,10 @@ $('#viewall').addEventListener('click',e=>{e.preventDefault();FQ='';$('#gq').val
 $('#wlnav').addEventListener('click',e=>{e.preventDefault();setCat('watch',true);});
 document.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;e.preventDefault();const id=b.dataset.w;WL.has(id)?WL.delete(id):WL.add(id);saveWL();renderGrid();if(VIEW.startsWith('car-'))renderCar(BYID[VIEW.slice(4)]);});
 let MVD='up';
-function renderMovers(){const a=[...V].filter(x=>MVD==='up'?x.ch>0.05:x.ch<-0.05).sort((a,b)=>MVD==='up'?b.ch-a.ch:a.ch-b.ch).slice(0,6);$('#mvl').innerHTML=a.map(x=>`<a class="mvr" href="#car-${x.id}">${tile(x)}<span class="n">${esc(x.n)}<span class="s" style="display:block;font-size:12px;color:var(--mut);font-weight:500">${g(old(x))} → ${g(x.v)} Gold</span></span>${chg(x)}</a>`).join('');}
+function renderMovers(){const a=[...V].filter(x=>MVD==='up'?x.ch>0.05:x.ch<-0.05).sort((a,b)=>MVD==='up'?b.ch-a.ch:a.ch-b.ch).slice(0,6);$('#mvl').innerHTML=a.map(x=>`<a class="mvr" href="/cars/${x.id}/">${tile(x)}<span class="n">${esc(x.n)}<span class="s" style="display:block;font-size:12px;color:var(--mut);font-weight:500">${g(old(x))} → ${g(x.v)} Gold</span></span>${chg(x)}</a>`).join('');}
 $('#mvt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MVD=b.dataset.d;for(const c of $('#mvt').children)c.setAttribute('aria-pressed',c===b);renderMovers();});
 const top1=[...V].sort((a,b)=>b.v-a.v)[0];$('#topcar').textContent=`${top1.n} · ${g(top1.v)} Gold`;
-{const hc=$('#heroCar');$('#herolink').href='#car-'+top1.id;hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();if(!MISS.has(top1.id))hc.src=`img/${top1.id}.webp?v=5`;else hc.remove();}
+{const hc=$('#heroCar');$('#herolink').href='/cars/'+top1.id+'/';hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();if(!MISS.has(top1.id))hc.src=`img/${top1.id}.webp?v=5`;else hc.remove();}
 const HS=V.map(hist);const IDX=HS[0].map((_,i)=>HS.reduce((s,h)=>s+h[i],0));const idx=i=>1000*IDX[i]/IDX[0];
 const avgV=V.reduce((s,x)=>s+x.v,0)/V.length,avgCh=V.reduce((s,x)=>s+x.ch,0)/V.length;
 const IC={chart:'M3 3v18h18M7 14l4-4 3 3 6-7',car:'M3 13l2-5h14l2 5M5 13h14v5H5zM7 18v2m10-2v2',arrows:'M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3',tag:'M20 12l-8 8-9-9V3h8l9 9zM7 7h.01'};
@@ -692,6 +696,8 @@ function route(){
  window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
+window.__GL={V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>

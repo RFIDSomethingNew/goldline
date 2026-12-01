@@ -42,3 +42,7 @@ Pages for review: about.html, privacy.html, terms.html, contact.html. Ads are no
 - Run `sales.sql` in Supabase (SQL Editor) once, then add an admin key hash (see the bottom of the file).
 - Players use "Report a sale" (car pages, Listings, footer). Reports stay private until approved.
 - Review at `/admin.html` with the admin key. Approved sales show on the car page with a 30-day median.
+
+## Search pages (SEO)
+After changing car data or values in index.html, rebuild the static pages:
+`python3 tools/build_seo.py` (needs Playwright). It regenerates cars/<id>/, values/ and sitemap.xml.
