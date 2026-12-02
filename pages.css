@@ -26,3 +26,15 @@ ul{padding-left:20px}li{margin:4px 0}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
 .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
 .fl a{color:var(--ink);text-decoration:none;font-weight:600}.fl a:hover{text-decoration:underline}
+
+/* GoldLine brand: black & gold */
+header{background:#070605;border-bottom:1px solid rgba(255,213,74,.22);color:#fff}
+.brand{color:#fff}.brand img{width:38px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(255,190,40,.25))}
+.brand b,.wm{font-family:"Russo One",Manrope,sans-serif;font-weight:400;font-size:21px;letter-spacing:.03em;background:linear-gradient(180deg,#fff7cf 0%,#ffdd55 30%,#e3aa10 56%,#fde27a 74%,#a87905 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.back{color:#fff;border-color:rgba(255,255,255,.2)}.back:hover{background:rgba(255,255,255,.08)}
+.nav2 a{color:rgba(255,255,255,.85)}.nav2 a:hover{background:rgba(255,255,255,.08);color:#fff}
+footer{background:#070605;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,213,74,.22)}
+footer .fl a{color:#fff}
+.bar{background:linear-gradient(180deg,#fff3b8,#ffd54a 45%,#c48e07)}
+.cta a.dk{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202;border-color:#c99512}
+.mail{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202}

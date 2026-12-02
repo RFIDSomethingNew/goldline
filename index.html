@@ -8,11 +8,14 @@
 <meta name="description" content="Gold values, trade calculator and trade listings for every car in the Roblox game San Diego Roleplay. Unofficial fan site.">
 <meta property="og:title" content="GoldLine · Unofficial San Diego Roleplay Trading Values">
 <meta property="og:description" content="Check what every SDRP car is worth in Gold before you trade.">
-<meta property="og:image" content="img/mercel-aether-concept.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect x=%221%22 y=%2216%22 width=%227%22 height=%2213%22 fill=%22%23d9a628%22/%3E%3Crect x=%2211%22 y=%228%22 width=%227%22 height=%2221%22 fill=%22%23d9a628%22/%3E%3Crect x=%2221%22 y=%221%22 width=%227%22 height=%2228%22 fill=%22%23d9a628%22/%3E%3C/svg%3E">
+<meta property="og:image" content="https://goldline.space/img/brand/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://goldline.space/img/brand/og.jpg">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070605">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a real vehicle exchange for a Roblox game economy; ChatGPT homepage look (photo hero, stat strip, badge cards) on the StockX + Game.Guide engine
    IDEA a sneaker-style exchange where each car is a product with a value, history and listings
@@ -315,6 +318,30 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 @media(max-width:600px){.hb{gap:10px}.logo span{display:none}.hl .btn{padding:0 12px}.calc{grid-template-columns:minmax(0,1fr)}.res{position:sticky;top:auto;bottom:0;z-index:10;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);grid-row:auto;order:3;padding:12px}.res .rnote,.res .acts{display:none}.res .vs{margin:8px 0 6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row6{grid-template-columns:repeat(2,minmax(0,1fr))}.ad .tb{margin-left:0;width:100%}.ad .top{flex-wrap:wrap}.mini{grid-template-columns:minmax(0,1fr)}.mini div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}}
 @media(max-width:600px){.slot .x{width:24px;height:24px;top:3px;right:3px;font-size:15px}.slot .x::before{inset:-6px}}
 @media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}.card:hover{transform:none}}
+
+/* ===== GoldLine brand: black & gold ===== */
+:root{--gold:#e3aa10}
+.wm{font-family:"Russo One",Manrope,sans-serif;font-weight:400;letter-spacing:.02em;background:linear-gradient(180deg,#fff7cf 0%,#ffdd55 30%,#e3aa10 56%,#fde27a 74%,#a87905 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt{background:linear-gradient(180deg,#fff3b8,#ffd54a 45%,#d39a0a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{background:#070605;border-bottom:1px solid rgba(255,213,74,.22);color:#fff}
+.brand .bdg{width:40px;height:40px;flex:none;filter:drop-shadow(0 0 10px rgba(255,190,40,.25))}
+.brand b.wm{font-size:22px;letter-spacing:.03em}
+.brand small{color:rgba(255,255,255,.55)}
+.hl a{color:rgba(255,255,255,.82)}.hl a:hover{background:rgba(255,255,255,.08);color:#fff}
+.hl a.cur{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202}
+header .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.btn.gd{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202;border-color:#c99512}.btn.gd:hover{filter:brightness(1.06)}
+.hero{background:radial-gradient(55% 120% at 78% 115%,rgba(255,190,40,.26),rgba(0,0,0,0) 62%),radial-gradient(40% 70% at 10% -10%,rgba(255,190,40,.10),rgba(0,0,0,0) 70%),linear-gradient(180deg,#050505,#0b0906)}
+.hero::before{background:radial-gradient(30% 45% at 76% 72%,rgba(255,190,40,.30),transparent 70%),radial-gradient(26% 36% at 60% 25%,rgba(255,200,80,.10),transparent 70%),linear-gradient(180deg,#050505,#0b0906)}
+.hero::after{content:"";position:absolute;top:auto;left:0;right:0;bottom:0;height:2px;z-index:1;background:linear-gradient(90deg,rgba(255,210,80,0),rgba(255,210,80,.85) 50%,rgba(255,210,80,0));box-shadow:0 0 16px rgba(255,200,60,.55);pointer-events:none}
+.eyb{color:#ffd54a}.eyb span{background:linear-gradient(90deg,#ffd54a,#e3aa10)}
+.sbar>button{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202}
+.qf button{background:rgba(255,255,255,.06);border-color:rgba(255,213,74,.28)}
+.qf button:hover,.qf button[aria-pressed=true]{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202;border-color:#c99512}
+.val::before{background:linear-gradient(180deg,#fff3b8 0%,#ffd54a 45%,#c48e07 100%)}
+footer{background:#070605;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,213,74,.22)}
+footer .fl a{color:#fff}footer a{color:#ffd54a}
+.fbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:14px}.fbrand b{font-size:20px}
 </style>
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQQMBVB5"></script>
@@ -333,15 +360,15 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 
 <header>
 <div class="wrap hb">
-<a class="brand" href="#market"><span class="bm" aria-hidden="true"><i></i><i></i><i></i></span><span><b>GoldLine</b><small>Unofficial SDRP value guide</small></span></a>
+<a class="brand" href="#market"><img class="bdg" src="/img/brand/badge-96.webp" width="40" height="40" alt=""><span><b class="wm">GOLDLINE</b><small>Unofficial SDRP value guide</small></span></a>
 <nav class="hl" aria-label="Main"><a href="#market" data-v="market">Exchange</a><a href="#calculator" data-v="calculator">Trade Lab</a><a href="#trading" data-v="trading">Listings</a><a href="#market" id="wlnav">Watchlist<em id="wlc"></em></a></nav>
-<div class="hi"><button class="ib" type="button" id="hs" aria-label="Search vehicles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="btn dk" type="button" id="newAd">Create listing</button></div>
+<div class="hi"><button class="ib" type="button" id="hs" aria-label="Search vehicles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="btn gd" type="button" id="newAd">Create listing</button></div>
 </div>
 </header>
 
 <div id="mtop">
 <section class="hero" id="hero"><img class="heroimg" id="heroimg" alt=""><div class="wrap hin">
-<div><div class="eyb"><span></span>Unofficial fan site · San Diego Roleplay</div><h1>Every car has a market.</h1><p>Know what it's worth in Gold before you make your move.</p>
+<div><div class="eyb"><span></span>Unofficial fan site · San Diego Roleplay</div><h1>Every car has a <span class="gt">market.</span></h1><p>Know what it's worth in Gold before you make your move.</p>
 <div class="sbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e6e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="gq" placeholder="Search vehicles, e.g. Apex GT, G63, Roadster" autocomplete="off" aria-label="Search vehicles"><button type="button" id="gqb">Search</button><ul class="sres" id="sres" hidden></ul></div>
 <div class="qf" id="qf"><button type="button" data-k="all">All vehicles</button><button type="button" data-k="rise">↗ Rising</button><button type="button" data-k="fall">↘ Falling</button><button type="button" data-k="limited">Legendary &amp; Mythic</button><button type="button" data-k="watch">★ Watchlist</button></div></div>
 <div class="hcar"><a id="herolink" href="#market" aria-label="Most valuable car"><img id="heroCar" alt="" hidden><svg id="heroSil" viewBox="0 0 120 48" aria-hidden="true"><use href="#b-coupe"/></svg></a><div class="hcap">Most valuable: <b id="topcar"></b></div></div>
@@ -394,6 +421,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 </section>
 </main>
 <footer><div class="wrap">
+<a class="fbrand" href="#market"><img src="/img/brand/badge-96.webp" width="44" height="44" alt=""><b class="wm">GOLDLINE</b></a>
 <nav class="fl" aria-label="Site"><a href="/values/">All SDRP values</a><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
 <div>© 2026 GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values, charts and weekly changes are GoldLine estimates. <a href="about.html" style="color:inherit">How values work</a>.</div>
 </div></footer>

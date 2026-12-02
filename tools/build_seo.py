@@ -72,9 +72,9 @@ HEAD = '''<!doctype html>
 <meta property="og:type" content="website"><meta property="og:site_name" content="GoldLine">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">{ogimg}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='17' width='6' height='11' rx='1.5' fill='%23d9a628'/%3E%3Crect x='13' y='11' width='6' height='17' rx='1.5' fill='%23d9a628'/%3E%3Crect x='21' y='4' width='6' height='24' rx='1.5' fill='%23d9a628'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#070605">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Russo+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css">
 <style>
 .wrap{{max-width:1040px}}main{{padding:28px 0 64px}}
@@ -86,11 +86,11 @@ HEAD = '''<!doctype html>
 h1{{margin:6px 0 4px}}.lead{{margin:0 0 14px}}
 .vbox{{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--soft)}}
 .vbox .k{{font-size:13px;color:var(--mut)}}.vbox .big{{font:800 40px/1.1 Manrope,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;margin:4px 0 6px}}
-.bar{{width:16px;height:12px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(180deg,#f3cf6a,#d9a628 55%,#a87a12);display:inline-block;flex:none}}
+.bar{{width:16px;height:12px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fff3b8,#ffd54a 45%,#c48e07);display:inline-block;flex:none}}
 .vbox p{{margin:6px 0 0;font-size:14px;color:var(--mut)}}
 .cta{{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}}
 .cta a{{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg)}}
-.cta a.dk{{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+.cta a.dk{{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202;border-color:#c99512}}
 table{{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}}
 td,th{{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}}tr:last-child td{{border-bottom:0}}
 th{{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--soft)}}
@@ -103,7 +103,7 @@ td.n{{text-align:right;font-weight:700;white-space:nowrap}}td.k{{color:var(--mut
 .faq h3{{margin:18px 0 4px}}.faq p{{margin:0;color:var(--mut)}}
 .vl td a{{color:var(--ink);font-weight:700;text-decoration:none}}.vl td a:hover{{text-decoration:underline}}
 .vl .t{{color:var(--mut);font-size:13px}}
-.nav2{{display:flex;gap:6px;flex-wrap:wrap}}.nav2 a{{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px}}.nav2 a:hover{{background:var(--soft)}}
+.nav2{{display:flex;gap:6px;flex-wrap:wrap}}.nav2 a{{font-size:14px;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none;padding:7px 12px;border-radius:999px}}.nav2 a:hover{{background:rgba(255,255,255,.08);color:#fff}}
 @media(max-width:820px){{.cp,.grid2{{grid-template-columns:1fr}}.rel{{grid-template-columns:repeat(2,minmax(0,1fr))}}.vbox .big{{font-size:34px}}.nav2 .hide{{display:none}}.hm{{display:none}}td,th{{padding:10px 10px}}}}
 </style>
 <script src="/config.js"></script>
@@ -115,7 +115,7 @@ td.n{{text-align:right;font-weight:700;white-space:nowrap}}td.k{{color:var(--mut
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><div class="wrap hb"><a class="brand" href="/"><span class="bm" aria-hidden="true"><i></i><i></i><i></i></span><b>GoldLine</b></a>
+<header><div class="wrap hb"><a class="brand" href="/"><img src="/img/brand/badge-96.webp" width="38" height="38" alt=""><b>GOLDLINE</b></a>
 <nav class="nav2" aria-label="Main"><a href="/values/">Values</a><a href="/#calculator">Trade Lab</a><a class="hide" href="/#trading">Listings</a></nav></div></header>
 <main><div class="wrap">
 '''
@@ -184,7 +184,7 @@ def car_page(x, D, rel):
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
     ], ensure_ascii=False).replace('</', '<\\/')
-    ogimg = '' if x['id'] in D['miss'] else f'\n<meta property="og:image" content="{SITE}/img/{x["id"]}.webp">'
+    ogimg = f'\n<meta property="og:image" content="{SITE}/img/brand/og.jpg">' if x['id'] in D['miss'] else f'\n<meta property="og:image" content="{SITE}/img/{x["id"]}.webp">'
     rows = [('Class', kind(x, D)), ('Body', D['body'].get(x['b'], x['b'])), ('Shop price', x['p'] if x['cp'] else ('Not in the shop' if x['c'] in ('Limited','Legend','Xmas') else x['p'])),
             ('Top speed', f"{x['s']} mph" if x['s'] else '–'), ('0–60 mph', x['z'] or '–'), ('Demand', x['dem']),
             ('Rarity tier', tier), ('Listed in the Trading Hub', f"{x['L']} (when last checked)"),
@@ -242,7 +242,7 @@ def values_page(D):
 <div class="sec"><h2>Cash cars</h2><p style="color:var(--mut);margin-top:-6px">Estimated from shop price, demand and Trading Hub supply.</p>{table(cash, True)}</div>
 <div class="sec faq"><h2>FAQ</h2>{''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q,a in faqs)}</div>
 '''
-    return HEAD.format(title=E(title), desc=E(desc), url=SITE + '/values/', ogimg='', ld=ld) + body + FOOT.format(year=TODAY.year, updated=UPDATED)
+    return HEAD.format(title=E(title), desc=E(desc), url=SITE + '/values/', ogimg=f'\n<meta property="og:image" content="{SITE}/img/brand/og.jpg">', ld=ld) + body + FOOT.format(year=TODAY.year, updated=UPDATED)
 
 def main():
     D = asyncio.run(extract())
