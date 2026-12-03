@@ -74,7 +74,7 @@ h2{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:
 .val{font-weight:800;white-space:nowrap}
 .val::before{content:"";display:inline-block;width:15px;height:10px;margin-right:6px;vertical-align:1px;background:linear-gradient(180deg,#fbe7a6 0%,#e9bd47 45%,#b8850f 100%);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
 .tier{font-size:12px;font-weight:700;color:var(--tc)}
-.chg{font-size:12px;font-weight:700;white-space:nowrap}
+.chg.nw{color:#1a1200;background:linear-gradient(180deg,#fff3b8,#ffd54a);padding:2px 7px;border-radius:999px;font-size:11px;letter-spacing:.06em}.chg{font-size:12px;font-weight:700;white-space:nowrap}
 .chg.u{color:var(--up)}.chg.d{color:var(--down)}.chg.f{color:var(--mut)}
 .feed{border:1px solid var(--line);border-radius:14px;background:var(--card);position:sticky;top:126px}
 .feed h2{font-size:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -540,7 +540,11 @@ const BODY={sedan:'Sedan',coupe:'Sports',suv:'SUV',pickup:'Truck',bike:'Bike',bu
 const CL={Civilian:'Civilian',Rewards:'Daily rewards',Robux:'Robux',Limited:'Limited',Legend:'Legend',Xmas:'Christmas'};
 const DEM=['','Low','Okay','Good','High','Very high'];
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const V=RAW.map(([n,c,p,s,z,v,d,t,b,L,src])=>{const h=(n.length*13+v)%17;const ch=t>0?1.5+h*0.6:t<0?-(1+h*0.4):((h%5)-2)*0.2;let ti=0;TIERS.forEach(([,m],i)=>{if(v>=m)ti=i});return{n,c,p,s,z,v,d,t,b,L,gv:src==='game',ch:Math.round(ch*10)/10,ti,id:slug(n),h}});
+/* release dates (update logs) and copy limits */
+const REL={'Bexley Wingspur':['2026-11-28',5000],'Biscione Tazzio':['2026-10-10',2000],'Koenix Jeska':['2026-09-27',3000],'Savanti Tempesta':['2026-09-20',1500],'Ladov Klassik':['2026-09-20'],'Taurino Sterrano':['2026-10-04'],'Astor DX12':['2026-10-04'],'Plymont Barracuta 71':['2026-10-10'],'Gravebound':['2026-10-17'],'Astor DX5':['2026-10-17'],'Last Rites':['2026-10-17'],'Nightwarden':['2026-10-17']};
+const DAYMS=864e5,ageOf=d=>Math.max(1,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/DAYMS)+1);
+const fdate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const V=RAW.map(([n,c,p,s,z,v,d,t,b,L,src])=>{const h=(n.length*13+v)%17;const ch=t>0?1.5+h*0.6:t<0?-(1+h*0.4):((h%5)-2)*0.2;let ti=0;TIERS.forEach(([,m],i)=>{if(v>=m)ti=i});const R=REL[n]||[],age=R[0]?ageOf(R[0]):0,nw=age&&age<=7;return{n,c,p,s,z,v,d,t,b,L,gv:src==='game',ch:nw?0:Math.round(ch*10)/10,ti,id:slug(n),h,rd:R[0]||null,cop:R[1]||null,age,nw}});
 /* cash-car formula. Sliding rate: big cash amounts convert at a worse rate (Gold is scarce).
    Fitted to community data: ~4,000 Cash/Gold at 110k, ~8,333 at 3M (Koenix Gemina ~360 Gold), levels off at 9,375 (Mercel Aether Concept ~3,000 Gold). Gold = price / rate(price) x demand x Hub supply */
 const ECON={R:4000,REF:110000,K:0.222,CAP:9375,FAST:1.6,DEM:[0,0.85,0.92,1,1.12,1.25]};
@@ -575,14 +579,14 @@ const badImg=t=>{if(t.dataset.car){MISS.add(t.dataset.car);t.remove();}};
 function hook(){for(const t of document.querySelectorAll('img[data-car]:not([data-h])')){t.dataset.h=1;if(t.complete){t.naturalWidth?okImg(t):badImg(t);}else{t.onload=()=>okImg(t);t.onerror=()=>badImg(t);}}}
 const imgObs=new MutationObserver(hook);imgObs.observe(document.body,{childList:true,subtree:true});
 {const h=document.getElementById('heroimg');const hOk=()=>document.getElementById('hero').classList.add('photo');if(h){if(h.complete&&h.naturalWidth)hOk();else if(h.complete)h.remove();else{h.onload=hOk;h.onerror=()=>h.remove();}}}
-const chg=x=>`<span class="chg ${x.ch>0.05?'u':x.ch<-0.05?'d':'f'}">${x.ch>0.05?'▲ ':x.ch<-0.05?'▼ ':''}${Math.abs(x.ch).toFixed(1)}%</span>`;
+const chg=x=>x.nw?`<span class="chg nw">NEW</span>`:`<span class="chg ${x.ch>0.05?'u':x.ch<-0.05?'d':'f'}">${x.ch>0.05?'▲ ':x.ch<-0.05?'▼ ':''}${Math.abs(x.ch).toFixed(1)}%</span>`;
 const old=x=>Math.max(1,Math.round(x.v/(1+x.ch/100)));
 let WL=new Set();try{WL=new Set(JSON.parse(localStorage.getItem('gl-watch')||'[]'))}catch(e){}
 const saveWL=()=>{try{localStorage.setItem('gl-watch',JSON.stringify([...WL]))}catch(e){}};
 const tagOf=x=>x.c==='Legend'?'LEGEND':x.c==='Xmas'?'XMAS':x.c==='Limited'?'LIMITED':x.ti>=3?TIERS[x.ti][0].toUpperCase():x.ch>=6?'RISING':x.d>=5?'HIGH DEMAND':x.ch<=-3?'FALLING':'';
 const card=(x,mode='a')=>{const t=tagOf(x);const inner=`${tile(x)}${t?`<span class="tg${t==='LEGEND'?' lg':t==='XMAS'?' xm':''}">${t}</span>`:''}<span class="info"><span class="nm">${esc(x.n)}</span><span class="lb">${x.c==='Limited'?'Base value':'Estimated value'} · ${x.L} in Hub</span><span class="pr"><span class="val">${g(x.v)} Gold</span><span>${chg(x)} <small>(7D)</small></span></span></span>`;
  return mode==='a'?`<article class="card"><a class="cover" href="/cars/${x.id}/" aria-label="${esc(x.n)}"></a>${inner}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}">${WL.has(x.id)?'★':'☆'}</button></article>`:`<button class="card" type="button" data-n="${esc(x.n)}">${inner}</button>`};
-function hist(x){let s=x.h*7919+x.v*31+1;const r=()=>(s=s*16807%2147483647)/2147483647;const n=30,end7=old(x),start=Math.round(end7*(1+(x.t?-x.t*0.06:0.02)*(0.6+r())));const out=[];for(let i=0;i<n;i++){const base=i<=22?start+(end7-start)*i/22:end7+(x.v-end7)*(i-22)/7;out.push(i===n-1?x.v:Math.max(1,base*(1+(r()-.5)*0.022)))}return out}
+function hist(x){let s=x.h*7919+x.v*31+1;const r=()=>(s=s*16807%2147483647)/2147483647;const n=30,end7=old(x),start=Math.round(end7*(1+(x.t?-x.t*0.06:0.02)*(0.6+r())));const out=[];for(let i=0;i<n;i++){const base=i<=22?start+(end7-start)*i/22:end7+(x.v-end7)*(i-22)/7;out.push(i===n-1?x.v:Math.max(1,base*(1+(r()-.5)*0.022)))}return x.age&&x.age<30?out.slice(-Math.max(2,x.age)):out}
 
 /* market */
 const CATS=[['all','All vehicles',()=>true],['rise','Rising',x=>x.ch>0.05],['fall','Falling',x=>x.ch<-0.05],['limited','Legendary & Mythic',x=>x.ti>=3],['watch','Watchlist',x=>WL.has(x.id)],['coupe','Sports cars',x=>x.b==='coupe'],['suv','SUVs',x=>x.b==='suv'],['pickup','Trucks',x=>x.b==='pickup'],['sedan','Sedans',x=>x.b==='sedan'],['bike','Bikes',x=>x.b==='bike'],['Legend','Legend cars',x=>x.c==='Legend'],['Xmas','Christmas cars',x=>x.c==='Xmas'],['Limited','Limited cars',x=>x.c==='Limited'],['Robux','Robux cars',x=>x.c==='Robux'],['Rewards','Daily rewards',x=>x.c==='Rewards']];
@@ -635,7 +639,7 @@ const SK={you:'ys',them:'ts'},UK={you:'yu',them:'tu'};
 function verdict(Y,T){if(!Y&&!T)return{k:'',w:'Add vehicles'};const d=(T-Y)/Math.max(Y,1);const p=Math.round(Math.abs(d)*1000)/10;return d>0.08?{k:'win',w:`WIN +${p}%`}:d<-0.08?{k:'loss',w:`LOSS −${p}%`}:{k:'fair',w:'FAIR'};}
 const tagsHTML=(sn,up)=>(sn||up)?`<span class="ctags">${sn?`<span class="snb">#${sn}</span>`:''}${up?`<span class="upb">+${fm(up)}</span>`:''}</span>`:'';
 const dotsH=d=>`<span class="dm" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<d?'on':''}"></i>`).join('')}</span>`;
-const carSub=(x,sn,up)=>{const p=[];if(x.c==='Limited')p.push(sn?`Limited · serial #${sn}`:'Limited · not in shop');else p.push(`Shop car · ${x.p}`);if(up)p.push(`+${fm(up)} upgrades`);if(sn||up)p.push(`base ${g(x.v)}`);return p.join(' · ')};
+const carSub=(x,sn,up)=>{const p=[];if(x.c==='Limited')p.push((sn?`Limited · serial #${sn}`:'Limited · not in shop')+(x.cop?` · ${x.cop.toLocaleString('en-US')} copies`:''));else p.push(`Shop car · ${x.p}`);if(up)p.push(`+${fm(up)} upgrades`);if(sn||up)p.push(`base ${g(x.v)}`);return p.join(' · ')};
 const carRows=(x,sn,up,k,i)=>{const L=isLim(x.n);const r=[['Demand',`${dotsH(x.d)}${DEM[x.d]||'–'}`],['Class',`${esc(x.c)} · ${TIERS[x.ti][0]}`],['In Trading Hub',`${x.L??0} listed`],L?['Serial',sn?`#${sn}`:`<button type="button" class="addsn" data-ek="${k}" data-ei="${i}">Add serial</button>`]:x.s?['Top speed · 0–60',`${x.s} mph · ${esc(x.z)}`]:['Shop price',esc(x.p)]];return `<dl class="tcr">${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`};
 const slotHTML=k=>{const a=S[k],ss=S[SK[k]],us=S[UK[k]];let h='';a.forEach((n,i)=>{const x=BY[n];if(!x)return;h+=`<div class="tcar" style="${tc(x)}"><button class="x" type="button" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button><button class="cz" type="button" data-ek="${k}" data-ei="${i}" aria-label="Customize ${esc(n)}: serial and upgrades"><span class="tced">✎ Customize</span>${tile(x,'')}<span class="tcn">${esc(n)}</span><span class="tcs">${esc(carSub(x,ss[i],us[i]))}</span><span class="tcv"><i class="gbar"></i>${g(sv(n,ss[i],us[i]))} <small>Gold</small></span></button>${carRows(x,ss[i],us[i],k,i)}</div>`});if(a.length<8)h+=`<button class="tadd" type="button" data-add="${k}" aria-label="Add a car to ${k==='you'?'what you give':'what you get'}">+ Add car</button>`;return h};
 function renderCalc(){
@@ -741,27 +745,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=OVS.length?
 /* car page */
 let ADS=[];
 function renderCar(x){
- const hs=hist(x),hi=Math.max(...hs),lo=Math.min(...hs);
+ const hs=hist(x),hi=Math.max(...hs),lo=Math.min(...hs),ND=hs.length,dl=ND<30?`${ND}-day`:'30-day';
  const inAds=ADS.filter(a=>a.have.includes(x.n)||a.want.includes(x.n)).length;
  const rel=V.filter(y=>y!==x&&(y.ti===x.ti||y.b===x.b)).sort((a,b)=>Math.abs(a.v-x.v)-Math.abs(b.v-x.v)).slice(0,6);
  $('#v-car').innerHTML=`<div class="crumb"><a href="#market">Market</a> / ${CL[x.c]} / ${esc(x.n)}</div>
  <div class="pd"><div>${tile(x,'pic')}</div>
  <div><span class="tier" style="${tc(x)}">${TIERS[x.ti][0]} · ${BODY[x.b]}</span><h1 style="margin-top:6px;display:flex;gap:12px;align-items:center">${esc(x.n)}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}" style="position:static;border:1px solid var(--line)">${WL.has(x.id)?'★':'☆'}</button></h1><p class="sub">${x.c==='Xmas'?'Christmas vehicle · event exclusive':x.c==='Legend'?'Legend vehicle · special rarity':x.c==='Limited'?'Limited vehicle · no longer sold in the shop':`${CL[x.c]} vehicle · ${esc(x.p)} in the shop`}</p>
- <div class="box"><span class="lb" style="font-size:13px;color:var(--mut)">${x.c==='Limited'?'Base value (high serial)':'Current value'}${x.gv?' · set by the game':x.fv==='formula'?' · from shop price':' · estimate, shop price needed'}</span><div class="big"><span class="val">${g(x.v)}</span>${chg(x)}<span style="font-size:13px;color:var(--mut);font-weight:500">7 days</span></div>
- <div class="mini"><div><span>30-day high</span><b>${g(hi)}</b></div><div><span>30-day low</span><b>${g(lo)}</b></div><div><span>In Trading Hub</span><b>${x.L} listed</b></div></div>
+ <div class="box"><span class="lb" style="font-size:13px;color:var(--mut)">${x.c==='Limited'?'Base value (high serial)':'Current value'}${x.gv?' · set by the game':x.fv==='formula'?' · from shop price':' · estimate, shop price needed'}</span><div class="big"><span class="val">${g(x.v)}</span>${chg(x)}<span style="font-size:13px;color:var(--mut);font-weight:500">${x.nw?`out ${x.age} day${x.age>1?'s':''}`:'7 days'}</span></div>
+ <div class="mini"><div><span>${dl} high</span><b>${g(hi)}</b></div><div><span>${dl} low</span><b>${g(lo)}</b></div><div><span>In Trading Hub</span><b>${x.L} listed</b></div></div>
  <div class="serbox">${x.c==='Limited'?`<label for="csn">Serial number</label><div class="serrow"><span class="hash">#</span><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></div><div class="serchips">${[1,3,5,10,25,50,100].map(n=>`<button type="button" data-sn="${n}">#${n} <b>${g(sv(x.n,n))}</b></button>`).join('')}</div>`:''}<label for="cup" style="display:block;margin-top:10px">Upgrade value</label><div class="serrow"><span class="hash">$</span><input id="cup" inputmode="numeric" placeholder="Cash spent on upgrades" style="width:190px"><span class="serval">Value <b class="val" id="csv">${g(x.v)}</b></span></div><div class="serchips">${[250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-cu="${v}">+${fm(v)} <b>${g(sv(x.n,null,v))}</b></button>`).join('')}</div><p class="sernote">${x.c==='Limited'?'Lower serial, higher value. ':''}Customization adds up to +35% at $10M of upgrades.</p></div>
  <div class="ba"><button class="btn dk" type="button" data-to="you">Add to your offer</button><button class="btn" type="button" data-to="them">Add to their offer</button></div>
  <p class="adsn">${inAds?`<a href="#trading" data-q="${esc(x.n)}">${inAds} trade listing${inAds>1?'s':''}</a> include this car`:'No trade listings include this car yet'} · <button class="repl" type="button" data-rep="${esc(x.n)}">Report a sale</button></p></div></div></div>
  <div class="sec" id="csales"></div>
- <div class="two sec"><div><h2>Value history</h2><div class="fig" id="chart"><svg></svg></div></div>
- <div><h2>Details</h2><table class="dt"><tr><td>Class</td><td>${CL[x.c]}</td></tr><tr><td>Body</td><td>${BODY[x.b]}</td></tr><tr><td>Shop price</td><td>${esc(x.p)}</td></tr><tr><td>Top speed</td><td>${x.s?x.s+' mph':'–'}</td></tr><tr><td>0–60 mph</td><td>${x.z}</td></tr><tr><td>Trading Hub listings</td><td>${x.L} (Dec 1)</td></tr><tr><td>Rarity tier</td><td>${TIERS[x.ti][0]}</td></tr><tr><td>Value source</td><td>${x.gv?'In-game value':x.fv==='formula'?`${esc(x.p)} at ${g(rateAt(x.cp))} Cash per Gold, × demand × supply`:'Estimate until shop price is added'}</td></tr>${x.cp?`<tr><td>Quick-sale value</td><td>≈ ${g(Math.max(1,Math.round(x.cp/(rateAt(x.cp)*ECON.FAST))))} Gold</td></tr>`:''}<tr><td>Value updated</td><td>Dec 1, 2026</td></tr></table></div></div>
+ <div class="two sec"><div><h2>Value history</h2><p class="sub" style="margin:-4px 0 10px">${ND<30?`Since release on ${fdate(x.rd)} · `:''}Estimated trend until enough sales are reported</p><div class="fig" id="chart"><svg></svg></div></div>
+ <div><h2>Details</h2><table class="dt"><tr><td>Class</td><td>${CL[x.c]}</td></tr>${x.rd?`<tr><td>Released</td><td>${fdate(x.rd)}</td></tr>`:''}${x.cop?`<tr><td>Copies made</td><td>${x.cop.toLocaleString('en-US')}</td></tr>`:''}<tr><td>Body</td><td>${BODY[x.b]}</td></tr><tr><td>Shop price</td><td>${esc(x.p)}</td></tr><tr><td>Top speed</td><td>${x.s?x.s+' mph':'–'}</td></tr><tr><td>0–60 mph</td><td>${x.z}</td></tr><tr><td>Trading Hub listings</td><td>${x.L} (Dec 1)</td></tr><tr><td>Rarity tier</td><td>${TIERS[x.ti][0]}</td></tr><tr><td>Value source</td><td>${x.gv?'In-game value':x.fv==='formula'?`${esc(x.p)} at ${g(rateAt(x.cp))} Cash per Gold, × demand × supply`:'Estimate until shop price is added'}</td></tr>${x.cp?`<tr><td>Quick-sale value</td><td>≈ ${g(Math.max(1,Math.round(x.cp/(rateAt(x.cp)*ECON.FAST))))} Gold</td></tr>`:''}<tr><td>Value updated</td><td>Dec 1, 2026</td></tr></table></div></div>
  <div class="sec"><h2>Related vehicles</h2><div class="row6">${rel.map(y=>card(y)).join('')}</div></div>`;
  const box=$('#chart'),svg=box.querySelector('svg');
  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,L=48,R=16,T=18,B=30;if(!W)return;const mn=lo*0.97,mx=hi*1.03;const X=i=>L+(W-L-R)*i/(hs.length-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
   const pts=hs.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`);const col=x.ch>=0?'var(--up)':'var(--down)';
   const ticks=[mn+(mx-mn)*0.1,(mn+mx)/2,mx-(mx-mn)*0.1];
-  const days=W<520?[0,29]:[0,7,14,22,29];
-  svg.innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${col}" stop-opacity=".22"/><stop offset="1" style="stop-color:${col}" stop-opacity="0"/></linearGradient></defs>${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${g(t)}</text>`).join('')}<path d="M${pts.join(' L')} L${X(29)},${H-B} L${X(0)},${H-B} Z" fill="url(#ar)"/><polyline points="${pts.join(' ')}" fill="none" style="stroke:${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(29)}" cy="${Y(x.v)}" r="4" style="fill:${col}"/>${days.map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="${d===0?'start':d===29?'end':'middle'}">${d===29?'Today':(29-d)+'d ago'}</text>`).join('')}`;};
+  const NN=hs.length-1,days=NN<8?[...new Set([0,NN])]:W<520?[0,NN]:[0,Math.round(NN/4),Math.round(NN/2),Math.round(NN*3/4),NN];
+  svg.innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${col}" stop-opacity=".22"/><stop offset="1" style="stop-color:${col}" stop-opacity="0"/></linearGradient></defs>${ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${g(t)}</text>`).join('')}<path d="M${pts.join(' L')} L${X(NN)},${H-B} L${X(0)},${H-B} Z" fill="url(#ar)"/><polyline points="${pts.join(' ')}" fill="none" style="stroke:${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${X(NN)}" cy="${Y(x.v)}" r="4" style="fill:${col}"/>${days.map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="${d===0?'start':d===NN?'end':'middle'}">${d===NN?'Today':d===0&&x.rd&&NN<29?'Release':(NN-d)+'d ago'}</text>`).join('')}`;};
  if(window._ro)window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(box);draw();
  renderSales(x);
 }
@@ -862,7 +866,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
-window.__GL={V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
+window.__GL={REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>
