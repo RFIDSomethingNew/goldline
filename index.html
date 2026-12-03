@@ -541,7 +541,7 @@ const CL={Civilian:'Civilian',Rewards:'Daily rewards',Robux:'Robux',Limited:'Lim
 const DEM=['','Low','Okay','Good','High','Very high'];
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* release dates (update logs) and copy limits */
-const REL={'Bexley Wingspur':['2026-11-28',5000],'Biscione Tazzio':['2026-10-10',2000],'Koenix Jeska':['2026-09-27',3000],'Savanti Tempesta':['2026-09-20',1500],'Ladov Klassik':['2026-09-20'],'Taurino Sterrano':['2026-10-04'],'Astor DX12':['2026-10-04'],'Plymont Barracuta 71':['2026-10-10'],'Gravebound':['2026-10-17'],'Astor DX5':['2026-10-17'],'Last Rites':['2026-10-17'],'Nightwarden':['2026-10-17']};
+const REL={'Bexley Wingspur':['2026-11-28',5000],'Kawasako Shinobi H2':[null,5000],'Biscione Tazzio':['2026-10-10',2000],'Koenix Jeska':['2026-09-27',3000],'Savanti Tempesta':['2026-09-20',1500],'Ladov Klassik':['2026-09-20'],'Taurino Sterrano':['2026-10-04'],'Astor DX12':['2026-10-04'],'Plymont Barracuta 71':['2026-10-10'],'Gravebound':['2026-10-17'],'Astor DX5':['2026-10-17'],'Last Rites':['2026-10-17'],'Nightwarden':['2026-10-17']};
 const DAYMS=864e5,ageOf=d=>Math.max(1,Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/DAYMS)+1);
 const fdate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const V=RAW.map(([n,c,p,s,z,v,d,t,b,L,src])=>{const h=(n.length*13+v)%17;const ch=t>0?1.5+h*0.6:t<0?-(1+h*0.4):((h%5)-2)*0.2;let ti=0;TIERS.forEach(([,m],i)=>{if(v>=m)ti=i});const R=REL[n]||[],age=R[0]?ageOf(R[0]):0,nw=age&&age<=7;return{n,c,p,s,z,v,d,t,b,L,gv:src==='game',ch:nw?0:Math.round(ch*10)/10,ti,id:slug(n),h,rd:R[0]||null,cop:R[1]||null,age,nw}});
