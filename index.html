@@ -559,7 +559,9 @@ const g=n=>Math.round(n).toLocaleString('en-US');
 const sum=a=>a.reduce((s,n)=>s+(BY[n]?.v||0),0);
 /* serial effect: limited cars only. Lower serial = higher value. Multiplier = 1 + K / serial^P (tune here). */
 const SER={K:2,P:0.6};
-const isLim=n=>BY[n]?.c==='Limited';
+/* cars that have serial numbers: every Limited, plus these */
+const SERX=new Set(['Velarri GP-01']);
+const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
 const smul=sn=>sn>=1?1+SER.K/Math.pow(sn,SER.P):1;
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
    MAXP = bonus at $10M (0.35 = +35%), STEP = spend scale for the curve. Tune here. */
@@ -751,9 +753,9 @@ function renderCar(x){
  $('#v-car').innerHTML=`<div class="crumb"><a href="#market">Market</a> / ${CL[x.c]} / ${esc(x.n)}</div>
  <div class="pd"><div>${tile(x,'pic')}</div>
  <div><span class="tier" style="${tc(x)}">${TIERS[x.ti][0]} · ${BODY[x.b]}</span><h1 style="margin-top:6px;display:flex;gap:12px;align-items:center">${esc(x.n)}<button class="star ${WL.has(x.id)?'on':''}" type="button" data-w="${x.id}" aria-pressed="${WL.has(x.id)}" aria-label="Watch ${esc(x.n)}" style="position:static;border:1px solid var(--line)">${WL.has(x.id)?'★':'☆'}</button></h1><p class="sub">${x.c==='Xmas'?'Christmas vehicle · event exclusive':x.c==='Legend'?'Legend vehicle · special rarity':x.c==='Limited'?'Limited vehicle · no longer sold in the shop':`${CL[x.c]} vehicle · ${esc(x.p)} in the shop`}</p>
- <div class="box"><span class="lb" style="font-size:13px;color:var(--mut)">${x.c==='Limited'?'Base value (high serial)':'Current value'}${x.gv?' · set by the game':x.fv==='formula'?' · from shop price':' · estimate, shop price needed'}</span><div class="big"><span class="val">${g(x.v)}</span>${chg(x)}<span style="font-size:13px;color:var(--mut);font-weight:500">${x.nw?`out ${x.age} day${x.age>1?'s':''}`:'7 days'}</span></div>
+ <div class="box"><span class="lb" style="font-size:13px;color:var(--mut)">${isLim(x.n)?'Base value (high serial)':'Current value'}${x.gv?' · set by the game':x.fv==='formula'?' · from shop price':' · estimate, shop price needed'}</span><div class="big"><span class="val">${g(x.v)}</span>${chg(x)}<span style="font-size:13px;color:var(--mut);font-weight:500">${x.nw?`out ${x.age} day${x.age>1?'s':''}`:'7 days'}</span></div>
  <div class="mini"><div><span>${dl} high</span><b>${g(hi)}</b></div><div><span>${dl} low</span><b>${g(lo)}</b></div><div><span>In Trading Hub</span><b>${x.L} listed</b></div></div>
- <div class="serbox">${x.c==='Limited'?`<label for="csn">Serial number</label><div class="serrow"><span class="hash">#</span><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></div><div class="serchips">${[1,3,5,10,25,50,100].map(n=>`<button type="button" data-sn="${n}">#${n} <b>${g(sv(x.n,n))}</b></button>`).join('')}</div>`:''}<label for="cup" style="display:block;margin-top:10px">Upgrade value</label><div class="serrow"><span class="hash">$</span><input id="cup" inputmode="numeric" placeholder="Cash spent on upgrades" style="width:190px"><span class="serval">Value <b class="val" id="csv">${g(x.v)}</b></span></div><div class="serchips">${[250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-cu="${v}">+${fm(v)} <b>${g(sv(x.n,null,v))}</b></button>`).join('')}</div><p class="sernote">${x.c==='Limited'?'Lower serial, higher value. ':''}Customization adds up to +35% at $10M of upgrades.</p></div>
+ <div class="serbox">${isLim(x.n)?`<label for="csn">Serial number</label><div class="serrow"><span class="hash">#</span><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></div><div class="serchips">${[1,3,5,10,25,50,100].map(n=>`<button type="button" data-sn="${n}">#${n} <b>${g(sv(x.n,n))}</b></button>`).join('')}</div>`:''}<label for="cup" style="display:block;margin-top:10px">Upgrade value</label><div class="serrow"><span class="hash">$</span><input id="cup" inputmode="numeric" placeholder="Cash spent on upgrades" style="width:190px"><span class="serval">Value <b class="val" id="csv">${g(x.v)}</b></span></div><div class="serchips">${[250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-cu="${v}">+${fm(v)} <b>${g(sv(x.n,null,v))}</b></button>`).join('')}</div><p class="sernote">${x.c==='Limited'?'Lower serial, higher value. ':''}Customization adds up to +35% at $10M of upgrades.</p></div>
  <div class="ba"><button class="btn dk" type="button" data-to="you">Add to your offer</button><button class="btn" type="button" data-to="them">Add to their offer</button></div>
  <p class="adsn">${inAds?`<a href="#trading" data-q="${esc(x.n)}">${inAds} trade listing${inAds>1?'s':''}</a> include this car`:'No trade listings include this car yet'} · <button class="repl" type="button" data-rep="${esc(x.n)}">Report a sale</button></p></div></div></div>
  <div class="sec" id="csales"></div>
@@ -866,7 +868,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
-window.__GL={REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
+window.__GL={CALC:{K:SER.K,P:SER.P,MAXP:ECO.MAXP,STEP:ECO.STEP,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>

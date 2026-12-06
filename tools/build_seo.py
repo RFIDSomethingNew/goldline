@@ -34,7 +34,7 @@ async def extract():
               const G = window.__GL;
               const ser = [1,3,5,10,25,50,100], ups = [0,250000,1000000,2500000,5000000,10000000];
               return {
-                tiers: G.TIERS.map(t => t[0]), body: G.BODY, cl: G.CL, dem: G.DEM, miss: G.MISS,
+                calc: G.CALC, tiers: G.TIERS.map(t => t[0]), body: G.BODY, cl: G.CL, dem: G.DEM, miss: G.MISS,
                 cars: G.V.map(x => ({
                   id: x.id, n: x.n, c: x.c, p: x.p, s: x.s, z: x.z, v: x.v, d: x.d, b: x.b, L: x.L,
                   ti: x.ti, gv: !!x.gv, fv: x.fv || '', cp: x.cp || 0,
@@ -88,6 +88,10 @@ h1{{margin:6px 0 4px}}.lead{{margin:0 0 14px}}
 .vbox .k{{font-size:13px;color:var(--mut)}}.vbox .big{{font:800 40px/1.1 Manrope,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;margin:4px 0 6px}}
 .bar{{width:16px;height:12px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fff3b8,#ffd54a 45%,#c48e07);display:inline-block;flex:none}}
 .vbox p{{margin:6px 0 0;font-size:14px;color:var(--mut)}}
+.calcb{{margin-top:14px;border:1px solid rgba(227,170,16,.45);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,rgba(255,213,74,.10),rgba(255,213,74,.02))}}.calcb .k{{font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a87905;margin-bottom:10px}}
+.calcb .cl{{display:block;font-size:13px;color:var(--mut);margin-top:8px}}.calcb .ci{{display:flex;align-items:center;margin-top:5px;border:1px solid var(--line);border-radius:11px;background:var(--card,#fff);overflow:hidden}}.calcb .ci i{{font-style:normal;padding:0 10px;color:var(--mut);font-weight:700}}.calcb input{{flex:1;min-width:0;border:0;outline:0;height:42px;font:600 16px Manrope,sans-serif;background:none;color:inherit}}
+.calcb .cch{{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}}.calcb .cch button{{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 11px;font:600 13px Manrope,sans-serif;color:inherit;cursor:pointer}}.calcb .cch button:hover{{border-color:#e3aa10;color:#a87905}}
+.calcb .cout{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font:800 30px/1.1 Manrope,sans-serif;letter-spacing:-.02em}}.calcb .cout small{{flex-basis:100%;font:500 13px Manrope,sans-serif;color:var(--mut);letter-spacing:0}}
 .cta{{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}}
 .cta a{{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg)}}
 .cta a.dk{{background:linear-gradient(180deg,#ffe27a,#e3aa10);color:#1a1202;border-color:#c99512}}
@@ -154,6 +158,25 @@ def source_text(x):
                 f"It's an estimate: the real price is whatever two players agree on.")
     return f"The {x['n']} value is an early estimate until more sales are reported."
 
+def calc_html(x, D):
+    C = D['calc']
+    ser = ('<label class="cl">Serial number<span class="ci"><i>#</i><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></span></label>'
+           '<div class="cch">' + ''.join(f'<button type="button" data-s="{n}">#{n}</button>' for n in (1, 5, 10, 50, 100)) + '</div>') if x['lim'] else ''
+    js = ("(()=>{const B=%d,L=%s,K=%s,P=%s,M=%s,S=%d,U=%d;const $=i=>document.getElementById(i);"
+          "const sn=()=>{const v=+($('csn')||{}).value;return Number.isInteger(v)&&v>=1&&v<=100000?v:0};"
+          "const up=()=>{let s=$('cup').value.toLowerCase().replace(/[$,\\s]/g,'');const m=s.match(/^(\\d*\\.?\\d+)([km]?)$/);if(!m)return 0;return Math.min(U,Math.max(0,+m[1]*(m[2]==='m'?1e6:m[2]==='k'?1e3:1)))};"
+          "const f=()=>{const a=sn(),u=up();let v=B*(L&&a?1+K/Math.pow(a,P):1)*(u>0?1+M*Math.log(1+u/S)/Math.log(1+U/S):1);$('cvv').textContent=Math.round(v).toLocaleString('en-US');"
+          "$('cvn').textContent=[a?'serial #'+a:'',u?'$'+(u>=1e6?(u/1e6).toFixed(u%%1e6?1:0)+'M':Math.round(u/1e3)+'k')+' upgrades':''].filter(Boolean).join(' · ')||(L?'high serial, no upgrades':'no upgrades')};"
+          "document.querySelectorAll('.calcb input').forEach(i=>i.addEventListener('input',f));"
+          "document.querySelectorAll('.calcb [data-s]').forEach(b=>b.onclick=()=>{$('csn').value=b.dataset.s;f()});"
+          "document.querySelectorAll('.calcb [data-u]').forEach(b=>b.onclick=()=>{$('cup').value=b.textContent;f()});f()})()"
+          ) % (x['v'], 'true' if x['lim'] else 'false', C['K'], C['P'], C['MAXP'], C['STEP'], C['UPMAX'])
+    return f'''<div class="calcb"><div class="k">Price calculator</div>
+{ser}<label class="cl">Upgrades spent<span class="ci"><i>$</i><input id="cup" inputmode="decimal" placeholder="e.g. 5M or 250k"></span></label>
+<div class="cch">{''.join(f'<button type="button" data-u>{l}</button>' for l in ('250k','1M','2.5M','5M','10M'))}</div>
+<div class="cout"><span class="bar" aria-hidden="true"></span><b id="cvv">{g(x['v'])}</b> Gold<small id="cvn"></small></div></div>
+<script>{js}</script>'''
+
 def car_page(x, D, rel):
     x = dict(x); x['dem'] = D['dem'][x['d']] or 'Okay'
     n, v = x['n'], x['v']
@@ -174,7 +197,7 @@ def car_page(x, D, rel):
         (f"How do you get the {n}?", how_get),
         ("Do upgrades and serial numbers change the value?",
          ("Yes. Lower serial numbers are worth more, and customization adds up to +35% at $10M of upgrades." if x['lim'] else
-          "Upgrades do: customization adds up to +35% at $10M spent. Serial numbers only matter for Limited cars.")),
+          "Upgrades do: customization adds up to +35% at $10M spent. This car has no serial numbers.")),
     ]
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -196,6 +219,7 @@ def car_page(x, D, rel):
 <p class="lead">San Diego Roleplay (SDRP) trading value</p>
 <div class="vbox"><div class="k">{'Base value (high serial)' if x['lim'] else 'Current value'}</div><div class="big"><span class="bar" aria-hidden="true"></span>{g(v)} Gold</div>
 <p>{E(source_text(x))}</p></div>
+{calc_html(x, D)}
 <div class="cta"><a class="dk" href="/#car-{x['id']}">Check a trade with this car</a><a href="/#car-{x['id']}">Recent sales &amp; report a sale</a></div>
 </div></div>
 <div class="grid2 sec" style="margin-top:36px"><div><h2>Details</h2><table>{''.join(f'<tr><td class="k">{E(k)}</td><td class="n">{E(str(val))}</td></tr>' for k,val in rows)}</table></div>
