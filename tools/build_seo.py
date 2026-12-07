@@ -162,15 +162,15 @@ def calc_html(x, D):
     C = D['calc']
     ser = ('<label class="cl">Serial number<span class="ci"><i>#</i><input id="csn" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></span></label>'
            '<div class="cch">' + ''.join(f'<button type="button" data-s="{n}">#{n}</button>' for n in (1, 5, 10, 100, 500)) + '</div>') if x['lim'] else ''
-    js = ("(()=>{const B=%d,L=%s,T=%s,M=%s,S=%d,U=%d;const sm=a=>{for(const[m,x]of T)if(a<=m)return x;return 1};const $=i=>document.getElementById(i);"
+    js = ("(()=>{const B=%d,L=%s,T=%s,M=%s,U=%d;const sm=a=>{for(const[m,x]of T)if(a<=m)return x;return 1};const $=i=>document.getElementById(i);"
           "const sn=()=>{const v=+($('csn')||{}).value;return Number.isInteger(v)&&v>=1&&v<=100000?v:0};"
           "const up=()=>{let s=$('cup').value.toLowerCase().replace(/[$,\\s]/g,'');const m=s.match(/^(\\d*\\.?\\d+)([km]?)$/);if(!m)return 0;return Math.min(U,Math.max(0,+m[1]*(m[2]==='m'?1e6:m[2]==='k'?1e3:1)))};"
-          "const f=()=>{const a=sn(),u=up();let v=B*(L&&a?sm(a):1)*(u>0?1+M*Math.log(1+u/S)/Math.log(1+U/S):1);$('cvv').textContent=Math.round(v).toLocaleString('en-US');"
+          "const f=()=>{const a=sn(),u=up();let v=B*(L&&a?sm(a):1)+u/1e6*M;$('cvv').textContent=Math.round(v).toLocaleString('en-US');"
           "$('cvn').textContent=[a?'serial #'+a:'',u?'$'+(u>=1e6?(u/1e6).toFixed(u%%1e6?1:0)+'M':Math.round(u/1e3)+'k')+' upgrades':''].filter(Boolean).join(' · ')||(L?'high serial, no upgrades':'no upgrades')};"
           "document.querySelectorAll('.calcb input').forEach(i=>i.addEventListener('input',f));"
           "document.querySelectorAll('.calcb [data-s]').forEach(b=>b.onclick=()=>{$('csn').value=b.dataset.s;f()});"
           "document.querySelectorAll('.calcb [data-u]').forEach(b=>b.onclick=()=>{$('cup').value=b.textContent;f()});f()})()"
-          ) % (x['v'], 'true' if x['lim'] else 'false', json.dumps(C['T']), C['MAXP'], C['STEP'], C['UPMAX'])
+          ) % (x['v'], 'true' if x['lim'] else 'false', json.dumps(C['T']), C['PER_M'], C['UPMAX'])
     return f'''<div class="calcb"><div class="k">Price calculator</div>
 {ser}<label class="cl">Upgrades spent<span class="ci"><i>$</i><input id="cup" inputmode="decimal" placeholder="e.g. 5M or 250k"></span></label>
 <div class="cch">{''.join(f'<button type="button" data-u>{l}</button>' for l in ('250k','1M','2.5M','5M','10M'))}</div>
@@ -193,11 +193,11 @@ def car_page(x, D, rel):
     faqs = [
         (f"How much is the {n} worth in SDRP?",
          f"The {n} is worth about {g(v)} Gold in San Diego Roleplay's Trading Hub" + (" for a high serial number." if x['lim'] else ".")
-         + (f" Upgrades add up to 35%, so a fully upgraded one is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
+         + (f" Every $1M of upgrades adds 375 Gold, so one with $10M of upgrades is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
         (f"How do you get the {n}?", how_get),
         ("Do upgrades and serial numbers change the value?",
-         ("Yes. Lower serial numbers are worth more, and customization adds up to +35% at $10M of upgrades." if x['lim'] else
-          "Upgrades do: customization adds up to +35% at $10M spent. This car has no serial numbers.")),
+         ("Yes. Lower serial numbers are worth more, and every $1M of upgrades adds 375 Gold, up to $10M." if x['lim'] else
+          "Upgrades do: every $1M of upgrades adds 375 Gold, up to $10M. This car has no serial numbers.")),
     ]
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

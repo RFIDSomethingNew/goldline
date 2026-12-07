@@ -476,7 +476,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 <section class="view" id="v-calculator">
 <div class="crumb">San Diego Roleplay</div>
 <h1>Trade calculator</h1>
-<p class="lead">Fill both offers to see if a trade is a win, fair or a loss before you accept it. Tap a car to add its serial number (Limiteds) and its upgrade value: customization adds up to +35% at $10M of upgrades.</p>
+<p class="lead">Fill both offers to see if a trade is a win, fair or a loss before you accept it. Tap a car to add its serial number (Limiteds) and its upgrade value: every $1M of upgrades adds 375 Gold (up to $10M).</p>
 <div class="calc lab2">
 <div class="side tside"><div class="th"><span class="ttag">You give</span><span class="tv"><b class="val" id="tY">0</b> Gold</span></div><div class="tcars" id="sY"></div><label class="gl">Plus Gold<input type="number" id="gY" min="0" step="1" inputmode="numeric" placeholder="0"></label></div>
 <div class="res" id="res" aria-live="polite"><div class="vsc" aria-hidden="true">VS</div><div class="vbox" id="vb"><div class="vw" id="rb">Add cars</div><div class="vp" id="rp"></div><div class="vf"><span id="rY">0</span> → <span id="rT">0</span> Gold<span id="rd"></span></div></div><div class="vo" id="vo" hidden></div><div class="bar" aria-hidden="true"><i id="bY"></i><i id="bT"></i></div><p class="rnote" id="rn"></p><div class="acts"><button class="btn" type="button" id="swap">Swap</button><button class="btn" type="button" id="clr">Clear</button></div><button class="tshare" type="button" id="share">Share trade</button><p class="tfine">Unofficial fan estimates</p></div>
@@ -565,12 +565,12 @@ const SERX=new Set(['Velarri GP-01']);
 const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
 const smul=sn=>{if(!(sn>=1))return 1;for(const[m,x]of SERT)if(sn<=m)return x;return 1};
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
-   MAXP = bonus at $10M (0.35 = +35%), STEP = spend scale for the curve. Tune here. */
-const ECO={MAXP:0.35,STEP:250000,UPMAX:10000000};
+   PER_M = Gold added per $1M of upgrades, UPMAX = spend cap. Tune here. */
+const ECO={PER_M:375,UPMAX:10000000};
 const upOk=v=>{const x=Math.round(Number(String(v??'').replace(/[^0-9.]/g,'')));return x>0?Math.min(x,ECO.UPMAX):0};
-const umul=up=>up>0?1+ECO.MAXP*Math.log(1+Math.min(up,ECO.UPMAX)/ECO.STEP)/Math.log(1+ECO.UPMAX/ECO.STEP):1;
+const ugold=up=>up>0?Math.min(up,ECO.UPMAX)/1e6*ECO.PER_M:0;
 const fm=c=>c>=1e6?'$'+(c/1e6).toFixed(c%1e6?1:0)+'M':c>=1e3?'$'+Math.round(c/1e3)+'k':'$'+c;
-const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smul(sn):1)*umul(up));
+const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smul(sn):1)+ugold(up));
 const sumS=(names,sns,ups)=>names.reduce((t,n,i)=>t+sv(n,sns&&sns[i],ups&&ups[i]),0);
 const snOk=v=>{const x=Math.floor(Number(v));return x>=1&&x<=100000?x:null};
 const tc=x=>`--tc:var(--c${x.ti})`;
@@ -735,7 +735,7 @@ function add(to,n,sn=null,up=0){if(!BY[n])return false;if(to==='you'||to==='them
 let CE=null;
 const ARR=k=>k==='you'||k==='them'?{n:S[k],s:S[SK[k]],u:S[UK[k]]}:{n:AD[k],s:AD[ADK[k]],u:AD[ADU[k]]};
 function custVal(){const A=ARR(CE.k),n=A.n[CE.i];const sn=$('#cuS')?snOk($('#cuS').value):null,up=upOk($('#cuU').value);const base=BY[n].v,ser=isLim(n)?smul(sn):1;
- $('#cuB').innerHTML=`<div><span>Base value</span><b class="val">${g(base)}</b></div>${isLim(n)?`<div><span>Serial ${sn?'#'+sn:'(none)'}</span><b>× ${ser.toFixed(2)}</b></div>`:''}<div><span>Upgrades ${up?fm(up):'(none)'}</span><b>× ${umul(up).toFixed(2)} (+${Math.round((umul(up)-1)*100)}%)</b></div><div class="tot"><span>Total</span><b class="val">${g(sv(n,sn,up))}</b></div>`;}
+ $('#cuB').innerHTML=`<div><span>Base value</span><b class="val">${g(base)}</b></div>${isLim(n)?`<div><span>Serial ${sn?'#'+sn:'(none)'}</span><b>× ${ser.toFixed(2)}</b></div>`:''}<div><span>Upgrades ${up?fm(up):'(none)'}</span><b>+ ${g(Math.round(ugold(up)))}</b></div><div class="tot"><span>Total</span><b class="val">${g(sv(n,sn,up))}</b></div>`;}
 function openCust(k,i){CE={k,i};const A=ARR(k),n=A.n[i],x=BY[n];
  $('#custT').textContent=x.n;
  $('#custBody').innerHTML=`${tile(x,'')}${isLim(n)?`<label class="fl" for="cuS">Serial number</label><input class="tx" id="cuS" type="number" min="1" inputmode="numeric" placeholder="e.g. 7" value="${A.s[i]||''}">`:''}<label class="fl" for="cuU">Upgrade value (Cash spent on customization, up to $10M)</label><input class="tx" id="cuU" inputmode="numeric" placeholder="e.g. 2,500,000" value="${A.u[i]||''}"><div class="serchips">${[0,250000,1000000,2500000,5000000,10000000].map(v=>`<button type="button" data-uv="${v}">${v?fm(v):'None'}</button>`).join('')}</div><div class="cub" id="cuB"></div><button class="btn dk" type="button" id="cuSave" style="width:100%;height:46px;margin-top:14px">Save</button>`;
@@ -869,7 +869,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
-window.__GL={CALC:{T:SERT,MAXP:ECO.MAXP,STEP:ECO.STEP,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
+window.__GL={CALC:{T:SERT,PER_M:ECO.PER_M,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>
