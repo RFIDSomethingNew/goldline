@@ -32,7 +32,7 @@ async def extract():
             await pg.wait_for_function('window.__GL')
             data = await pg.evaluate('''() => {
               const G = window.__GL;
-              const ser = [1,2,3,5,10,25,50,100,250,500,1000], ups = [0,250000,1000000,2500000,5000000,10000000];
+              const ser = [1,2,3,5,10,25,100,500,1000,2000], ups = [0,250000,1000000,2500000,5000000,10000000];
               return {
                 calc: G.CALC, tiers: G.TIERS.map(t => t[0]), body: G.BODY, cl: G.CL, dem: G.DEM, miss: G.MISS,
                 cars: G.V.map(x => ({

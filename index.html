@@ -559,7 +559,7 @@ const g=n=>Math.round(n).toLocaleString('en-US');
 const sum=a=>a.reduce((s,n)=>s+(BY[n]?.v||0),0);
 /* serial effect: limited cars only. Lower serial = higher value. Multiplier = 1 + K / serial^P (tune here). */
 /* serial bonus table: [up to serial, multiplier of base value] */
-const SERT=[[1,26],[2,18.5],[3,13.5],[4,11],[7,8.5],[10,6],[25,4],[50,3],[100,2.5],[250,2],[500,1.75],[1000,1.25]];
+const SERT=[[1,26],[2,18.5],[3,13.5],[4,11],[7,8.5],[10,6],[25,3.5],[100,2.5],[500,1.5],[1000,1.25],[2000,1.1]];
 /* cars that have serial numbers: every Limited, plus these */
 const SERX=new Set(['Velarri GP-01']);
 const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
