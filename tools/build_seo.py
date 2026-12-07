@@ -371,7 +371,7 @@ def build_guides(D):
     # gold to cash
     rows = [[money(c), f'{g(r)} Cash', f'{g(c / r)} Gold'] for c, r in D['rates']]
     body = (f'<div class="sec"><h2>How GoldLine converts Cash to Gold</h2><p>Gold is what players trade with at the Trading Hub. Cars you buy in the shop with Cash are valued by turning their price into Gold. '
-            f'Cheap cars trade at about {g(D["rates"][0][1])} Cash per Gold. For expensive cars, GoldLine uses more Cash for each Gold, so big shop prices don't turn into unrealistic Gold values. The rate levels off at about {g(D["rates"][-1][1])} Cash per Gold.</p>'
+            f'Cheap cars trade at about {g(D["rates"][0][1])} Cash per Gold. For expensive cars, GoldLine uses more Cash for each Gold, so big shop prices do not turn into unrealistic Gold values. The rate levels off at about {g(D["rates"][-1][1])} Cash per Gold.</p>'
             f'{tbl(["Shop price", "Cash per Gold", "Worth about"], rows, (1, 2))}'
             f'<p style="margin-top:12px">Demand and how many are listed at the Trading Hub then move the value up or down. See each car\'s exact value on the <a href="/values/">values list</a>.</p></div>')
     faqs = [('How much Cash is 1 Gold in SDRP?', f'About {g(D["rates"][0][1])} Cash for cheap cars, rising to about {g(D["rates"][-1][1])} Cash per Gold for the most expensive shop cars. These are GoldLine estimates.')]
