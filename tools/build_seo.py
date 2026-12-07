@@ -193,11 +193,11 @@ def car_page(x, D, rel):
     faqs = [
         (f"How much is the {n} worth in SDRP?",
          f"The {n} is worth about {g(v)} Gold in San Diego Roleplay's Trading Hub" + (" for a high serial number." if x['lim'] else ".")
-         + (f" Every $1M of upgrades adds 150 Gold, so one with $10M of upgrades is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
+         + (f" Every $1M of upgrades adds 200 Gold, so one with $10M of upgrades is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
         (f"How do you get the {n}?", how_get),
         ("Do upgrades and serial numbers change the value?",
-         ("Yes. Lower serial numbers are worth more, and every $1M of upgrades adds 150 Gold, up to $10M." if x['lim'] else
-          "Upgrades do: every $1M of upgrades adds 150 Gold, up to $10M. This car has no serial numbers.")),
+         ("Yes. Lower serial numbers are worth more, and every $1M of upgrades adds 200 Gold, up to $10M." if x['lim'] else
+          "Upgrades do: every $1M of upgrades adds 200 Gold, up to $10M. This car has no serial numbers.")),
     ]
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

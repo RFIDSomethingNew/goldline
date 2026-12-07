@@ -476,7 +476,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 <section class="view" id="v-calculator">
 <div class="crumb">San Diego Roleplay</div>
 <h1>Trade calculator</h1>
-<p class="lead">Fill both offers to see if a trade is a win, fair or a loss before you accept it. Tap a car to add its serial number (Limiteds) and its upgrade value: every $1M of upgrades adds 150 Gold (up to $10M).</p>
+<p class="lead">Fill both offers to see if a trade is a win, fair or a loss before you accept it. Tap a car to add its serial number (Limiteds) and its upgrade value: every $1M of upgrades adds 200 Gold (up to $10M).</p>
 <div class="calc lab2">
 <div class="side tside"><div class="th"><span class="ttag">You give</span><span class="tv"><b class="val" id="tY">0</b> Gold</span></div><div class="tcars" id="sY"></div><label class="gl">Plus Gold<input type="number" id="gY" min="0" step="1" inputmode="numeric" placeholder="0"></label></div>
 <div class="res" id="res" aria-live="polite"><div class="vsc" aria-hidden="true">VS</div><div class="vbox" id="vb"><div class="vw" id="rb">Add cars</div><div class="vp" id="rp"></div><div class="vf"><span id="rY">0</span> → <span id="rT">0</span> Gold<span id="rd"></span></div></div><div class="vo" id="vo" hidden></div><div class="bar" aria-hidden="true"><i id="bY"></i><i id="bT"></i></div><p class="rnote" id="rn"></p><div class="acts"><button class="btn" type="button" id="swap">Swap</button><button class="btn" type="button" id="clr">Clear</button></div><button class="tshare" type="button" id="share">Share trade</button><p class="tfine">Unofficial fan estimates</p></div>
@@ -566,7 +566,7 @@ const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
 const smul=sn=>{if(!(sn>=1))return 1;for(const[m,x]of SERT)if(sn<=m)return x;return 1};
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
    PER_M = Gold added per $1M of upgrades, UPMAX = spend cap. Tune here. */
-const ECO={PER_M:150,UPMAX:10000000};
+const ECO={PER_M:200,UPMAX:10000000};
 const upOk=v=>{const x=Math.round(Number(String(v??'').replace(/[^0-9.]/g,'')));return x>0?Math.min(x,ECO.UPMAX):0};
 const ugold=up=>up>0?Math.min(up,ECO.UPMAX)/1e6*ECO.PER_M:0;
 const fm=c=>c>=1e6?'$'+(c/1e6).toFixed(c%1e6?1:0)+'M':c>=1e3?'$'+Math.round(c/1e3)+'k':'$'+c;
