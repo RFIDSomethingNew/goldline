@@ -558,11 +558,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const g=n=>Math.round(n).toLocaleString('en-US');
 const sum=a=>a.reduce((s,n)=>s+(BY[n]?.v||0),0);
 /* serial effect: limited cars only. Lower serial = higher value. Multiplier = 1 + K / serial^P (tune here). */
-const SER={K:2,P:0.6};
+/* serial bonus table: [up to serial, multiplier of base value] */
+const SERT=[[1,26],[2,18.5],[3,13.5],[4,11],[7,8.5],[10,6],[25,4],[50,3],[100,2.5],[250,2],[500,1.75],[1000,1.25]];
 /* cars that have serial numbers: every Limited, plus these */
 const SERX=new Set(['Velarri GP-01']);
 const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
-const smul=sn=>sn>=1?1+SER.K/Math.pow(sn,SER.P):1;
+const smul=sn=>{if(!(sn>=1))return 1;for(const[m,x]of SERT)if(sn<=m)return x;return 1};
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
    MAXP = bonus at $10M (0.35 = +35%), STEP = spend scale for the curve. Tune here. */
 const ECO={MAXP:0.35,STEP:250000,UPMAX:10000000};
@@ -868,7 +869,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
-window.__GL={CALC:{K:SER.K,P:SER.P,MAXP:ECO.MAXP,STEP:ECO.STEP,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
+window.__GL={CALC:{T:SERT,MAXP:ECO.MAXP,STEP:ECO.STEP,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>
