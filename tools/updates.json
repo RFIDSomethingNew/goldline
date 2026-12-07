@@ -1,0 +1,223 @@
+[
+ {
+  "date": "2026-12-06",
+  "title": "December 6 update",
+  "new": [
+   "Fjord Mulsanne 40",
+   "Fjord Hauler 100"
+  ],
+  "changes": [
+   [
+    "Tayora Hylux Arctic",
+    1050,
+    525
+   ],
+   [
+    "Hakura Vector R",
+    16,
+    10
+   ],
+   [
+    "Zavetti Chetta",
+    6800,
+    8300
+   ],
+   [
+    "Velarri GP-01",
+    10500,
+    12450
+   ],
+   [
+    "Koenix Jeska",
+    4600,
+    5430
+   ],
+   [
+    "Kawasako Shinobi H2",
+    1200,
+    1011
+   ],
+   [
+    "Biscione Tazzio",
+    7700,
+    8900
+   ],
+   [
+    "Taurino Sterrano",
+    4980,
+    5700
+   ],
+   [
+    "Nightwarden",
+    405,
+    460
+   ],
+   [
+    "Bexley Wingspur",
+    999,
+    870
+   ],
+   [
+    "Veylan V1",
+    3550,
+    4000
+   ],
+   [
+    "Astor DX12",
+    850,
+    955
+   ],
+   [
+    "Ladov Klassik",
+    570,
+    510
+   ],
+   [
+    "Valenza Strada 70",
+    250,
+    230
+   ],
+   [
+    "Last Rites",
+    75,
+    70
+   ],
+   [
+    "Jagmore E-Tyne 61",
+    829,
+    775
+   ],
+   [
+    "Rennex T9 RS 73",
+    140,
+    149
+   ],
+   [
+    "Chevran Impera 64",
+    150,
+    159
+   ],
+   [
+    "Veylan Apex",
+    1115,
+    1049
+   ],
+   [
+    "Tayora Supernova",
+    708,
+    670
+   ],
+   [
+    "Plymont Barracuta 71",
+    229,
+    240
+   ],
+   [
+    "Mercel C63 AMX DTM",
+    2021,
+    2100
+   ],
+   [
+    "Savanti Tempesta",
+    6450,
+    6700
+   ],
+   [
+    "Gravebound",
+    70,
+    72
+   ],
+   [
+    "Transline Metro 40",
+    950,
+    970
+   ],
+   [
+    "Pulse X1",
+    2550,
+    2500
+   ],
+   [
+    "Veylan MP12",
+    430,
+    424
+   ],
+   [
+    "Dager Defiant Classic",
+    37000,
+    36499
+   ],
+   [
+    "Dunestar Liberty XR",
+    800,
+    810
+   ],
+   [
+    "Astor Valkyra",
+    23700,
+    23500
+   ]
+  ],
+  "note": "Two new cars: the Fjord Mulsanne 40 (Limited) and the Fjord Hauler 100 (Christmas). In-game Gold values moved for 30 cars."
+ },
+ {
+  "date": "2026-11-28",
+  "title": "Bexley Wingspur release",
+  "new": [
+   "Bexley Wingspur"
+  ],
+  "changes": [],
+  "note": "The Bexley Wingspur arrived as a Limited with 5,000 copies."
+ },
+ {
+  "date": "2026-10-17",
+  "title": "Halloween event",
+  "new": [
+   "Gravebound",
+   "Astor DX5",
+   "Last Rites",
+   "Nightwarden"
+  ],
+  "changes": [],
+  "note": "Four Halloween Limiteds were added."
+ },
+ {
+  "date": "2026-10-10",
+  "title": "October 10 update",
+  "new": [
+   "Biscione Tazzio",
+   "Plymont Barracuta 71"
+  ],
+  "changes": [],
+  "note": "The Biscione Tazzio (2,000 copies) and the Plymont Barracuta 71 were added as Limiteds."
+ },
+ {
+  "date": "2026-10-04",
+  "title": "October 4 update",
+  "new": [
+   "Taurino Sterrano",
+   "Astor DX12"
+  ],
+  "changes": [],
+  "note": "The Taurino Sterrano and Astor DX12 were added as Limiteds."
+ },
+ {
+  "date": "2026-09-27",
+  "title": "September 27 update",
+  "new": [
+   "Koenix Jeska"
+  ],
+  "changes": [],
+  "note": "The Koenix Jeska arrived as a Limited with 3,000 copies."
+ },
+ {
+  "date": "2026-09-20",
+  "title": "September 20 update",
+  "new": [
+   "Savanti Tempesta",
+   "Ladov Klassik"
+  ],
+  "changes": [],
+  "note": "The Savanti Tempesta (1,500 copies) and Ladov Klassik were added as Limiteds."
+ }
+]
