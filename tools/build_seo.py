@@ -214,7 +214,7 @@ def car_page(x, D, rel):
             ('Rarity tier', tier), ('Listed in the Trading Hub', f"{x['L']} (when last checked)"),
             ('Value source', 'In-game value' if x['gv'] else ('Shop price estimate' if x['cp'] else 'Estimate'))]
     body = f'''<div class="crumb"><a href="/">GoldLine</a> › <a href="/values/">SDRP values</a> › {E(n)}</div>
-<div class="cp">{img_html(x, D['miss'])}
+<div class="cp"><div>{img_html(x, D['miss'])}{'<p style="margin:14px 0 0;text-align:center;font:400 34px/1.15 Russo One,Manrope,sans-serif;color:#e3aa10">Emir favourite car</p>' if n == 'Citrion Buddy' else ''}</div>
 <div><span class="tier">{E(tier)} · {E(kind(x,D))}</span>
 <h1>{E(n)} value</h1>
 <p class="lead">San Diego Roleplay (SDRP) trading value</p>
