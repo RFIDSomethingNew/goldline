@@ -194,11 +194,11 @@ def car_page(x, D, rel):
     faqs = [
         (f"How much is the {n} worth in SDRP?",
          f"The {n} is worth about {g(v)} Gold in San Diego Roleplay's Trading Hub" + (" for a high serial number." if x['lim'] else ".")
-         + (f" Every $1M of upgrades adds 200 Gold, so one with $10M of upgrades is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
+         + (f" Every $1M of upgrades adds about 95 Gold, so one with $10M of upgrades is worth about {g(x['upg'][-1][1])} Gold." if x['upg'] else "")),
         (f"How do you get the {n}?", how_get),
         ("Do upgrades and serial numbers change the value?",
-         ("Yes. Lower serial numbers are worth more, and every $1M of upgrades adds 200 Gold, up to $10M." if x['lim'] else
-          "Upgrades do: every $1M of upgrades adds 200 Gold, up to $10M. This car has no serial numbers.")),
+         ("Yes. Lower serial numbers are worth more, and every $1M of upgrades adds about 95 Gold, up to $10M." if x['lim'] else
+          "Upgrades do: every $1M of upgrades adds about 95 Gold, up to $10M. This car has no serial numbers.")),
     ]
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -323,7 +323,7 @@ def build_guides(D):
     body = (f'<div class="sec"><h2>Serial bonus table</h2><p>Every Limited has a serial number. The lower it is, the rarer and more valuable the car. '
             f'GoldLine multiplies the base value (a high serial) by these amounts:</p>{tbl(["Serial", "Bonus", "Value"], rng, (1, 2))}</div>'
             f'<div class="sec"><h2>Example: the top Limiteds by serial</h2><p>Values in Gold, with no upgrades.</p>{tbl(["Car", "Base", "#1", "#10", "#100"], ex, (1, 2, 3, 4))}</div>'
-            f'<div class="sec"><h2>Do upgrades stack with serials?</h2><p>Yes. Upgrades add a set amount on top: every $1M of upgrades adds {per_m} Gold, counted up to $10M ({g(per_m * 10)} Gold). '
+            f'<div class="sec"><h2>Do upgrades stack with serials?</h2><p>Yes. Upgrades add a set amount on top: every $1M of upgrades adds about {round(per_m)} Gold, counted up to $10M ({g(per_m * 10)} Gold). '
             f'So a car with a #7 serial and $5M of upgrades is worth its base × 8.5, plus {g(per_m * 5)} Gold.</p>'
             f'<p>Use the price calculator on any <a href="/values/">car page</a> to work out an exact value, or check a whole trade in the <a href="/#calculator">Trade Lab</a>.</p></div>')
     faqs = [('What is a good serial in SDRP?', 'Anything in the single digits is very rare and worth many times the base value. Serials up to about #500 still carry a clear premium, and above #2,000 the serial adds nothing.'),
@@ -354,7 +354,7 @@ def build_guides(D):
     # how to trade
     body = ('<div class="sec"><h2>Step by step</h2><ol class="st">'
             '<li><b>Know what your car is worth.</b> Look it up on the <a href="/values/">SDRP values list</a>. For a Limited, add its serial on the car page, since low serials are worth far more.</li>'
-            '<li><b>Count your upgrades.</b> Customization adds value: every $1M of upgrades adds ' + str(per_m) + ' Gold on GoldLine, counted up to $10M.</li>'
+            '<li><b>Count your upgrades.</b> Customization adds value: every $1M of upgrades adds about ' + str(round(per_m)) + ' Gold on GoldLine, counted up to $10M.</li>'
             '<li><b>Check the whole offer.</b> Put both sides into the <a href="/#calculator">Trade Lab</a>, cars and any Gold included. It tells you if the trade is a win, fair or a loss, and by how much.</li>'
             '<li><b>Look at demand, not just value.</b> A high-demand car is easier to trade on later. The Trade Lab warns you when what you get has lower demand.</li>'
             '<li><b>Ask for a little more.</b> Trades within about 8% either way count as fair. If an offer is a small loss, a little Gold usually fixes it.</li>'
@@ -364,7 +364,7 @@ def build_guides(D):
             '<li>Be careful with offers that look far too good, or that rush you to accept.</li>'
             '<li>Check values yourself rather than trusting a screenshot from the other player.</li></ul></div>')
     faqs = [('What is a fair trade in SDRP?', 'GoldLine counts a trade as fair when both sides are within 8% of each other in value. More than that is a win for one side and a loss for the other.'),
-            ('Do upgrades count in trades?', f'Yes. GoldLine adds {per_m} Gold for every $1M of upgrades, counted up to $10M.')]
+            ('Do upgrades count in trades?', f'Yes. GoldLine adds about {round(per_m)} Gold for every $1M of upgrades, counted up to $10M.')]
     pages['/guides/how-to-trade/'] = guide_page('/guides/how-to-trade/', 'How to Trade in SDRP: Beginner Guide to Fair Trades | GoldLine',
         'How to trade in San Diego Roleplay (SDRP): check values, count serials and upgrades, spot a fair trade and stay safe.',
         'How to trade in SDRP', 'A beginner guide to making fair trades in San Diego Roleplay.', body, faqs, 'How to trade')
