@@ -152,6 +152,9 @@ def source_text(x):
         if x['c'] == 'Limited':
             return (f"The {x['n']} is a Limited, so its base value comes from the game itself. That base is for a high serial number: "
                     f"lower serials are rarer and trade for more, so a #1 or a single-digit serial can be worth a lot more than the base.")
+        if x['c'] == 'Xmas':
+            return (f"The {x['n']} is a Christmas car with a serial number, so its base value comes from the game itself. "
+                    f"That base is for a high serial: lower serials are rarer and trade for more.")
         return (f"The {x['n']} isn't sold in the shop any more, so its value comes from the game's own Gold value for it.")
     if x['cp']:
         return (f"The {x['n']} costs {x['p']} in the shop. GoldLine turns that into Gold using the cash-to-Gold rate players trade at "

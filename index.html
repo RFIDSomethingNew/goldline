@@ -560,9 +560,9 @@ const sum=a=>a.reduce((s,n)=>s+(BY[n]?.v||0),0);
 /* serial effect: limited cars only. Lower serial = higher value. Multiplier = 1 + K / serial^P (tune here). */
 /* serial bonus table: [up to serial, multiplier of base value] */
 const SERT=[[1,26],[2,18.5],[3,13.5],[4,11],[7,8.5],[10,6],[25,3.5],[100,2.5],[500,1.5],[1000,1.25],[2000,1.1]];
-/* cars that have serial numbers: every Limited, plus these */
-const SERX=new Set(['Velarri GP-01']);
-const isLim=n=>BY[n]?.c==='Limited'||SERX.has(n);
+/* cars that have serial numbers: every Limited and Christmas car, plus these */
+const SERX=new Set(['Velarri GP-01','Fjord Hauler 100','Tayora Hylux Arctic']);
+const isLim=n=>BY[n]?.c==='Limited'||BY[n]?.c==='Xmas'||SERX.has(n);
 const smul=sn=>{if(!(sn>=1))return 1;for(const[m,x]of SERT)if(sn<=m)return x;return 1};
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
    PER_M = Gold added per $1M of upgrades, UPMAX = spend cap. Tune here. */
@@ -642,7 +642,7 @@ const SK={you:'ys',them:'ts'},UK={you:'yu',them:'tu'};
 function verdict(Y,T){if(!Y&&!T)return{k:'',w:'Add vehicles'};const d=(T-Y)/Math.max(Y,1);const p=Math.round(Math.abs(d)*1000)/10;return d>0.08?{k:'win',w:`WIN +${p}%`}:d<-0.08?{k:'loss',w:`LOSS −${p}%`}:{k:'fair',w:'FAIR'};}
 const tagsHTML=(sn,up)=>(sn||up)?`<span class="ctags">${sn?`<span class="snb">#${sn}</span>`:''}${up?`<span class="upb">+${fm(up)}</span>`:''}</span>`:'';
 const dotsH=d=>`<span class="dm" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<d?'on':''}"></i>`).join('')}</span>`;
-const carSub=(x,sn,up)=>{const p=[];if(x.c==='Limited')p.push((sn?`Limited · serial #${sn}`:'Limited · not in shop')+(x.cop?` · ${x.cop.toLocaleString('en-US')} copies`:''));else p.push(`Shop car · ${x.p}`);if(up)p.push(`+${fm(up)} upgrades`);if(sn||up)p.push(`base ${g(x.v)}`);return p.join(' · ')};
+const carSub=(x,sn,up)=>{const p=[];if(x.c==='Limited'||x.c==='Xmas'){const L=x.c==='Xmas'?'Christmas':'Limited';p.push((sn?`${L} · serial #${sn}`:`${L} · not in shop`)+(x.cop?` · ${x.cop.toLocaleString('en-US')} copies`:''))}else p.push(`Shop car · ${x.p}`);if(up)p.push(`+${fm(up)} upgrades`);if(sn||up)p.push(`base ${g(x.v)}`);return p.join(' · ')};
 const carRows=(x,sn,up,k,i)=>{const L=isLim(x.n);const r=[['Demand',`${dotsH(x.d)}${DEM[x.d]||'–'}`],['Class',`${esc(x.c)} · ${TIERS[x.ti][0]}`],['In Trading Hub',`${x.L??0} listed`],L?['Serial',sn?`#${sn}`:`<button type="button" class="addsn" data-ek="${k}" data-ei="${i}">Add serial</button>`]:x.s?['Top speed · 0–60',`${x.s} mph · ${esc(x.z)}`]:['Shop price',esc(x.p)]];return `<dl class="tcr">${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`};
 const slotHTML=k=>{const a=S[k],ss=S[SK[k]],us=S[UK[k]];let h='';a.forEach((n,i)=>{const x=BY[n];if(!x)return;h+=`<div class="tcar" style="${tc(x)}"><button class="x" type="button" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(n)}">×</button><button class="cz" type="button" data-ek="${k}" data-ei="${i}" aria-label="Customize ${esc(n)}: serial and upgrades"><span class="tced">✎ Customize</span>${tile(x,'')}<span class="tcn">${esc(n)}</span><span class="tcs">${esc(carSub(x,ss[i],us[i]))}</span><span class="tcv"><i class="gbar"></i>${g(sv(n,ss[i],us[i]))} <small>Gold</small></span></button>${carRows(x,ss[i],us[i],k,i)}</div>`});if(a.length<8)h+=`<button class="tadd" type="button" data-add="${k}" aria-label="Add a car to ${k==='you'?'what you give':'what you get'}">+ Add car</button>`;return h};
 function renderCalc(){
