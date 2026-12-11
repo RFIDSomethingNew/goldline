@@ -870,6 +870,8 @@ function route(){
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/cars/"]');if(!a)return;const id=a.getAttribute('href').split('/')[2];if(!BYID[id])return;e.preventDefault();location.hash='car-'+id;});
 window.__GL={CALC:{T:SERT,PER_M:ECO.PER_M,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,DEM,sv,isLim,rateAt,ECON,MISS:[...MISS]};
+/* a trade sent from the TradeDiego Discord bot: ?trade=<base64 JSON {y,t,yg,tg}> opens it in the calculator */
+(()=>{try{const p=new URLSearchParams(location.search).get('trade');if(!p)return;const j=JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g,'+').replace(/_/g,'/')))));const fill=(k,arr)=>{S[k]=[];S[SK[k]]=[];S[UK[k]]=[];for(const r of (arr||[]).slice(0,8)){const n=r[0];if(!BY[n])continue;S[k].push(n);S[SK[k]].push(isLim(n)&&r[1]?+r[1]:null);S[UK[k]].push(Math.max(0,+r[2]||0));}};fill('you',j.y);fill('them',j.t);S.yg=Math.max(0,Math.round(+j.yg||0));S.tg=Math.max(0,Math.round(+j.tg||0));history.replaceState(null,'',location.pathname+'#calculator');}catch(e){}})();
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
 }
 </script>
