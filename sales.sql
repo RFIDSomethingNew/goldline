@@ -95,13 +95,30 @@ begin
    where id = sale_id;
 end $$;
 
+-- Admin: add a sale straight in as approved (used by the TradeDiego bot's /sale-log).
+create or replace function public.admin_add_sale(admin_key text, p jsonb)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare new_id uuid; d date;
+begin
+  if not gl_is_admin(admin_key) then raise exception 'not allowed'; end if;
+  d := coalesce(nullif(p->>'sold_at','')::date, current_date);
+  insert into sales (car, price, serial, upgrades, sold_at, proof, note, status, reviewed)
+  values (left(p->>'car', 60), (p->>'price')::int, nullif(p->>'serial','')::int,
+          coalesce(nullif(p->>'upgrades','')::bigint, 0), d,
+          coalesce(left(p->>'proof', 300), ''), coalesce(left(p->>'note', 200), ''), 'approved', now())
+  returning id into new_id;
+  return new_id;
+end $$;
+
 revoke all on function public.gl_is_admin(text) from public, anon, authenticated;
 revoke all on function public.report_sale(jsonb, text) from public;
 revoke all on function public.admin_sales(text, text) from public;
 revoke all on function public.admin_review(text, uuid, text, int) from public;
+revoke all on function public.admin_add_sale(text, jsonb) from public;
 grant execute on function public.report_sale(jsonb, text) to anon, authenticated;
 grant execute on function public.admin_sales(text, text) to anon, authenticated;
 grant execute on function public.admin_review(text, uuid, text, int) to anon, authenticated;
+grant execute on function public.admin_add_sale(text, jsonb) to anon, authenticated;
 
 -- Add your admin key (run once, separately, replacing YOUR_KEY; never commit the key):
 -- insert into public.admin_keys (key_hash, label)

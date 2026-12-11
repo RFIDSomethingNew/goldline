@@ -552,7 +552,7 @@ const rateAt=c=>c<=ECON.REF?ECON.R:Math.min(ECON.CAP,ECON.R*Math.pow(c/ECON.REF,
 const supM=L=>L<=1?1.10:L<=5?1:0.90;
 const cashP=p=>{const m=String(p).match(/^\$([\d,]+)/);return m?+m[1].replace(/,/g,''):0};
 for(const x of V){if(x.gv)continue;x.cp=cashP(x.p);if(x.cp){x.v=Math.max(1,Math.round(x.cp/rateAt(x.cp)*ECON.DEM[x.d]*supM(x.L)));x.fv='formula';}else x.fv='pending';let ti=0;TIERS.forEach(([,m],i)=>{if(x.v>=m)ti=i});x.ti=ti;}
-const BY=Object.fromEntries(V.map(x=>[x.n,x]));const BYID=Object.fromEntries(V.map(x=>[x.id,x]));
+V.forEach(x=>x.v0=x.v);const BY=Object.fromEntries(V.map(x=>[x.n,x]));const BYID=Object.fromEntries(V.map(x=>[x.id,x]));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const g=n=>Math.round(n).toLocaleString('en-US');
@@ -564,13 +564,20 @@ const SERT=[[1,26],[2,18.5],[3,13.5],[4,11],[7,8.5],[10,6],[25,3.5],[100,2.5],[5
 const SERX=new Set(['Velarri GP-01','Fjord Hauler 100','Tayora Hylux Arctic']);
 const isLim=n=>BY[n]?.c==='Limited'||BY[n]?.c==='Xmas'||SERX.has(n);
 const smul=sn=>{if(!(sn>=1))return 1;for(const[m,x]of SERT)if(sn<=m)return x;return 1};
+/* real sales fix values: recent approved sales pull a car toward what it actually sells for.
+   Sales without a serial move the base value; serial sales move only their serial range (e.g. #26-100).
+   Weight n/(n+0.5): 1 sale = 67% of the way, 3 sales = 86%. Lower serials never drop below higher ones. */
+const SADJ={DAYS:60,w:n=>n/(n+0.5)};let SF={};
+const tierOf=sn=>{if(!(sn>=1))return -1;for(let i=0;i<SERT.length;i++)if(sn<=SERT[i][0])return i;return -1};
+const smulN=(n,sn)=>{const t=tierOf(sn);if(t<0)return 1;return SF[n]?SF[n][t]:SERT[t][1]};
+const medF=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 /* customization effect: upgrade spend in Cash (up to $10M) raises value by a % of the car's own value, with diminishing returns.
    PER_M = Gold added per $1M of upgrades, UPMAX = spend cap. Tune here. */
 const ECO={PER_M:94.8,UPMAX:10000000};
 const upOk=v=>{const x=Math.round(Number(String(v??'').replace(/[^0-9.]/g,'')));return x>0?Math.min(x,ECO.UPMAX):0};
 const ugold=up=>up>0?Math.min(up,ECO.UPMAX)/1e6*ECO.PER_M:0;
 const fm=c=>c>=1e6?'$'+(c/1e6).toFixed(c%1e6?1:0)+'M':c>=1e3?'$'+Math.round(c/1e3)+'k':'$'+c;
-const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smul(sn):1)+ugold(up));
+const sv=(n,sn,up)=>Math.round((BY[n]?.v||0)*(isLim(n)?smulN(n,sn):1)+ugold(up));
 const sumS=(names,sns,ups)=>names.reduce((t,n,i)=>t+sv(n,sns&&sns[i],ups&&ups[i]),0);
 const snOk=v=>{const x=Math.floor(Number(v));return x>=1&&x<=100000?x:null};
 const tc=x=>`--tc:var(--c${x.ti})`;
@@ -734,7 +741,7 @@ function add(to,n,sn=null,up=0){if(!BY[n])return false;if(to==='you'||to==='them
 /* customize modal */
 let CE=null;
 const ARR=k=>k==='you'||k==='them'?{n:S[k],s:S[SK[k]],u:S[UK[k]]}:{n:AD[k],s:AD[ADK[k]],u:AD[ADU[k]]};
-function custVal(){const A=ARR(CE.k),n=A.n[CE.i];const sn=$('#cuS')?snOk($('#cuS').value):null,up=upOk($('#cuU').value);const base=BY[n].v,ser=isLim(n)?smul(sn):1;
+function custVal(){const A=ARR(CE.k),n=A.n[CE.i];const sn=$('#cuS')?snOk($('#cuS').value):null,up=upOk($('#cuU').value);const base=BY[n].v,ser=isLim(n)?smulN(n,sn):1;
  $('#cuB').innerHTML=`<div><span>Base value</span><b class="val">${g(base)}</b></div>${isLim(n)?`<div><span>Serial ${sn?'#'+sn:'(none)'}</span><b>× ${ser.toFixed(2)}</b></div>`:''}<div><span>Upgrades ${up?fm(up):'(none)'}</span><b>+ ${g(Math.round(ugold(up)))}</b></div><div class="tot"><span>Total</span><b class="val">${g(sv(n,sn,up))}</b></div>`;}
 function openCust(k,i){CE={k,i};const A=ARR(k),n=A.n[i],x=BY[n];
  $('#custT').textContent=x.n;
@@ -833,9 +840,18 @@ let SALES={},SALES_OFF=false;
 const isoDay=d=>new Date(d).toISOString().slice(0,10);
 const fmDay=s=>{const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
 const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:Math.round((b[m-1]+b[m])/2);};
-async function loadSales(){if(!SB)return;try{const rows=await sbFetch(`/rest/v1/sales?select=car,price,serial,upgrades,sold_at&sold_at=gte.${isoDay(Date.now()-90*864e5)}&order=sold_at.desc&limit=1000`);const m={};for(const r of rows)(m[r.car]=m[r.car]||[]).push(r);SALES=m;SALES_OFF=false;if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderSales(BYID[VIEW.slice(4)]);}catch(e){if(/PGRST205|42P01|does not exist|Could not find the table/.test(e.message))SALES_OFF=true;}}
+function applySales(){const cut=isoDay(Date.now()-SADJ.DAYS*864e5),was=JSON.stringify([SF,V.map(x=>x.v)]);SF={};V.forEach(x=>{x.v=x.v0;x.sa=0});
+ for(const[n,rows]of Object.entries(SALES)){const x=BY[n];if(!x)continue;const L=isLim(n);
+  const rs=rows.filter(r=>r.sold_at>=cut).map(r=>({p:r.price-ugold(r.upgrades),t:L?tierOf(r.serial):-1})).filter(r=>r.p>0);if(!rs.length)continue;
+  const cl=r=>Math.min(4,Math.max(.25,r));const b=rs.filter(r=>r.t<0);
+  if(b.length){x.v=Math.max(1,Math.round(x.v0*(1+SADJ.w(b.length)*(cl(medF(b.map(r=>r.p/x.v0)))-1))));x.sa+=b.length;}
+  if(!L)continue;const em=SERT.map(r=>r[1]);let any=false;
+  SERT.forEach(([,m],i)=>{const gs=rs.filter(r=>r.t===i);if(!gs.length)return;em[i]=Math.max(1,m*(1+SADJ.w(gs.length)*(cl(medF(gs.map(r=>r.p/(x.v*m))))-1)));any=true;x.sa+=gs.length;});
+  if(any){for(let i=em.length-2;i>=0;i--)em[i]=Math.max(em[i],em[i+1]);SF[n]=em;}}
+ return was!==JSON.stringify([SF,V.map(x=>x.v)]);}
+async function loadSales(){if(!SB)return;try{const rows=await sbFetch(`/rest/v1/sales?select=car,price,serial,upgrades,sold_at&sold_at=gte.${isoDay(Date.now()-90*864e5)}&order=sold_at.desc&limit=1000`);const m={};for(const r of rows)(m[r.car]=m[r.car]||[]).push(r);SALES=m;SALES_OFF=false;if(applySales()&&typeof route==='function'&&!document.querySelector('.ov.on'))route();else if(VIEW.startsWith('car-')&&BYID[VIEW.slice(4)])renderSales(BYID[VIEW.slice(4)]);}catch(e){if(/PGRST205|42P01|does not exist|Could not find the table/.test(e.message))SALES_OFF=true;}}
 function renderSales(x){const el=$('#csales');if(!el)return;const all=SALES[x.n]||[];const cut=isoDay(Date.now()-30*864e5);const med=median(all.filter(r=>r.sold_at>=cut).map(r=>r.price));const n30=all.filter(r=>r.sold_at>=cut).length;
- el.innerHTML=`<div class="sh"><div><h2>Recent sales</h2><p class="sub">${med!=null?`Median of ${n30} reported sale${n30>1?'s':''} in the last 30 days: <b class="val">${g(med)}</b>`:'No reported sales yet. Seen this car sell at the Trading Hub?'}</p></div><button class="btn" type="button" data-rep="${esc(x.n)}">Report a sale</button></div>${all.length?`<table class="dt sl"><tr class="hd"><td>Date</td>${isLim(x.n)?'<td>Serial</td>':''}<td>Upgrades</td><td class="p">Sold for</td></tr>${all.slice(0,12).map(r=>`<tr><td>${fmDay(r.sold_at)}</td>${isLim(x.n)?`<td>${r.serial?'#'+r.serial:'–'}</td>`:''}<td>${r.upgrades?fm(r.upgrades):'–'}</td><td class="p"><span class="val">${g(r.price)}</span></td></tr>`).join('')}</table>`:''}`;}
+ el.innerHTML=`<div class="sh"><div><h2>Recent sales</h2><p class="sub">${med!=null?`Median of ${n30} reported sale${n30>1?'s':''} in the last 30 days: <b class="val">${g(med)}</b>`:'No reported sales yet. Seen this car sell at the Trading Hub?'}${x.sa?` · Value updated from <b>${x.sa}</b> recent sale${x.sa>1?'s':''}.`:''}</p></div><button class="btn" type="button" data-rep="${esc(x.n)}">Report a sale</button></div>${all.length?`<table class="dt sl"><tr class="hd"><td>Date</td>${isLim(x.n)?'<td>Serial</td>':''}<td>Upgrades</td><td class="p">Sold for</td></tr>${all.slice(0,12).map(r=>`<tr><td>${fmDay(r.sold_at)}</td>${isLim(x.n)?`<td>${r.serial?'#'+r.serial:'–'}</td>`:''}<td>${r.upgrades?fm(r.upgrades):'–'}</td><td class="p"><span class="val">${g(r.price)}</span></td></tr>`).join('')}</table>`:''}`;}
 if(SB){loadSales();setInterval(()=>{if(!document.hidden)loadSales();},300000);}
 {const sel=$('#sCar');sel.innerHTML=[...V].sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<option value="${esc(x.n)}">${esc(x.n)}</option>`).join('');
  const serT=()=>{$('#sSerW').hidden=!isLim(sel.value);};sel.addEventListener('change',serT);
