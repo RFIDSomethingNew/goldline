@@ -127,7 +127,7 @@ ol.st{{padding-left:22px}}ol.st li{{margin:0 0 12px}}.gl2{{display:grid;grid-tem
 
 FOOT = '''</div></main>
 <footer><div class="wrap">
-<nav class="fl" aria-label="Site"><a href="/">Home</a><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
+<nav class="fl" aria-label="Site"><a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Discord: TradeDiego</a><a href="/">Home</a><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav>
 <div>© {year} GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values are GoldLine estimates. Values updated {updated}.</div>
 </div></footer>
 </body>
@@ -225,6 +225,7 @@ def car_page(x, D, rel):
 <p>{E(source_text(x))}</p></div>
 {calc_html(x, D)}
 <div class="cta"><a class="dk" href="/#car-{x['id']}">Check a trade with this car</a><a href="/#car-{x['id']}">Recent sales &amp; report a sale</a></div>
+<p style="margin-top:12px;opacity:.8">Want to sell or buy one? Join <a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener"><b>TradeDiego</b></a>, GoldLine's official Discord server.</p>
 </div></div>
 <div class="grid2 sec" style="margin-top:36px"><div><h2>Details</h2><table>{''.join(f'<tr><td class="k">{E(k)}</td><td class="n">{E(str(val))}</td></tr>' for k,val in rows)}</table></div>
 <div>{f'<h2>Value by serial number</h2><table><tr><th>Serial</th><th style="text-align:right">Value</th></tr>' + ''.join(f'<tr><td>#{s}</td><td class="n">{g(val)} Gold</td></tr>' for s,val in x['serial']) + '</table>' if x['lim'] else ''}

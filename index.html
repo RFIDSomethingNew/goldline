@@ -204,6 +204,14 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:
 .hl em:empty{display:none}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 .hi{display:flex;gap:8px;align-items:center}
+.tdb{background:linear-gradient(100deg,#0d0b06,#1d1608 55%,#2a1f08);color:#fff;border-bottom:1px solid rgba(217,166,40,.35)}
+.tdi{display:flex;align-items:center;gap:18px;padding-top:18px;padding-bottom:18px}
+.tdi img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,214,120,.45),0 6px 22px rgba(217,166,40,.35);flex:none}
+.tdi .tx2{flex:1;min-width:0}.tdi .tdtag{font-size:11px;font-weight:800;letter-spacing:.12em;color:#f5c451;text-transform:uppercase}
+.tdi b{display:block;font-size:18px;margin:2px 0}.tdi p{margin:0;color:#e9dfc8;font-size:14px}
+.tdj{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#ffd76a,#e0a92a);color:#1a1200;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(224,169,42,.35)}
+.tdj:hover{filter:brightness(1.06)}.hl a.dc{color:#f5c451}
+@media(max-width:640px){.tdi{flex-wrap:wrap}.tdi .tdj{width:100%;justify-content:center}}
 .hero{position:relative;z-index:6;color:#fff;background:#151b22;isolation:isolate}
 .heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero.photo .hcar{visibility:hidden}
@@ -436,7 +444,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 <header>
 <div class="wrap hb">
 <a class="brand" href="#market"><img class="bdg" src="/img/brand/badge-96.webp" width="40" height="40" alt=""><span><b class="wm">GOLDLINE</b><small>Unofficial SDRP value guide</small></span></a>
-<nav class="hl" aria-label="Main"><a href="#market" data-v="market">Exchange</a><a href="#calculator" data-v="calculator">Trade Lab</a><a href="#trading" data-v="trading">Listings</a><a href="#market" id="wlnav">Watchlist<em id="wlc"></em></a></nav>
+<nav class="hl" aria-label="Main"><a href="#market" data-v="market">Exchange</a><a href="#calculator" data-v="calculator">Trade Lab</a><a href="#trading" data-v="trading">Listings</a><a href="#market" id="wlnav">Watchlist<em id="wlc"></em></a><a class="dc" href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Discord</a></nav>
 <div class="hi"><button class="ib" type="button" id="hs" aria-label="Search vehicles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><button class="btn gd" type="button" id="newAd">Create listing</button></div>
 </div>
 </header>
@@ -449,6 +457,9 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 <div class="hcar"><a id="herolink" href="#market" aria-label="Most valuable car"><img id="heroCar" alt="" hidden><svg id="heroSil" viewBox="0 0 120 48" aria-hidden="true"><use href="#b-coupe"/></svg></a><div class="hcap">Most valuable: <b id="topcar"></b></div></div>
 </div></section>
 <section class="stats"><div class="wrap st" id="stats"></div></section>
+<section class="tdb" aria-label="Official Discord server"><div class="wrap tdi"><img src="/img/brand/tradediego-160.webp" width="56" height="56" alt="TradeDiego">
+<div class="tx2"><div class="tdtag">GoldLine's official Discord</div><b>TradeDiego · the SDRP car dealership</b><p>Instant-sell your car for Gold, buy from Official Stock, and check trades with live GoldLine values.</p></div>
+<a class="tdj" href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.7ZM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>Join TradeDiego</a></div></section>
 </div>
 
 <main class="wrap">
@@ -464,6 +475,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 <div class="shd"><div><h2>Market movers</h2><p>Biggest value changes this week.</p></div></div>
 <div class="mv"><div class="mvt" id="mvt"><button type="button" data-d="up" aria-pressed="true">↗ Risers</button><button type="button" data-d="down" aria-pressed="false">↘ Decliners</button></div><div id="mvl"></div></div>
 <div class="sc2 deal"><h3>Trade Lab</h3><p>Fill both offers and see if a trade is a win before you accept it.</p><a href="#calculator">Compare a trade →</a></div>
+<div class="sc2 deal"><h3>Official Discord</h3><p>TradeDiego is GoldLine's home on Discord: sell instantly, buy cars and trade safely.</p><a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Join TradeDiego →</a></div>
 <div class="sc2"><h3>Selling a car?</h3><p>Post what you have and what you want. Players browse listings live.</p><a href="#trading">Browse listings →</a></div>
 </aside></div>
 <div class="sec seo"><h2>SDRP values, explained</h2>
@@ -497,7 +509,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 </main>
 <footer><div class="wrap">
 <a class="fbrand" href="#market"><img src="/img/brand/badge-96.webp" width="44" height="44" alt=""><b class="wm">GOLDLINE</b></a>
-<nav class="fl" aria-label="Site"><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+<nav class="fl" aria-label="Site"><a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Discord: TradeDiego</a><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
 <div>© 2026 GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values, charts and weekly changes are GoldLine estimates. <a href="about.html" style="color:inherit">How values work</a>.</div>
 </div></footer>
 
@@ -622,7 +634,7 @@ function renderMovers(){const a=[...V].filter(x=>MVD==='up'?x.ch>0.05:x.ch<-0.05
 $('#mvt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MVD=b.dataset.d;for(const c of $('#mvt').children)c.setAttribute('aria-pressed',c===b);renderMovers();});
 const top1=[...V].sort((a,b)=>b.v-a.v)[0];$('#topcar').textContent=`${top1.n} · ${g(top1.v)} Gold`;
 {const hc=$('#heroCar');$('#herolink').href='/cars/'+top1.id+'/';hc.onload=()=>{hc.hidden=false;$('#heroSil').style.display='none';};hc.onerror=()=>hc.remove();if(!MISS.has(top1.id))hc.src=`img/${top1.id}.webp?v=5`;else hc.remove();}
-const HS=V.map(hist);const IDX=HS[0].map((_,i)=>HS.reduce((s,h)=>s+h[i],0));const idx=i=>1000*IDX[i]/IDX[0];
+const HS=V.map(hist);const IDX=HS[0].map((_,i)=>HS.reduce((s,h)=>{const pad=HS[0].length-h.length;return s+(i<pad?h[0]:h[i-pad])},0));/* new cars have a shorter history: hold their first value */const idx=i=>1000*IDX[i]/IDX[0];
 const avgV=V.reduce((s,x)=>s+x.v,0)/V.length,avgCh=V.reduce((s,x)=>s+x.ch,0)/V.length;
 const IC={chart:'M3 3v18h18M7 14l4-4 3 3 6-7',car:'M3 13l2-5h14l2 5M5 13h14v5H5zM7 18v2m10-2v2',arrows:'M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3',tag:'M20 12l-8 8-9-9V3h8l9 9zM7 7h.01'};
 function renderStats(){
