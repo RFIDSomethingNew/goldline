@@ -1,5 +1,175 @@
 [
  {
+  "date": "2026-12-13",
+  "title": "December 13 value update",
+  "new": [
+   "Rennex 9X-Spyder"
+  ],
+  "changes": [
+   [
+    "Astor DX12",
+    1175,
+    1111
+   ],
+   [
+    "Astor DX5",
+    73,
+    90
+   ],
+   [
+    "Astor Valkyra",
+    24000,
+    26999
+   ],
+   [
+    "Bexley Wingspur",
+    980,
+    951
+   ],
+   [
+    "Biscione Tazzio",
+    9800,
+    10500
+   ],
+   [
+    "Chevran Impera 64",
+    171,
+    180
+   ],
+   [
+    "Dager Defiant Classic",
+    36499,
+    35825
+   ],
+   [
+    "Dunestar Liberty XR",
+    800,
+    824
+   ],
+   [
+    "Fjord Hauler 100",
+    330,
+    300
+   ],
+   [
+    "Fjord Mulsanne 40",
+    1825,
+    1650
+   ],
+   [
+    "Gravebound",
+    85,
+    99
+   ],
+   [
+    "Hakura Vector R",
+    6,
+    10
+   ],
+   [
+    "Jagmore E-Tyne 61",
+    735,
+    720
+   ],
+   [
+    "Kawasako Shinobi H2",
+    1050,
+    1026
+   ],
+   [
+    "Koenix Jeska",
+    5900,
+    6100
+   ],
+   [
+    "Ladov Klassik",
+    606,
+    620
+   ],
+   [
+    "Last Rites",
+    67,
+    75
+   ],
+   [
+    "Mercel C63 AMX DTM",
+    2267,
+    2250
+   ],
+   [
+    "Nightwarden",
+    465,
+    475
+   ],
+   [
+    "Plymont Barracuta 71",
+    275,
+    300
+   ],
+   [
+    "Pulse X1",
+    2729,
+    2730
+   ],
+   [
+    "Rennex T9 RS 73",
+    210,
+    195
+   ],
+   [
+    "Savanti Tempesta",
+    7800,
+    8100
+   ],
+   [
+    "Taurino Sterrano",
+    6000,
+    6300
+   ],
+   [
+    "Tayora Hylux Arctic",
+    420,
+    459
+   ],
+   [
+    "Tayora Supernova",
+    750,
+    809
+   ],
+   [
+    "Transline Metro 40",
+    959,
+    920
+   ],
+   [
+    "Valenza Strada 70",
+    260,
+    245
+   ],
+   [
+    "Velarri GP-01",
+    12500,
+    13600
+   ],
+   [
+    "Veylan Apex",
+    1120,
+    1100
+   ],
+   [
+    "Veylan MP12",
+    450,
+    500
+   ],
+   [
+    "Zavetti Chetta",
+    8750,
+    8700
+   ]
+  ],
+  "note": "In-game Gold values moved for 32 cars, and the Rennex 9X-Spyder joins the limiteds at 2,399 Gold."
+ },
+ {
   "date": "2026-12-10",
   "title": "December 10 value update",
   "new": [],
