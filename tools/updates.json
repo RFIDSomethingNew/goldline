@@ -1,5 +1,178 @@
 [
  {
+  "date": "2026-12-19",
+  "title": "December 19 value update",
+  "new": [],
+  "changes": [
+   [
+    "Astor DX12",
+    1111,
+    1200
+   ],
+   [
+    "Astor DX5",
+    90,
+    105
+   ],
+   [
+    "Astor Valkyra",
+    26999,
+    28400
+   ],
+   [
+    "Bexley Wingspur",
+    951,
+    1091
+   ],
+   [
+    "Biscione Tazzio",
+    10500,
+    11000
+   ],
+   [
+    "Chevran Impera 64",
+    180,
+    200
+   ],
+   [
+    "Dager Defiant Classic",
+    35825,
+    35999
+   ],
+   [
+    "Dunestar Liberty XR",
+    824,
+    890
+   ],
+   [
+    "Fjord Hauler 100",
+    300,
+    301
+   ],
+   [
+    "Fjord Mulsanne 40",
+    1650,
+    1540
+   ],
+   [
+    "Hakura Vector R",
+    10,
+    19
+   ],
+   [
+    "Jagmore E-Tyne 61",
+    720,
+    736
+   ],
+   [
+    "Kawasako Shinobi H2",
+    1026,
+    1100
+   ],
+   [
+    "Koenix Jeska",
+    6100,
+    6270
+   ],
+   [
+    "Ladov Klassik",
+    620,
+    680
+   ],
+   [
+    "Last Rites",
+    75,
+    110
+   ],
+   [
+    "Mercel C63 AMX DTM",
+    2250,
+    2450
+   ],
+   [
+    "Nightwarden",
+    475,
+    500
+   ],
+   [
+    "Plymont Barracuta 71",
+    300,
+    333
+   ],
+   [
+    "Pulse X1",
+    2730,
+    2920
+   ],
+   [
+    "Rennex 9X-Spyder",
+    2399,
+    2300
+   ],
+   [
+    "Rennex T9 RS 73",
+    195,
+    220
+   ],
+   [
+    "Savanti Tempesta",
+    8100,
+    8000
+   ],
+   [
+    "Taurino Sterrano",
+    6300,
+    6850
+   ],
+   [
+    "Tayora Hylux Arctic",
+    459,
+    450
+   ],
+   [
+    "Tayora Supernova",
+    809,
+    880
+   ],
+   [
+    "Transline Metro 40",
+    920,
+    970
+   ],
+   [
+    "Valenza Strada 70",
+    245,
+    260
+   ],
+   [
+    "Velarri GP-01",
+    13600,
+    15099
+   ],
+   [
+    "Veylan Apex",
+    1100,
+    1205
+   ],
+   [
+    "Veylan MP12",
+    500,
+    550
+   ],
+   [
+    "Veylan V1",
+    4250,
+    5100
+   ],
+   [
+    "Zavetti Chetta",
+    8700,
+    9234
+   ]
+  ],
+  "note": "In-game Gold values moved for 33 cars. Biggest jumps: Velarri GP-01 (15,099), Veylan V1 (5,100) and Zavetti Chetta (9,234)."
+ },
+ {
   "date": "2026-12-13",
   "title": "December 13 value update",
   "new": [
