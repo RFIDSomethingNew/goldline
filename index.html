@@ -518,7 +518,7 @@ footer .fl a{color:#fff}footer a{color:#ffd54a}
 </main>
 <footer><div class="wrap">
 <a class="fbrand" href="#market"><img src="/img/brand/badge-96.webp" width="44" height="44" alt=""><b class="wm">GOLDLINE</b></a>
-<nav class="fl" aria-label="Site"><a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Discord: TradeDiego</a><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="#" data-rep="">Report a sale</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+<nav class="fl" aria-label="Site"><a href="https://discord.gg/UNhfeWVxs6" target="_blank" rel="noopener">Discord: TradeDiego</a><a href="/values/">All SDRP values</a><a href="/guides/">Guides</a><a href="/updates/">Update log</a><a href="#" data-rep="">Report a sale</a><a href="#" data-edit>Edit price</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
 <div>© 2026 GoldLine. An unofficial fan site, not affiliated with or endorsed by Roblox Corporation, San Diego Roleplay or San Diego Border Community. Limited values come from the game; cash-car values, charts and weekly changes are GoldLine estimates. <a href="about.html" style="color:inherit">How values work</a>.</div>
 </div></footer>
 
@@ -910,7 +910,87 @@ window.__GL={CALC:{T:SERT,PER_M:ECO.PER_M,UPMAX:ECO.UPMAX},REL,V,TIERS,BODY,CL,D
 /* a trade sent from the TradeDiego Discord bot: ?trade=<base64 JSON {y,t,yg,tg}> opens it in the calculator */
 (()=>{try{const p=new URLSearchParams(location.search).get('trade');if(!p)return;const j=JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g,'+').replace(/_/g,'/')))));const fill=(k,arr)=>{S[k]=[];S[SK[k]]=[];S[UK[k]]=[];for(const r of (arr||[]).slice(0,8)){const n=r[0];if(!BY[n])continue;S[k].push(n);S[SK[k]].push(isLim(n)&&r[1]?+r[1]:null);S[UK[k]].push(Math.max(0,+r[2]||0));}};fill('you',j.y);fill('them',j.t);S.yg=Math.max(0,Math.round(+j.yg||0));S.tg=Math.max(0,Math.round(+j.tg||0));history.replaceState(null,'',location.pathname+'#calculator');}catch(e){}})();
 renderGrid();renderMovers();renderStats();renderCalc();renderChips();route();
+/* Edit price: owners fix a car's value from the site, unlocked by a PIN that is checked by the database
+   (value_edits.sql). Edited prices override GoldLine's own value and sales, here and in TradeDiego. */
+(()=>{
+let OVR={};let PIN=null;try{PIN=sessionStorage.getItem('gl-edit')}catch(e){}
+const rpc=(fn,body)=>sbFetch('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(body)});
+const fmtN=n=>Number(n).toLocaleString('en-US');
+const setPin=p=>{PIN=p;try{p?sessionStorage.setItem('gl-edit',p):sessionStorage.removeItem('gl-edit')}catch(e){}};
+function applyEdits(){
+  for(const x of V){if(x.d0===undefined){x.d0=x.d;x.t0=x.t}x.d=x.d0;x.t=x.t0;x.edited=false}
+  for(const [n,o] of Object.entries(OVR)){const x=BY[n];if(!x)continue;x.v=o.value;if(o.demand)x.d=o.demand;
+    if(o.trend!==null&&o.trend!==undefined)x.t=o.trend;x.edited=true;let ti=0;TIERS.forEach(([,m],i)=>{if(x.v>=m)ti=i});x.ti=ti}
+}
+const _sales=applySales;
+applySales=function(){const r=_sales();applyEdits();return r||Object.keys(OVR).length>0};
+async function loadEdits(){
+  if(!SB)return;
+  try{const rows=await sbFetch('/rest/v1/value_overrides?select=car,value,demand,trend,updated_at&order=car');
+    OVR=Object.fromEntries(rows.map(r=>[r.car,r]));
+    applySales();if(typeof route==='function'&&!document.querySelector('.ov.on'))route();
+  }catch(e){}
+}
+function msg(t,cls){const m=$('#editBody .msg');if(m){m.textContent=t;m.className='msg '+(cls||'')}}
+function lockView(){
+  $('#editBody').innerHTML=`<p style="margin:0 0 6px">Enter the PIN to change car values.</p>
+  <form id="pinF"><input class="q" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN">
+  <div class="acts"><button class="btn gold" type="submit">Unlock</button></div></form><div class="msg"></div>`;
+  $('#pin').focus();
+  $('#pinF').addEventListener('submit',async e=>{e.preventDefault();const p=$('#pin').value.trim();if(!p)return;msg('Checking…');
+    try{const ok=await rpc('value_edit_unlock',{pin:p});if(ok===true){setPin(p);editView()}else{msg('Wrong PIN.','bad');$('#pin').value=''}}
+    catch(err){msg(/locked/.test(err.message)?'Too many wrong PINs. Editing is locked for an hour.':'Couldn’t check the PIN. Is value_edits.sql set up?','bad')}});
+}
+function editView(pick){
+  const names=V.map(x=>x.n).sort();
+  $('#editBody').innerHTML=`<label for="eCar">Car</label>
+  <select id="eCar"><option value="">Pick a car…</option>${names.map(n=>`<option${n===pick?' selected':''}>${esc(n)}</option>`).join('')}</select>
+  <div class="cur" id="eCur"></div>
+  <div id="eForm" style="display:none">
+   <label for="eVal">New value (Gold)</label><input id="eVal" type="number" min="1" step="1" inputmode="numeric">
+   <div class="row"><div><label for="eDem">Demand</label><select id="eDem">${[1,2,3,4,5].map(d=>`<option value="${d}">${d} · ${['','Low','Okay','Good','High','Very high'][d]}</option>`).join('')}</select></div>
+   <div><label for="eTr">Trend</label><select id="eTr"><option value="1">↑ Rising</option><option value="0">– Stable</option><option value="-1">↓ Falling</option></select></div></div>
+   <div class="acts"><button class="btn gold" id="eSave" type="button">Save price</button><button class="btn" id="eReset" type="button">Back to GoldLine value</button></div>
+  </div>
+  <div class="msg"></div>
+  <div class="list" id="eList"></div>
+  <div class="acts" style="justify-content:flex-end"><button class="btn" id="eLock" type="button">Lock</button></div>`;
+  const show=()=>{const n=$('#eCar').value,x=BY[n];$('#eForm').style.display=x?'':'none';if(!x){$('#eCur').textContent='';return}
+    const o=OVR[n];$('#eCur').innerHTML=`Now: <b>${fmtN(x.v)} Gold</b>${o?'<span class="edited-tag">EDITED</span>':''} · demand ${x.d}/5`;
+    $('#eVal').value=x.v;$('#eDem').value=String(x.d||3);$('#eTr').value=String(x.t>0?1:x.t<0?-1:0);$('#eReset').style.display=o?'':'none'};
+  $('#eCar').addEventListener('change',()=>{msg('');show()});show();
+  const list=()=>{const e=Object.values(OVR);$('#eList').innerHTML=e.length?`<b style="font-size:13px">Edited prices (${e.length})</b>`+
+    e.map(o=>`<div class="it"><span>${esc(o.car)}</span><span><b>${fmtN(o.value)}</b> <button class="btn" type="button" data-pick="${esc(o.car)}">Edit</button></span></div>`).join(''):
+    '<span style="font-size:13px;opacity:.7">No edited prices yet.</span>'};list();
+  $('#eList').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){$('#eCar').value=b.dataset.pick;msg('');show()}});
+  const done=async(r,ok)=>{if(r==='ok'){await loadEdits();msg(ok,'ok');show();list()}else if(r==='wrong PIN'){setPin(null);lockView();msg('The PIN changed or was wrong. Unlock again.','bad')}else msg('Couldn’t save.','bad')};
+  const fail=err=>msg(/locked/.test(err.message)?'Too many wrong PINs. Editing is locked for an hour.':'Couldn’t save: '+err.message.slice(0,120),'bad');
+  $('#eSave').addEventListener('click',async()=>{const n=$('#eCar').value,v=Math.round(+$('#eVal').value);if(!n||!(v>0))return msg('Enter a value above 0.','bad');
+    msg('Saving…');try{done(await rpc('value_edit',{pin:PIN,car_name:n,new_value:v,new_demand:+$('#eDem').value,new_trend:+$('#eTr').value}),`Saved: ${n} is now ${fmtN(v)} Gold.`)}catch(err){fail(err)}});
+  $('#eReset').addEventListener('click',async()=>{const n=$('#eCar').value;if(!n)return;msg('Resetting…');
+    try{done(await rpc('value_edit_reset',{pin:PIN,car_name:n}),`${n} is back to GoldLine's own value.`)}catch(err){fail(err)}});
+  $('#eLock').addEventListener('click',()=>{setPin(null);closeOv($('#edit'))});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-edit]');if(!a)return;e.preventDefault();
+  if(!SB){alert('Editing needs the GoldLine database.');return}PIN?editView():lockView();openOv('#edit')});
+loadEdits();setInterval(()=>{if(!document.hidden)loadEdits()},300000);
+})();
 }
 </script>
+
+<div class="ov" id="edit" role="dialog" aria-modal="true" aria-labelledby="editT"><div class="mo" style="width:min(480px,100%)"><div class="mh"><h2 id="editT">Edit price</h2><button class="close" type="button" data-close aria-label="Close">×</button></div><div id="editBody"></div></div></div>
+<style>
+#editBody label{display:block;font-size:12px;font-weight:700;opacity:.7;margin:12px 0 4px}
+#editBody .row{display:flex;gap:8px}#editBody .row>*{flex:1}
+#editBody select,#editBody input[type=number]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft);font-size:16px;color:inherit}
+#editBody .msg{min-height:20px;margin-top:10px;font-size:14px;font-weight:600}
+#editBody .msg.bad{color:#e5484d}#editBody .msg.ok{color:#2fb171}
+#editBody .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#editBody .gold{background:linear-gradient(135deg,#f6d36b,#d79b2b);color:#1b1200;border-color:transparent}
+#editBody .list{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;max-height:240px;overflow:auto}
+#editBody .it{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px;gap:8px}
+#editBody .cur{font-size:13px;opacity:.75;margin-top:6px}
+.edited-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:rgba(246,211,107,.18);color:#d79b2b;margin-left:6px;vertical-align:middle}
+</style>
 </body>
 </html>
