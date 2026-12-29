@@ -206,7 +206,7 @@ function site(d,P,state){const base0=d?plans(d=modern(d),P)[0].s:'';const g=new 
  g.add(k.out());return g}
 // ---------- Township: whatever the player paints on the land ----------
 const TC=28;
-function town(d,P,b){const g=new T.Group(),k=new Kit(),L=[],prog=b?b.prog:1,W=6*TC+6,D=4*TC+6;k.box(prog<.5?'dirt':'road',0,-.3,0,W,.32,D);
+function town(d,P,b){if(!d.site)d={...d,site:'TTPTTVTVCPVTVVPMKKSVPTTV'};const g=new T.Group(),k=new Kit(),L=[],prog=b?b.prog:1,W=6*TC+6,D=4*TC+6;k.box(prog<.5?'dirt':'road',0,-.3,0,W,.32,D);
  for(const x of[-W/2,W/2])k.box('stone',x,0,0,.4,1.8,D);k.box('stone',0,0,-D/2,W,1.8,.4);for(const s of[-1,1])k.box('stone',s*(W/4+4),0,D/2,W/2-8,1.8,.4);for(const x of[-7,7]){k.box('stone',x,0,D/2,2.4,9,2.4);chhatri(k,x,9,D/2,1.1)}k.box('stone',0,7,D/2,14,1.8,1.6);
  let T0=null,Ti=0;if(d.site.includes('T')&&(!b||prog>0)){const n=d.floors.length;T0=tower(d,P,{up:b?(prog>=1?n:prog*n):undefined,flats:b?b.flats.filter(u=>u.t!=='villa'&&u.sq!==450).slice(0,Math.max(1,b.flats.filter(u=>u.t!=='villa'&&u.sq!==450).length/Math.max(1,d.site.split('T').length-1))):null,lit:b?0:1,plants:0})}
  [...d.site].forEach((c,i)=>{const x=(i%6-2.5)*TC,z=(Math.floor(i/6)-1.5)*TC,rdy=prog>=1||prog>.35+(i%7)*.08;k.box(rdy?(c==='P'||c==='V'||c==='T'?'grass':'pave'):'dirt',x,-.1,z,TC-6,.24,TC-6);if(rdy)for(const a of[-1,1])L.push([x+a*(TC/2-3.6),z+(TC/2-4.5)*((i%2)*2-1),.5,'ashL',.1]);
@@ -604,7 +604,7 @@ function dress(P,cutScene){const f=frameOf(P),g=new T.Group(),k=new Kit(),[a]=ha
 function oldHouse(P){const g=new T.Group(),k=new Kit(),fl=Math.min(4,P.house),F=(P.h*3+8)/2,W=P.w*3+3;seed=Math.abs(P.seed*31|0)+5;k.box('pave',0,-.3,0,W,.34,F*2);house(k,-.6,-2.2,12.6,14.500,fl,true);const z=5.05;k.box('wood',-3.4,0,z+.05,1.5,2.5,.12);k.box('trim',-3.4,2.600,z+.4,2.600,.16,1.1);k.box('lit',2.4,.9,z+.06,2.2,1.4,.08);k.box('metal',2.4,.8,z+.16,2.4,.06,.06);
  const gx=W/2-4.2;k.box('plaster',(gx-2.4-W/2)/2,0,F,gx-2.4+W/2,1.3,.25);k.box('trim',(gx-2.4-W/2)/2,1.3,F,gx-2.4+W/2,.1,.35);for(const x of[gx-2.5,gx+2.5]){k.box('brick',x,0,F,.6,2.2,.6);k.box('trim',x,2.2,F,.8,.12,.8)}g.add(k.out());plantAt(g,[[W/2-2,1,.42,'ashL',0],[-W/2+1.6,F-1.3,.7,'bush',0],[-W/2+3.4,F-1.2,.6,'bush',0]]);return g}
 const BARE={site:'.'.repeat(24),floors:['r2'],name:'',secs:[{sh:{c:'1'.repeat(49)},n:1}],skin:{all:{m:'plaster',c:'#ffffff'}},win:{all:'std'},bal:{all:0},core:[0,0]};
-function update(S,arrive){const ph=S.phase,b=S.b,r=S.done[S.vi??S.done.length-1],map=ph==='plots'&&!arrive,d=ph==='plots'?null:ph==='report'?r.d:S.d,pk=arrive||(ph==='report'?r.p:ph==='plots'?null:S.p),P=arrive||(pk?PLOTS[pk]:PLOTS.mansa),tw=!!P.town;
+function update(S,arrive){const ph=S.phase,b=S.b,r=S.done[S.vi??S.done.length-1],map=ph==='plots'&&!arrive,d=ph==='plots'?null:ph==='report'?r.d:S.d,pk=arrive||(ph==='report'?r.p:ph==='plots'?null:S.p),P=arrive||(pk&&PLOTS[pk])||PLOTS.mansa,tw=!!P.town;
  const inn=!arrive&&ph==='design'&&V3.inner;if(inn)flat(inn);setMode(map?'map':inn?'flat':'site');const lk=map?'map':inn?'flat':tw?'town':'site';if(lk!==lightKey){lightKey=lk;light(lk)}
  mapMega(S,V3.draft);syncHomes(S);mapTowers(S);if(map){key='';siteFor='';size();fit();if(pose!=='map'){pose='map';aim(0,.88)}dirty=true;return}
  if(inn){key='';size();const f=flatG.userData;height=3;wide=f.W;goal.z=0;fit();goal.d=Math.max((f.W+2.5)/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect),(f.H+6)/(2*Math.tan(cam.fov*Math.PI/360)))*1.26;goal.y=.3;oc.maxDistance=goal.d*1.5;oc.minDistance=goal.d*.3;const ps='flat'+inn.t;if(ps!==pose){pose=ps;moved=false;aim(.5,.92)}dirty=true;return}
