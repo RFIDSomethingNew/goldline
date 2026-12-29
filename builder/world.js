@@ -11,7 +11,7 @@ import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 const el=document.getElementById('gl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Graphics level: 0 potato, 1 smooth, 2 high. Fixed for the visit; the menu reloads the page to change it
-const GQ=(()=>{try{const v=localStorage.getItem('bs-q');if(v!==null&&v>=0&&v<=2)return+v}catch{}return navigator.deviceMemory<=3?0:1})(),LO=GQ<2,PO=GQ===0,BASE=()=>Math.min(devicePixelRatio,PO?1:LO?1.4:1.75);let RES=1;
+const GQ=(()=>{try{const v=localStorage.getItem('bs-q');if(v!==null&&v>=0&&v<=2)return+v}catch{}return navigator.deviceMemory<=3?0:1})(),LO=GQ<2,PO=GQ===0,BASE=()=>Math.min(devicePixelRatio,PO?1:LO?1.5:2);let RES=1;
 const ren=new T.WebGLRenderer({canvas:el,antialias:true,powerPreference:'high-performance'});
 ren.setPixelRatio(BASE());{const a=T.ShaderChunk.shadowmap_pars_fragment,i=a.indexOf('vec2 texelSize = vec2( 1.0 ) / shadowMapSize;',a.indexOf('SHADOWMAP_TYPE_PCF_SOFT )')),j=a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )',i);if(i>0&&j>i)T.ShaderChunk.shadowmap_pars_fragment=a.slice(0,i)+(LO?`vec2 tx=vec2(1.)/shadowMapSize;shadow=0.;${PO?'shadow=texture2DCompare(shadowMap,shadowCoord.xy,shadowCoord.z);':'float an=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;for(int i=0;i<5;i++){float r=sqrt((float(i)+.5)/5.),t=float(i)*2.39996+an;shadow+=texture2DCompare(shadowMap,shadowCoord.xy+vec2(cos(t),sin(t))*r*tx*1.7,shadowCoord.z);}shadow/=5.;'}
 `:`vec2 tx=vec2(1.)/shadowMapSize;float an=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,bl=0.,bn=0.;for(int i=0;i<8;i++){float r=sqrt((float(i)+.5)/8.),t=float(i)*2.39996+an;float d=unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+vec2(cos(t),sin(t))*r*max(.05*shadowRadius,tx.x*2.5)));if(d<shadowCoord.z){bl+=d;bn+=1.;}}
@@ -21,7 +21,7 @@ if(LO)T.ShaderChunk.colorspace_fragment+='\n{vec3 c=clamp(gl_FragColor.rgb,0.,1.
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,3000);scene.fog=new T.Fog('#b4d2ee',150,2100);
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+rnd()*(b-a);
 // ---------- Materials, painted on canvases ----------
-function paint(n,f,m=1,srgb=true){const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/m,1/m);t.anisotropy=LO?2:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
+function paint(n,f,m=1,srgb=true){const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/m,1/m);t.anisotropy=PO?2:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
 const speck=(g,n,k,a,cols,s=2)=>{for(let i=0;i<k;i++){g.globalAlpha=a*rnd();g.fillStyle=cols[rnd()*cols.length|0];const r=rnd()*s+.5;g.fillRect(rnd()*n,rnd()*n,r,r)}g.globalAlpha=1};
 const blots=(g,n,k,a,cols,R)=>{for(let i=0;i<k;i++){const x=rnd()*n,y=rnd()*n,r=rr(R/3,R),c=cols[rnd()*cols.length|0];for(const dx of[-n,0,n])for(const dy of[-n,0,n]){if(x+dx<-r||x+dx>n+r||y+dy<-r||y+dy>n+r)continue;const q=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);q.addColorStop(0,c+a);q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(x+dx-r,y+dy-r,2*r,2*r)}}};
 const rows=(g,n,ry,rx,gap,mortar,cols,bump)=>{g.fillStyle=mortar;g.fillRect(0,0,n,n);const h=n/ry,w=n/rx;for(let y=0;y<ry;y++)for(let x=-1;x<rx;x++){g.fillStyle=bump?'#ddd':cols[(x+1+(x===-1?rx:0)+y*7+((x*x*3+y*y)%5))%cols.length];g.fillRect(x*w+(y%2)*w/2+gap/2,y*h+gap/2,w-gap,h-gap)}};
@@ -747,9 +747,18 @@ const LV=new T.Vector3();var lakeKey='',odd=0;function reflect(){RL.time.value=p
 
 // Shadows on the map are redrawn at most every second and a half, and never under a moving finger
 let last=0,spin=0,owe=0,shT=0;let hands=0,lag=0,lagN=0,lastCut=0;for(const e of['pointerdown','pointermove','wheel'])el.addEventListener(e,()=>hands=performance.now(),{passive:true});
-// Keep the frame rate up by drawing fewer pixels when the phone falls behind
-function pace(t){const f=t-prev,want=cut||t-hands<900?17:33;if(f>220||f<5)return;lag=lag*.96+Math.max(0,f-want)*.04;if(++lagN<45||lag<11)return;lagN=0;lag=0;if(RES>.6){RES=Math.max(.58,RES*.82);ren.setPixelRatio(BASE()*RES);fxc?.setPixelRatio(ren.getPixelRatio())}else if(!PO&&!V3.told){V3.told=1;V3.slow?.()}}
-function loop(t){requestAnimationFrame(loop);if(document.hidden||!mode||V3.paused&&!cut)return;const dt=Math.min(.1,(t-last)/1000);if(dt<(cut||t-hands<900?.0125:.028))return;last=t;size();if(LO&&!V3.dbg.force)pace(t);
+// Sharp when the view is still, lighter while it moves. If the phone falls behind, draw fewer pixels, but only
+// if that really helps: a phone held at 30 frames by Low Power Mode gains nothing from a blurry picture
+const FINE=Math.min(devicePixelRatio,PO?1.5:2.5);let SR=FINE,sharp=0,camT=0,pn=0,ps=0,trial=0,trialR=1,capped=0,sn=0,sl=0;const camWas=new T.Vector3();
+function setRes(){const r=sharp?Math.max(SR,BASE()*RES):BASE()*RES;if(Math.abs(r-ren.getPixelRatio())<.02)return;ren.setPixelRatio(r);fxc?.setPixelRatio(r);dirty=true}
+function pace(t){const f=t-prev;if(f>220||f<5)return;
+ if(sharp){sl=sl*.95+f*.05;if(++sn>50&&sl>48){sn=0;sl=30;SR=Math.max(BASE(),SR*.84);setRes()}return}
+ if(!cut&&t-hands>300)return;ps+=f;if(++pn<40)return;const avg=ps/pn;pn=ps=0;
+ if(trial){if(avg>trial*.92){RES=trialR;capped=1}trial=0;return setRes()}
+ if(capped&&avg>44&&!PO&&!V3.told){V3.told=1;V3.slow?.()}
+ if(!capped&&avg>25){if(RES>.7){trial=avg;trialR=RES;RES=Math.max(.68,RES*.82);setRes()}else if(!PO&&!V3.told){V3.told=1;V3.slow?.()}}}
+function still(t){if(cam.position.distanceToSquared(camWas)>(mode==='map'?1e-3:1e9)){camT=t;camWas.copy(cam.position)}const on=!cut&&t-hands>280&&t-camT>280&&!slide&&!zoomq&&!fing.size?1:0;if(on!==sharp){sharp=on;sn=0;sl=30;pn=ps=0;trial&&(RES=trialR,trial=0);setRes()}}
+function loop(t){requestAnimationFrame(loop);if(document.hidden||!mode||V3.paused&&!cut)return;const dt=Math.min(.1,(t-last)/1000);if(dt<(cut||t-hands<900?.0125:.028))return;last=t;size();if(LO){still(t);if(!V3.dbg.force)pace(t)}
  if(cut){if(!V3.dbg.hold)cut.step(dt);if(LO&&lastCut++%(PO?4:3))ren.shadowMap.needsUpdate=false;if(dirty){const a=performance.now();if(cut.wet)mirror();shoot();dirty=false;if(fxOn&&fxc){slow=slow*.95+(t-prev>75?.05:0);if(slow>.6&&!V3.dbg.force){fxOn=false;RF.k.value=0}}}prev=t;return}
  if(slide||zoomq)glide(Math.min(50,t-prev));
  let mv=0;for(const a in ins)if(Math.abs(ins[a]-insG[a])>.5){ins[a]+=(insG[a]-ins[a])*(calm?1:.2);mv=1}if(mv){off();dirty=true}
