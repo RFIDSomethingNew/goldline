@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:14,d:'30 Dec 2026',t:'Four new cities',L:['Build in Hyderabad, Pune, Chennai and Kolkata','Each city has its own streets, prices, landmark and skyline','12 new rival companies']},
 {n:13,d:'30 Dec 2026',t:'Play with friends',L:['Start a shared city and send your friends the code, or join theirs','When someone buys a plot, it is gone for everyone else','See each other\'s buildings, logos and ranking on the same map','Your own company stays safe. Switch between them under Friends']},
 {n:12,d:'30 Dec 2026',t:'Change log',L:['Associations have their own button at the top right','This change log shows once after every update. It is also in Settings']},
 {n:11,d:'30 Dec 2026',t:'Builder associations',L:['Join an association, pay monthly or yearly, and get benefits like cheaper materials','Start your own association at reputation 50 and invite rival builders','The tutorial messages no longer cover your building']},
