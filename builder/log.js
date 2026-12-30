@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:16,d:'30 Dec 2026',t:'Fewer crashes on iPhone',L:['The game uses much less memory','If your phone ever closes the game, it opens again in lighter graphics','You can raise the graphics again in Settings']},
 {n:15,d:'30 Dec 2026',t:'Ahmedabad',L:['Build in Ahmedabad: old walled lanes, the riverfront and GIFT City','Three new rival companies']},
 {n:14,d:'30 Dec 2026',t:'Four new cities',L:['Build in Hyderabad, Pune, Chennai and Kolkata','Each city has its own streets, prices, landmark and skyline','12 new rival companies']},
 {n:13,d:'30 Dec 2026',t:'Play with friends',L:['Start a shared city and send your friends the code, or join theirs','When someone buys a plot, it is gone for everyone else','See each other\'s buildings, logos and ranking on the same map','Your own company stays safe. Switch between them under Friends']},

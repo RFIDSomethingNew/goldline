@@ -9,6 +9,16 @@
 <meta name="apple-mobile-web-app-title" content="Builder Sim">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Builder Simulator</title>
+<script>
+// Safety net: if the phone closed the game by itself last time, open it lighter. A normal exit never counts
+(()=>{const K='bs-run';let o={};try{o=JSON.parse(localStorage.getItem(K))||{}}catch{}const now=Date.now(),put=x=>{try{localStorage.setItem(K,JSON.stringify(o=Object.assign(o,x)))}catch{}};
+if(o.open&&now-o.t<9e5){o.n=(o.n||0)+1;window.__fell=o.n;try{const q=localStorage.getItem('bs-q');if(o.n>=2||q==='0')o.lite=1;else localStorage.setItem('bs-q',q==='2'?'1':'0')}catch{}}
+if(/[?&]light\b/.test(location.search))o.lite=1;if(o.lite)window.__lite=1;put({open:document.hidden?0:1,t:now});
+setInterval(()=>{if(!document.hidden)put({t:Date.now(),open:1})},4000);setTimeout(()=>put({n:0}),9e4);
+const off=()=>put({open:0});addEventListener('pagehide',off);document.addEventListener('visibilitychange',()=>put({open:document.hidden?0:1,t:Date.now()}));addEventListener('beforeunload',off);
+window.__heavy=()=>{o.lite=0;o.n=0;put({})};
+if('serviceWorker'in navigator&&location.hostname==='goldline.space')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})();
+</script>
 <meta name="robots" content="noindex">
 <meta name="description" content="Buy land, design buildings, win government tenders and build malls and airports across four cities.">
 <meta property="og:title" content="Builder Simulator">

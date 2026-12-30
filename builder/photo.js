@@ -35,7 +35,7 @@ function bake(X,cap){const{scene,cam,M,target,HM,cityMap}=X,bag=new Bag(),mx=new
  return bag.out()}
 let pt=null;
 export async function start(X,ui){const{ren,scene,cam,oc,sun,level}=X,cap=[90e3,170e3,380e3][level];ui.say('Building the light model');await new Promise(r=>setTimeout(r,60));mats.clear();hw=hs=null;
- const S=new T.Scene(),B=bake(X,cap);S.add(B);S.environment=scene.environment;S.environmentIntensity=1.05;S.environmentRotation.copy(scene.environmentRotation);S.background=scene.background;S.backgroundRotation.copy(scene.backgroundRotation);S.backgroundIntensity=1.1;
+ const S=new T.Scene(),B=bake(X,cap);S.add(B);S.environment=X.hdr?await X.hdr():scene.environment;S.environmentIntensity=1.05;S.environmentRotation.copy(scene.environmentRotation);S.background=scene.background;S.backgroundRotation.copy(scene.backgroundRotation);S.backgroundIntensity=1.1;
  // The sun is a disc, not a point, so shadows soften with distance
  const d=sun.position.clone().sub(sun.target.position).normalize(),R=900,A=17,L=new T.RectAreaLight(sun.color,sun.intensity*R*R/(A*A),A,A);L.position.copy(X.target).addScaledVector(d,R);L.lookAt(X.target);S.add(L);S.updateMatrixWorld(true);
  pt?.dispose?.();pt=new WebGLPathTracer(ren);pt.renderToCanvas=false;pt.rasterizeScene=false;pt.dynamicLowRes=false;pt.renderDelay=0;pt.minSamples=1;pt.fadeDuration=0;pt.bounces=level===0?3:level===1?4:6;pt.transmissiveBounces=2;pt.filterGlossyFactor=.6;pt.textureSize.set(level===2?1024:512,level===2?1024:512);pt.tiles.set(level===2?2:3,level===2?2:3);
