@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:27,d:'30 Dec 2026',t:'Cars get their own names',L:['Your first car is now called the Stern Imperial','More cars and a car marketplace are on the way']},
 {n:26,d:'30 Dec 2026',t:'Metro lines',L:['Build your own metro lines over the roads of any city','Pick a route on the map, sign, and watch it go up. Trains run when it opens','Land and rents go up 10% around every station, and more lines add up','Tickets pay you every month','Find it under Projects. You need a reputation of 60']},
 {n:25,d:'30 Dec 2026',t:'Brick Street, the stock market',L:['Buy shares in rival builders and get a part of their profit every month','Prices move with news, finished buildings, booms and slumps. You can lose money','Own half of a company and you can take over the rest for half the price','Sell shares in your own company to get cash, and buy them back later','Find it on the Company page']},
 {n:24,d:'30 Dec 2026',t:'Tax comes first',L:['On the Company page, tax and maintenance now sit above your cars']},
