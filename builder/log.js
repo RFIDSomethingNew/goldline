@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:30,d:'30 Dec 2026',t:'Watch your metro go up',L:['Metro lines now grow along the road a few metres at a time, with cranes, a launching girder and road barriers','A button on the map shows how much is built. Tap it to fly to the work','New black sedans in your convoy','The Company page no longer repeats your buildings. They are all under Properties','Centred buttons on the Company page, and white logos now show on the light card']},
 {n:29,d:'30 Dec 2026',t:'Brick Street is closed for now',L:['The stock market is being rebuilt and will come back in a better place','Any shares you own are safe and waiting']},
 {n:28,d:'30 Dec 2026',t:'Cars get their own names',L:['Your first car is now called the Mersa Mayfair S','More cars and a car marketplace are on the way']},
 {n:26,d:'30 Dec 2026',t:'Metro lines',L:['Build your own metro lines over the roads of any city','Pick a route on the map, sign, and watch it go up. Trains run when it opens','Land and rents go up 10% around every station, and more lines add up','Tickets pay you every month','Find it under Projects. You need a reputation of 60']},
