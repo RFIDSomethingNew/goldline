@@ -1,6 +1,6 @@
 // ---------- Your cars, your companies, finished rooms and feedback ----------
 const CARCOL={black:['Black','#0a0a0c'],white:['Pearl white','#eceae4'],silver:['Silver','#a9adb3'],wine:['Wine red','#5c0f1b'],blue:['Night blue','#12284f'],green:['Racing green','#12382a']};
-const CARS={mb:{n:'Stern Imperial',s:'The car you started with, with a driver',c:0,rep:0}},CONVOY=1.8,RESPRAY=.04;
+const CARS={mb:{n:'Mersa Mayfair S',s:'The car you started with, with a driver',c:0,rep:0}},CONVOY=1.8,RESPRAY=.04;
 const carNow=()=>{const q={m:'mb',c:'black',cv:0,...S.car};if(!CARS[q.m])q.m='mb';return q},ownsCar=m=>!CARS[m].c||!!S.cars?.[m],carPic=(m,c)=>`cars/${m}-${c}.webp`;
 let carSee=null;
 // The sports coupe is gone. Whoever bought it gets the price back
