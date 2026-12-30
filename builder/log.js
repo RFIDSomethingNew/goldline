@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:25,d:'30 Dec 2026',t:'Brick Street, the stock market',L:['Buy shares in rival builders and get a part of their profit every month','Prices move with news, finished buildings, booms and slumps. You can lose money','Own half of a company and you can take over the rest for half the price','Sell shares in your own company to get cash, and buy them back later','Find it on the Company page']},
 {n:24,d:'30 Dec 2026',t:'Tax comes first',L:['On the Company page, tax and maintenance now sit above your cars']},
 {n:23,d:'30 Dec 2026',t:'Yearly maintenance contract',L:['Sign one maintenance contract a year, with one total for everything you own','It never costs more than a fifth of what your buildings earn','If the bill is big for you, it comes out of your rent a little at a time','Signed buildings stay like new all year, and time away does not use up the contract','Your first year is free']},
 {n:22,d:'30 Dec 2026',t:'Maintenance and fairer offline money',L:['While you are away, rent and profit pay 25%. Playing still pays in full','Buildings age. Old ones cost more to run and lose value','New Maintenance section on the Company page. One button services everything','The Concept GT is gone and its price is refunded. More cars are on the way']},
