@@ -1,6 +1,6 @@
 // ---------- Floor plans: ready-made layouts for every kind of unit, drawn from above ----------
 // Each room is [kind, x, y, width, depth] in metres. Doors, windows and furniture are worked out from where the rooms are
-const RN={living:'Living',dining:'Dining',kitchen:'Kitchen',master:'Master bed',bed:'Bedroom',bath:'Bath',closet:'Closet',puja:'Puja',store:'Store',hall:'',court:'Courtyard',study:'Study',shop:'Shop floor',cafe:'Cafe',lobby:'Reception',cabin:'Cabin',desk:'Work area',meet:'Meeting',lounge:'Lounge',vault:'Vault',salon:'Salon'};
+const RN={living:'Living',dining:'Dining',kitchen:'Kitchen',master:'Master bed',bed:'Bedroom',bath:'Bath',closet:'Closet',get puja(){return HOME.cc==='in'?'Puja':'Study'},store:'Store',hall:'',court:'Courtyard',study:'Study',shop:'Shop floor',cafe:'Cafe',lobby:'Reception',cabin:'Cabin',desk:'Work area',meet:'Meeting',lounge:'Lounge',vault:'Vault',salon:'Salon'};
 const RMIN={living:[3.4,3.4,15],dining:[2,2,5],kitchen:[2,2,5.5],master:[2.8,2.8,10],bed:[2.7,2.7,8.5],bath:[1.2,1.5,2],closet:[1,1,1],puja:[1,1,1],store:[1,1,1.5],study:[2,2,4.5],shop:[4,4,20],cafe:[4,4,20],salon:[4,4,18],lobby:[2.4,2.4,7],cabin:[2.4,2.4,6.5],desk:[4,4,24],meet:[2.8,2.8,9],lounge:[3,3,9],vault:[1.5,1.5,3]};
 const OPENR=new Set(['living','dining','hall','lobby','desk','shop','cafe','salon','lounge']);
 const PLANS={
@@ -29,7 +29,7 @@ office:[['open','Open floor',[['lobby',0,0,5,3.6],['bath',5,0,3.2,3.6],['cabin',
  ['studio','Studio',[['desk',0,0,7.4,5],['lounge',0,5,4.2,3.8],['meet',4.2,5,4.2,3.8],['lobby',7.4,0,3.4,3],['bath',7.4,3,2.4,2]]],
  ['split','Two teams',[['desk',0,0,5.6,6.4],['lobby',5.6,2.6,3.4,3.8],['desk',9,0,5.6,6.4],['meet',5.6,6.4,4,3.2],['bath',5.6,0,3.4,2.6],['cabin',0,6.4,5.6,3.2]]]]};
 PLANS.villa=PLANS.r4;
-const planList=t=>PLANS[t]||PLANS.r2,planOf=(d,t)=>{const L=planList(t),q=d.lay?.[t],o=q?L.find(p=>p[0]===q.k):L.find(p=>p[0]===(d.rooms==='family'?'wings':d.rooms)),P=o||L[0];return{k:P[0],n:P[1],r:P[2].map((r,i)=>[q&&o&&RN[q.s?.[i]]!==undefined?q.s[i]:r[0],...r.slice(1)])}};
+const planList=t=>{const L=PLANS[t]||PLANS.r2;return HOME.cc==='in'?L:L.filter(p=>p[0]!=='puja')},planOf=(d,t)=>{const L=planList(t),q=d.lay?.[t],o=q?L.find(p=>p[0]===q.k):L.find(p=>p[0]===(d.rooms==='family'?'wings':d.rooms)),P=o||L[0];return{k:P[0],n:P[1],r:P[2].map((r,i)=>[q&&o&&RN[q.s?.[i]]!==undefined?q.s[i]:r[0],...r.slice(1)])}};
 const SIDE=[['t',0,-1],['r',1,0],['b',0,1],['l',-1,0]],isBed=k=>k==='bed'||k==='master';
 // What lies along every wall
 function planWalls(R){const at=(x,y)=>R.findIndex(r=>x>r[1]&&x<r[1]+r[3]&&y>r[2]&&y<r[2]+r[4]),W=[];R.forEach((r,i)=>{for(const[s,dx,dy]of SIDE){const hor=dy!==0,len=hor?r[3]:r[4],x0=r[1]+(s==='r'?r[3]:0),y0=r[2]+(s==='b'?r[4]:0);let run=null;const n=Math.round(len/.1);for(let j=0;j<n;j++){const u=(j+.5)*.1,o=at(hor?x0+u:x0+dx*.05,hor?y0+dy*.05:y0+u);if(!run||run.o!==o){run={i,s,hor,o,a:u-.05,b:u+.05,x0,y0};W.push(run)}else run.b=u+.05}}});return W}
