@@ -1,6 +1,6 @@
 // ---------- Your cars, your companies, finished rooms and feedback ----------
 // Switch for parts that are still being decided. Everything is on
-const DRAFT=true;
+const DRAFT=true,MYCITY=true;
 const CARCOL={black:['Black','#0a0a0c'],white:['Pearl white','#eceae4'],silver:['Silver','#a9adb3'],wine:['Wine red','#5c0f1b'],blue:['Night blue','#12284f'],green:['Racing green','#12382a']};
 const CARS={mb:{n:'Mersa Mayfair S',s:'The car you started with, with a driver',c:0,rep:0},es:{n:'Luxes ES',s:'A quiet business sedan. You drive it yourself',c:25,rep:1},eline:{n:'Mersa E-Line',s:'The classic business sedan. You drive it yourself',c:40,rep:1},star:{n:'Bentham Flying Star',s:'Super luxury, with a driver',c:500,rep:4},ghast:{n:'Rolland-Royale Ghast',s:'The top of the range. The back doors open backwards',c:1000,rep:5}},CONVOY=DRAFT?80:1.8,paintCost=m=>Math.max(.04,CARS[m].c*.01);
 const carNow=()=>{const q={m:'mb',c:'black',cv:0,...S.car};if(!CARS[q.m])q.m='mb';return q},ownsCar=m=>!CARS[m].c||!!S.cars?.[m],carPic=(m,c)=>`cars/${m}-${c}.webp`;
