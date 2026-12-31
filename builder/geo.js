@@ -14,18 +14,14 @@ const inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P
 const inside=(p,Ls)=>{let c=false;for(const P of Ls)if(inPoly(p,P))c=!c;return c};
 const outline=(sh,w,corner)=>sh.c?cellLoops(sh.c,w).map(P=>bend(P,corner)):[sh.r?smooth(wind(sh.p)):bend(wind(sh.p),corner)];
 function crosses(P){const n=P.length,o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;const a=P[i],b=P[i+1],c=P[j],d=P[(j+1)%n];if(o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0)return true}return false}
-// ---------- Plots come in all shapes ----------
-// A plot's boundary on a -1..1 square, front (z = 1) along the road. The gate is always near the right end of the front
-const LAND=[[[-1,1],[1,1],[.74,-1],[-.74,-1]],[[-1,1],[1,1],[1,-1],[-.5,-1]],[[-1,1],[1,1],[.58,-1],[-1,-1]],[[-1,1],[1,1],[1,-1],[-.15,-1],[-1,-.2]],[[-1,1],[1,1],[1,-.3],[.4,-1],[-.5,-1],[-1,-.1]],[[-1,1],[1,1],[1,-1],[-1,-.42]],[[-1,1],[1,1],[1,-.36],[-1,-1]],[[-1,.2],[-.93,.52],[-.76,.8],[-.5,1],[1,1],[1,-1],[-1,-1]],[[-.66,1],[1,1],[1,-1],[-1,-1]],[[-1,1],[1,1],[1,-.05],[.9,-.42],[.66,-.74],[.32,-.94],[-.08,-1],[-1,-1]],[[-1,1],[1,1],[.86,-.2],[.4,-1],[-.72,-1]]];
-const landRnd=(P,i)=>{const v=Math.sin(P.at[0]*12.9898+P.at[1]*78.233+i*37.719)*43758.5453;return v-Math.floor(v)};
-// The boundary in metres, with the middle of the plot at 0,0. Joined house plots, townships and plots from older designs stay rectangular
-function plotLand(P){if(P.town||P.box||P.house||P.sq||!P.at)return null;const key=P.at.join()+P.w+P.h;if(P.ld?.key===key)return P.ld.p;const W=(P.w*3+3)/2,D=(P.h*3+8)/2,L=LAND[Math.floor(landRnd(P,1)*LAND.length)],soft=P.market?.85+.25*landRnd(P,2):.75,out=L.map(([x,z])=>[+(W*(Math.sign(x||1)+(x-Math.sign(x||1))*(Math.abs(x)===1?0:z<0||z===1||L.length>6?soft:1))).toFixed(1),+(D*(Math.abs(z)===1?z:L.length>6?z:z<0?-1+(z+1)*soft:z)).toFixed(1)]);P.ld={key,p:hull(out)};return P.ld.p}
+// Every plot is a plain rectangle
+const plotLand=()=>null;
 function hull(P){const c=(a,b,d)=>(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]),q=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),h=L=>{const o=[];for(const p of L){while(o.length>1&&c(o.at(-2),o.at(-1),p)<=.01)o.pop();o.push(p)}o.pop();return o};return wind(h(q).concat(h(q.slice().reverse())))}
 // The part you may build on: each side as [nx, nz, distance], set back from the boundary
 function sidesOf(land,P){if(!land)return null;return land.map((a,i)=>{const b=land[(i+1)%land.length],[x,z]=dirOf(a,b),n=[-z,x],f=n[1]>.95?5.4:n[1]>.3?3:1.5;return[n[0],n[1],n[0]*a[0]+n[1]*a[1]-f+1.5*n[1]]})}
-const cutOf=(P,d)=>d?d.cut||null:plotLand(P);
+const cutOf=()=>null;
 const pull=(p,S)=>{if(!S)return p;let[x,z]=p;for(let k=0;k<3;k++)for(const[a,b,c]of S){const q=x*a+z*b-c;if(q>0){x-=a*q;z-=b*q}}return[+x.toFixed(2),+z.toFixed(2)]};
-const landShare=P=>{const L=plotLand(P);return L?Math.abs(area2(L))/2/((P.w*3+3)*(P.h*3+8)):1};
+const landShare=()=>1;
 function trim(Ls,S){if(!S)return Ls;const o=Ls.map(L=>{for(const[a,b,c]of S){const n=[];L.forEach((p,i)=>{const q=L[(i+1)%L.length],u=p[0]*a+p[1]*b-c,v=q[0]*a+q[1]*b-c;if(u<=.001)n.push(p);if(u<=.001!==v<=.001){const t=u/(u-v);n.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}});L=n;if(L.length<3)return[]}return L.filter((p,i)=>{const q=L[(i+1)%L.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.08})}).filter(L=>L.length>2&&Math.abs(area2(L))>2);return o.length?o:Ls}
 const outlineIn=(sh,P,d)=>trim(outline(sh,P.w,d.corner),sidesOf(d.cut,P));
 const secAt=(d,f)=>{let a=0;for(let i=0;i<d.secs.length;i++){if(f<a+d.secs[i].n||i===d.secs.length-1)return[i,a];a+=d.secs[i].n}};
