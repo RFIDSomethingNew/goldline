@@ -2,7 +2,7 @@
 // S.my: n name, set setting, r roads [{w,p}], c roundabouts [[x,z]], z one letter for every 10 m square, f how full each block is, t when it last grew
 const MYSET={plain:['Plains','Green and flat, room for everything'],lake:['Lakeside','A lake in the north east'],desert:['Desert','Warm sand and open sky'],hills:['Hills','Mountains to the north'],coast:['Coast','A beach along the north']},
  MYK={h:['Homes','house-line','#c4886a'],s:['Shops','shopping-bag','#b3627f'],o:['Offices','buildings','#6d918c'],i:['Industry','factory','#92877a'],p:['Park','tree','#4f9440'],g:['Government','bank','#d6cdbb']},
- MYLAND=5000,MYREP=80,MYCAP={h:30,s:22,o:60,i:25,g:25,p:0},MYR={12:2,8:1},MYCELL=2.5,MYRB=60,MN=50,MX0=-250,MZ0=-194,MYLAKE=[128,-108],MYHW={w:12,p:[[-420,296],[420,296]],hw:1};
+ MYLAND=25000,MYREP=80,MYCAP={h:30,s:22,o:60,i:25,g:25,p:0},MYR={12:2,8:1},MYCELL=2.5,MYRB=60,MN=50,MX0=-250,MZ0=-194,MYLAKE=[128,-108],MYHW={w:12,p:[[-420,296],[420,296]],hw:1};
 // Services: name, icon, cost, how far they reach, how many people they can serve, what counts as a load
 const MYSV={w:['Water','drop',400,190,26000,1],e:['Power','lightning',600,210,30000,1],d:['School','graduation-cap',250,150,14000,0],m:['Hospital','first-aid',500,190,22000,0],l:['Police','shield',200,200,32000,1]},MYCORE=.22,MYTAX=8,MYSOLD=26;
 const myOn=()=>S.cityId==='my'&&!!S.my,visOn=()=>S.cityId?.startsWith('v_')&&!!S.vis?.[S.cityId],townOn=()=>myOn()||visOn(),listed=k=>!!S.my?.net?.ls?.[k],mcx=i=>MX0+5+i*10,mcz=j=>MZ0+5+j*10,inLake=(x,z,p=0,st=S.my?.set)=>st==='lake'&&Math.hypot((x-MYLAKE[0])/(42+p),(z-MYLAKE[1])/(31+p))<1;

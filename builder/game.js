@@ -47,7 +47,7 @@ const EVENTS={
  noise:{t:'Neighbours complain about dust',d:'Houses are right up against your site and want the work slowed down.',o:[['Add dust nets and end work by 7 pm',()=>'Costs '+cr(.3)+', reputation +2',b=>{pay(.3);S.rep+=2}],['Carry on',()=>'Free, reputation −4',b=>{S.rep-=4}]]}};
 // ---------- State ----------
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const cr=n=>HOME.cc!=='in'&&curOf()?cash1(n):(n<-.05?'−':'')+'₹'+Math.abs(n).toFixed(1)+' Cr',inr=n=>HOME.cc!=='in'&&curOf()?rate1(n):'₹'+Math.round(n).toLocaleString('en-IN');
+const cr=n=>HOME.cc!=='in'&&curOf()?cash1(n):(n<-.05?'−':'')+'₹'+(Math.abs(n)>=1000?Math.round(Math.abs(n)).toLocaleString('en-IN'):Math.abs(n).toFixed(1))+' Cr',inr=n=>HOME.cc!=='in'&&curOf()?rate1(n):'₹'+Math.round(n).toLocaleString('en-IN');
 const fresh=()=>({v:2,cityId:'jaipur',world:{},mega:[],tenders:[],mk:{},goals:{},clr:{},co:'Aravalli Estates',cash:15,rep:40,area:{},done:[],setup:1,phase:'plots',own:{},homes:{},lots:{},no:{},p:null,d:null,b:null,jobs:[],speed:1});
 const shape=(k,p)=>{const{w,h}=PLOTS[p];let s='';for(let j=0;j<h;j++)for(let i=0;i<w;i++)s+=SHAPES[k][1]((i+.5)/w,(j+.5)/h)?1:0;return s};
 const FIRST={res:['am','r3','r3','r3','r2','r2','r2'],com:['shop','shop','am','office','office','office','office'],mix:['shop','office','am','r3','r3','r2','r2'],town:['r2','r2','r3','r3','r3','r4']};
