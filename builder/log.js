@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:45,d:'31 Dec 2026',t:'Rooftop fixes',L:['Rooftop gardens follow the edge on round and curved buildings','Pick any colour for the crown frame: Look > Roof']},
 {n:44,d:'31 Dec 2026',t:'Faster new streets',L:['Changing the map of a city takes about half the time','A loading screen while a city is being drawn, also when you travel']},
 {n:43,d:'31 Dec 2026',t:'Excavator is back',L:['Fixed: the excavator and bulldozer did not come when clearing a derelict plot']},
 {n:42,d:'31 Dec 2026',t:'Cities that look real',L:['Rivers with bridges, forests at the edge of town, ring roads and avenues that cut across the city','Jaipur and Delhi are laid out like the real ones: the walled city, the Yamuna, the Ridge and Connaught Place','Districts turn their own way, so no two maps look alike','Tap Give your city real streets on the map. Everything you own moves along']},
