@@ -27,7 +27,7 @@ function enter(r,q){const D=okPlan(COOP.clean(q.items.find(i=>i.id==='plan').dat
 // The room closed, or you were taken out of it
 function gone(){if(S.cityId==='my'){for(const k in S.my.net.ls||{})if(S.lots[k]&&S.own[k]==null){S.own[k]=0;delete S.lots[k].pr}S.my.net=null;COOP.tune();addLots();save();toast('The connection to your friends has ended. Open the city again to get a new code');return render()}if(visOn())out('This city is closed to you now')}
 const mineIn=()=>Object.values(S.own).reduce((a,b)=>a+b,0)+S.done.filter(r=>!r.failed).reduce((a,r)=>a+(r.held?.length?heldVal(r):0),0);
-function out(t){const id=S.cityId,m=mineIn();if(S.phase!=='plots')go('plots');S.cash+=m;const h=S.home||'jaipur';delete S.vis[id];travel(h);setTimeout(()=>{delete S.world[id];delete CITIES[id];save();toast(t+(m>0?`. You got ${cr(m)} back for what you owned`:''));render()},900)}
+function out(t){const id=S.cityId,m=mineIn();if(S.phase!=='plots')go('plots');S.cash+=m;const h=S.home||'jaipur';delete S.vis[id];Promise.resolve(travel(h)).then(()=>{if(S.cityId===id)return;delete S.world[id];delete CITIES[id];save();toast(t+(m>0?`. You got ${cr(m)} back for what you owned`:''));render()})}
 async function leave(){const n=net();let r;try{r=await COOP.call('bs_leave',{code:n.code,key:n.key})}catch{r=null}if(!r||r.err&&r.err!=='out'&&r.err!=='nocode')return toast('No connection. Try again');out('You left the city')}
 // ---------- Offering plots ----------
 const fair=k=>+plotWorth(k).toFixed(1),PRS=[['Free',0],['Half',.5],['Fair',1],['High',1.5]];
