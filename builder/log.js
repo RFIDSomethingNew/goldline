@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:31,d:'31 Dec 2026',t:'Brick Street and Torque Avenue open',L:['Brick Street, the stock market, is back with its own button in the bottom bar. Your old shares are still yours','Torque Avenue sells four new cars: Luxes ES, Mersa E-Line, Bentham Flying Star and Rolland-Royale Ghast','Drive yourself, or arrive with a driver in the big ones','One used car goes on offer every year, and you can sell cars back','Rentals is now inside Properties','Find the showroom on the Company page']},
 {n:30,d:'30 Dec 2026',t:'Watch your metro go up',L:['Metro lines now grow along the road a few metres at a time, with cranes, a launching girder and road barriers','A button on the map shows how much is built. Tap it to fly to the work','New black sedans in your convoy','The Company page no longer repeats your buildings. They are all under Properties','Centred buttons on the Company page, and white logos now show on the light card']},
 {n:29,d:'30 Dec 2026',t:'Brick Street is closed for now',L:['The stock market is being rebuilt and will come back in a better place','Any shares you own are safe and waiting']},
 {n:28,d:'30 Dec 2026',t:'Cars get their own names',L:['Your first car is now called the Mersa Mayfair S','More cars and a car marketplace are on the way']},
