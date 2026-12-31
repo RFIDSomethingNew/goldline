@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:50,d:'31 Dec 2026',t:'Everything has a road',L:['Every plot, township and big project now faces its road and has its own entrance','Hospitals, malls and other big projects can face any side','Anything without a road moves to the nearest place that has one','The loading screen stays until the new city is ready']},
 {n:49,d:'31 Dec 2026',t:'New streets for full cities',L:['A city full of your buildings can now move to a new map too']},
 {n:48,d:'31 Dec 2026',t:'Go crazy',L:['Shape the whole building at once: steps, twist, top size, a wide or narrow middle, and lean','New wings maker: 2 to 8 wings that can step back in turn','Build far past the normal height with a permit','New tops: spire, dome, pyramid and masts, any height and colour','Build the tallest tower in a city. Take the city contract, or sponsor it and keep it']},
 {n:47,d:'31 Dec 2026',t:'Convoy',L:['Your convoy is back: it now shows up as soon as you buy it','Two black Ranger Royales instead of the sedans']},
