@@ -22,7 +22,9 @@ const hits=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2-.5&&Math.abs(a.z-b.z)<(a.d+b.d)/
 let hid={};
 // Friends' plots join the map's list of plots. Plots for sale that lie under a friend's land are hidden
 function over(){hid={};if(!on())return;for(const i of theirs())if(i.kind==='lot'&&i.lot&&!CITY0[i.id])PLOTS[i.id]={...i.lot,market:0,ruin:0,fnd:i.owner};else if(i.kind==='lot'&&PLOTS[i.id])PLOTS[i.id].sq=i.data?.sq?1:0;
- if(!solid)return;const T=theirs();for(const k in PLOTS){const P=PLOTS[k];if(!P.at||P.town||P.fnd||S.own[k]!=null||T.some(i=>i.id===k&&i.kind==='lot'))continue;let r;try{r=V3.rect(P)}catch{continue}if(T.some(i=>hits(i,r)))hid[k]=1}}
+ if(!solid)return;const T=theirs(),mine=k=>S.own[k]!=null||S.done.some(r=>r.p===k&&!r.failed)||(S.jobs||[]).some(j=>j.p===k)||S.b&&S.p===k,R=k=>{try{return V3.rect(PLOTS[k])}catch{return null}},M=Object.keys(PLOTS).filter(k=>PLOTS[k].at&&!PLOTS[k].fnd&&mine(k)).map(R).filter(Boolean);
+ // Two players can put a plot on sale in the same spot. One that lies under anybody's land, yours too, is not for sale any more
+ for(const k in PLOTS){const P=PLOTS[k];if(!P.at||P.town||P.fnd||mine(k)||T.some(i=>i.id===k&&i.kind==='lot'))continue;const r=R(k);if(r&&(T.some(i=>hits(i,r))||M.some(m=>hits(m,r))))hid[k]=1}}
 const at=k=>on()&&(!!hid[k]||theirs().some(i=>i.kind==='lot'&&i.id===k)),lotOf=k=>on()?theirs().find(i=>i.kind==='lot'&&i.id===k):null,homeOf=k=>on()?theirs().find(i=>i.kind==='home'&&i.id==='h:'+k):null;
 const homes=()=>Object.fromEntries(theirs().filter(i=>i.kind==='home').map(i=>[i.id.slice(2),{id:i.id.slice(2),x:i.x,z:i.z,w:i.w,d:i.d,h:i.data?.h||6,fc:who(i.owner)?.c||'#444'}]));
 const megas=()=>theirs().filter(i=>i.kind==='mega'&&BIG[i.data?.type]&&i.data.o).map(i=>({id:i.id,city:i.city,type:i.data.type,site:{x:i.x,z:i.z,w:i.w,d:i.d},o:i.data.o,prog:i.data.pg??1,f:1}));
