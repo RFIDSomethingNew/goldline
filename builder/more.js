@@ -59,7 +59,7 @@ let coSure='';addEventListener('click',e=>{const b=e.target.closest?.('button');
  if(D.carbuy){const m=D.carbuy,C=CARS[m];if(ownsCar(m)||S.cash<C.c)return;return gotCar(m,'black',C.c,done)}
  if(D.caruse){const N=carNow(),m=D.caruse;if(!ownsCar(m))return;S.cars={...S.cars,[N.m]:{...S.cars?.[N.m],c:N.c}};S.car={...N,m,c:S.cars[m]?.c||(m===STARTER?'white':'black')};window.V3?.needCar?.();SFX.stamp();return done()}
  if(D.carcol){const N=carNow(),m=D.m,o=m===N.m?N.c:S.cars?.[m]?.c||(m===STARTER?'white':'black');if(!CARCOL[D.carcol]||D.carcol===o)return;const pc=paintCost(m);if(S.cash<pc)return toast('Not enough money for a repaint');S.cash-=pc;S.cars={...S.cars,[m]:{...S.cars?.[m],c:D.carcol}};if(m===N.m)S.car={...N,c:D.carcol};SFX.stamp();return done()}
- if(D.cv){if(D.cv==='b'){if(S.cash<CONVOY||S.cars?.cv)return;S.cash-=CONVOY;S.rep=Math.min(100,S.rep+1);S.cars={...S.cars,cv:1};S.car={...carNow(),cv:1};SFX.win();toast('Your convoy is ready')}else{S.car={...carNow(),cv:+D.cv};SFX.tap()}return done()}
+ if(D.cv){if(D.cv==='b'){if(S.cash<CONVOY||S.cars?.cv)return;S.cash-=CONVOY;S.rep=Math.min(100,S.rep+1);S.cars={...S.cars,cv:1};S.car={...carNow(),cv:1};window.V3?.needCar?.();SFX.win();toast('Your convoy is ready')}else{S.car={...carNow(),cv:+D.cv};window.V3?.needCar?.();SFX.tap()}return done()}
  if(D.cogo){SFX.tap();return coSwap(D.cogo)}
  if(D.codel){if(coSure!==D.codel){coSure=D.codel;b.textContent='Tap again to erase it for good';return}coSure='';try{localStorage.removeItem(coSlot(D.codel));localStorage.setItem(COKEY,JSON.stringify(coIds().filter(i=>i!==D.codel)))}catch{}return done()}
  if(D.soc){const u=SOCIAL[D.soc];if(u)open(u,'_blank','noopener');else toast(D.soc+' is coming soon');return}

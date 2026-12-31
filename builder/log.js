@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:47,d:'31 Dec 2026',t:'Convoy',L:['Your convoy is back: it now shows up as soon as you buy it','Two black Ranger Royales instead of the sedans']},
 {n:46,d:'31 Dec 2026',t:'Township gate',L:['A township now shows its name and your logo on the main gate only, not on every tower']},
 {n:45,d:'31 Dec 2026',t:'Rooftop fixes',L:['Rooftop gardens follow the edge on round and curved buildings','Pick any colour for the crown frame: Look > Roof']},
 {n:44,d:'31 Dec 2026',t:'Faster new streets',L:['Changing the map of a city takes about half the time','A loading screen while a city is being drawn, also when you travel']},
