@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:48,d:'31 Dec 2026',t:'Go crazy',L:['Shape the whole building at once: steps, twist, top size, a wide or narrow middle, and lean','New wings maker: 2 to 8 wings that can step back in turn','Build far past the normal height with a permit','New tops: spire, dome, pyramid and masts, any height and colour','Build the tallest tower in a city. Take the city contract, or sponsor it and keep it']},
 {n:47,d:'31 Dec 2026',t:'Convoy',L:['Your convoy is back: it now shows up as soon as you buy it','Two black Ranger Royales instead of the sedans']},
 {n:46,d:'31 Dec 2026',t:'Township gate',L:['A township now shows its name and your logo on the main gate only, not on every tower']},
 {n:45,d:'31 Dec 2026',t:'Rooftop fixes',L:['Rooftop gardens follow the edge on round and curved buildings','Pick any colour for the crown frame: Look > Roof']},
