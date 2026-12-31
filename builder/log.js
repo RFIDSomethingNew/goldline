@@ -1,5 +1,6 @@
 // What changed in each update, newest first. Add one entry at the top every time the game is updated
 const LOGS=[
+{n:39,d:'31 Dec 2026',t:'Fair prices',L:['Fixed: standard buildings losing money when an area got cheaper','Area prices move slowly now, and land and materials get cheaper along with them','Once your site starts, its area price can no longer drop away under you. Sites already running get this too','Fixed: a finished building with unsold flats still standing on dirt ground']},
 {n:38,d:'31 Dec 2026',t:'No more dead ends',L:['When a site runs out of money you can now bring in a partner who pays for the rest','Selling an unfinished site pays back 75% of what you put in, and costs less reputation','Out of money with nothing left? The bank clears your debts and gives you a new start','If you lost a site before, part of that money is back in your account']},
 {n:37,d:'31 Dec 2026',t:'Metro turns, clean land in shared cities',L:['Metro coaches now follow every bend instead of driving straight','Fixed: an empty dirt plot showing under your building in a shared city']},
 {n:36,d:'31 Dec 2026',t:'Clean plots on the map',L:['Fixed: houses, towers and trees standing inside your plots, mostly in cities you flew to','The map now clears every plot by itself, old and new']},
