@@ -19,7 +19,7 @@ if(/[?&]light\b/.test(location.search))o.lite=1;if(o.lite)window.__lite=1;if(o.n
 setInterval(()=>{if(!document.hidden)put({t:Date.now(),open:1})},4000);setTimeout(()=>put({n:0,lite:0}),9e4);window.__scene=v=>put(v?{hv:1,t:Date.now()}:{hv:0,nc:0});
 const off=()=>put({open:0});addEventListener('pagehide',off);document.addEventListener('visibilitychange',()=>put({open:document.hidden?0:1,t:Date.now()}));addEventListener('beforeunload',off);
 window.__heavy=()=>{o.lite=0;o.n=0;o.nc=0;put({})};
-if('serviceWorker'in navigator&&location.hostname==='goldline.space')navigator.serviceWorker.getRegistration().then(r=>{if(!r)return;const go=w=>{if(!w||!navigator.serviceWorker.controller||!document.getElementById('load')||window.__on)return;put({open:0});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});w.postMessage({go:1})};if(r.waiting){const f=()=>document.getElementById('load')?go(r.waiting):setTimeout(f,60);f()}return r.update().then(()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')go(w)})})}).catch(()=>{})})();
+if('serviceWorker'in navigator&&/(^|\.)(goldline\.space|buildersimulator\.fun)$/.test(location.hostname))navigator.serviceWorker.getRegistration().then(r=>{if(!r)return;const go=w=>{if(!w||!navigator.serviceWorker.controller||!document.getElementById('load')||window.__on)return;put({open:0});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});w.postMessage({go:1})};if(r.waiting){const f=()=>document.getElementById('load')?go(r.waiting):setTimeout(f,60);f()}return r.update().then(()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')go(w)})})}).catch(()=>{})})();
 </script>
 <meta name="robots" content="noindex">
 <meta name="description" content="Buy land, design buildings, win government tenders and build malls and airports across four cities.">
@@ -207,7 +207,7 @@ body{font-size:15px;font-weight:400;letter-spacing:.005em}h1{font-size:22px;font
 <script src="stock.js"></script>
 <script src="metro.js"></script>
 <script src="mycity.js"></script>
-<script src="market.js"></script><script src="plan.js"></script><script src="sky.js"></script><script src="game.js"></script><script src="net.js"></script><script src="town.js"></script><script src="guild.js"></script>
+<script src="market.js"></script><script src="plan.js"></script><script src="sky.js"></script><script src="game.js"></script><script src="net.js"></script><script src="town.js"></script><script src="guild.js"></script><script src="move.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","postprocessing":"./pp.js","n8ao":"https://cdn.jsdelivr.net/npm/n8ao@2.1.1/dist/N8AO.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js","three-subdivide":"https://cdn.jsdelivr.net/npm/three-subdivide@1.1.5/build/index.module.js"}}</script>
 <script type="module">import('./world.js').catch(e=>{console.error(e);dispatchEvent(new Event('v3fail'))})</script>
 </body></html>
